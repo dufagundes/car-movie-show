@@ -1,267 +1,334 @@
 <meta name="claude:viewport-fit-sides" content="cover">
-<title>Christmas Car Movie Show</title>
+<title>The Star at the Car Movie Show</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=Karla:wght@400;500;600;700&display=swap">
 <style>
-  /* Layout: a bright Christmas poster that scrolls. Dusk-sky hero with an
-     illustrated backyard drive-in, then candy-striped ticket cards for the two
-     showtimes, then the booking form on white paper. Committed light theme -
-     it is a Christmas poster, it should glow in any viewer's setting. */
+  /* Layout: one night that turns into morning. The page opens under the Star of
+     Bethlehem in deep indigo, a thread of starlight runs down the left of every
+     section, and the sky warms band by band until the reservation form sits in
+     dawn light. Committed to its own palette - it is a night sky, it should read
+     the same for every viewer. */
   :root {
-    --cream:    #FFF6E9;
-    --cream-2:  #FFEFD9;
-    --paper:    #FFFFFF;
-    --ink:      #2E1C12;
-    --ink-soft: #7A6251;
-    --red:      #D7263D;
-    --red-dk:   #A6192E;
-    --green:    #1F7A54;
-    --green-dk: #13543A;
-    --gold:     #F7B32B;
-    --gold-dk:  #C98A14;
-    --sky:      #4F9FD8;
-    --night:    #27407E;
-    --line:     rgba(46,28,18,.14);
-    --shadow:   0 14px 34px rgba(46,28,18,.13);
-    --shadow-sm: 0 6px 16px rgba(46,28,18,.1);
-    --font-display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
-    --font-body: "Nunito Sans", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    color-scheme: light;
+    --night:     #10143F;
+    --night-2:   #1E1A52;
+    --indigo:    #35276A;
+    --violet:    #4B2E72;
+    --dusk:      #7E4273;
+    --rose:      #C96A6A;
+    --sand:      #E8A96B;
+    --dawn:      #F8D9A8;
+    --cream:     #FFF7EA;
+    --cream-2:   #FBEBD4;
+    --gold:      #FFC24D;
+    --gold-lt:   #FFE7A3;
+    --ink:       #2A1B33;
+    --ink-soft:  #6D5668;
+    --green:     #2E7D5B;
+    --red:       #C8384A;
+    --on-dark:   #FFF3DE;
+    --on-dark-soft: #C3B2D6;
+    --display: "Fraunces", Georgia, "Times New Roman", serif;
+    --body: "Karla", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    color-scheme: dark;
   }
 
   * { box-sizing: border-box; }
 
   body {
-    background: var(--cream);
-    color: var(--ink);
-    font-family: var(--font-body);
+    background: var(--night);
+    color: var(--on-dark);
+    font-family: var(--body);
     font-size: 1rem;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
   }
 
+  #stars {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    z-index: 1; pointer-events: none;
+  }
+  /* sections keep z-index auto so their backgrounds stay under the starfield;
+     every content wrapper lifts itself back above it */
+  section > .wrap, .dawn-strip > *, footer > .wrap { position: relative; z-index: 2; }
+
+  h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.02; text-wrap: balance; margin: 0; font-variation-settings: "SOFT" 40, "WONK" 1; }
+  p { margin: 0; }
+  a { color: var(--gold); }
+
   .wrap {
-    max-width: 70rem;
-    margin-inline: auto;
+    max-width: 74rem; margin-inline: auto;
     padding-left: max(16px, env(safe-area-inset-left, 0px));
     padding-right: max(16px, env(safe-area-inset-right, 0px));
   }
 
-  h1, h2, h3 { font-family: var(--font-display); font-weight: 800; line-height: 1.02; text-wrap: balance; margin: 0; }
-  p { margin: 0; }
-  a { color: var(--red); }
+  /* ---------- the thread of starlight ---------- */
+  .journey { position: relative; }
+  .journey::before {
+    content: ""; position: absolute; z-index: 2; top: 0; bottom: 0;
+    left: max(21px, env(safe-area-inset-left, 0px));
+    width: 2px; border-radius: 2px;
+    background: linear-gradient(180deg, rgba(255,231,163,0) 0%, rgba(255,231,163,.75) 6%, rgba(255,231,163,.45) 55%, rgba(255,231,163,.08) 88%, transparent 100%);
+    box-shadow: 0 0 14px rgba(255,194,77,.5);
+  }
+  @media (min-width: 60rem) {
+    .journey::before { left: max(40px, calc(50% - 35rem)); }
+  }
+  .journey > section > .wrap { padding-left: max(52px, calc(env(safe-area-inset-left, 0px) + 52px)); }
+  @media (min-width: 60rem) {
+    .journey > section > .wrap { padding-left: max(88px, calc(50% - 35rem + 48px)); }
+  }
+
+  .beacon { position: relative; display: block; }
+  .beacon::before {
+    content: ""; position: absolute; top: .45em;
+    left: -52px; width: 15px; height: 15px; margin-left: -6px;
+    background: var(--gold-lt);
+    clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%);
+    box-shadow: 0 0 16px 4px rgba(255,194,77,.75);
+  }
+  @media (min-width: 60rem) { .beacon::before { left: -48px; } }
 
   .eyebrow {
-    display: inline-flex; align-items: center; gap: .45rem;
-    font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
-    color: var(--green-dk); background: rgba(31,122,84,.12);
-    border-radius: 2rem; padding: .35rem .85rem; margin: 0;
+    font-size: .74rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--gold); margin: 0;
   }
-  .eyebrow.on-dusk { color: #FFF3DC; background: rgba(255,255,255,.2); }
-
-  /* ---------- string lights ---------- */
-  .lights { display: flex; justify-content: space-between; align-items: flex-start; gap: .25rem; padding: 0 .5rem; position: relative; }
-  .lights::before { content: ""; position: absolute; top: .35rem; left: 0; right: 0; height: 3px; background: var(--green-dk); border-radius: 3px; opacity: .55; }
-  .bulb { position: relative; width: .85rem; flex: 1 1 auto; max-width: 1.2rem; display: flex; flex-direction: column; align-items: center; }
-  .bulb::before { content: ""; width: 2px; height: .5rem; background: var(--green-dk); opacity: .55; }
-  .bulb::after {
-    content: ""; width: .8rem; height: 1.05rem; border-radius: 50% 50% 45% 45%;
-    background: var(--gold); box-shadow: 0 0 12px 2px rgba(247,179,43,.6);
-  }
-  .bulb:nth-child(3n+1)::after { background: var(--red); box-shadow: 0 0 12px 2px rgba(215,38,61,.55); }
-  .bulb:nth-child(3n+2)::after { background: #6FD08C; box-shadow: 0 0 12px 2px rgba(111,208,140,.55); }
-  .bulb:nth-child(4n+3)::after { background: var(--sky); box-shadow: 0 0 12px 2px rgba(79,159,216,.55); }
+  .eyebrow.dim { color: var(--green); }
 
   /* ---------- hero ---------- */
   .hero {
     position: relative; overflow: hidden;
     margin-top: calc(-1 * env(safe-area-inset-top, 0px));
-    padding-top: calc(env(safe-area-inset-top, 0px) + 1rem);
-    padding-bottom: 3.5rem;
-    background: linear-gradient(176deg, #6FB3E0 0%, #9FD2EC 26%, #F6C98F 62%, #F2A26B 82%, #E98B5E 100%);
+    padding-top: calc(env(safe-area-inset-top, 0px) + clamp(3rem, 9vw, 6rem));
+    padding-bottom: clamp(12rem, 24vw, 19rem);
+    background: linear-gradient(178deg, #0B0E33 0%, var(--night) 22%, var(--night-2) 58%, var(--indigo) 100%);
   }
-  .hero > .wrap { position: relative; z-index: 1; }
-  .hero-grid { display: grid; gap: 2.5rem; grid-template-columns: 1fr; align-items: center; padding-top: 2.5rem; }
-  @media (min-width: 64rem) { .hero-grid { grid-template-columns: 1.02fr .98fr; gap: 3.25rem; } }
+  .hero > .wrap { position: relative; z-index: 4; }
+  .hero-inner { max-width: 44rem; }
 
+  /* the star sits clear of the headline at every width: mostly off the corner
+     on a phone, fully in frame once there is room beside the text */
+  .star-mark {
+    position: absolute; z-index: 2; pointer-events: none; height: auto;
+    right: -34%; top: -7rem; width: 92%; opacity: .6;
+  }
+  @media (min-width: 40rem) { .star-mark { right: -14%; top: -5rem; width: 70%; opacity: .82; } }
+  @media (min-width: 60rem) { .star-mark { right: 2%; top: -4rem; width: 44rem; opacity: .95; } }
+
+  .dunes {
+    position: absolute; left: 0; right: 0; bottom: -1px; z-index: 3;
+    width: 100%; height: clamp(11rem, 26vw, 20rem); display: block;
+  }
+
+  .showing { font-size: .8rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--on-dark-soft); }
   .hero h1 {
-    font-size: clamp(2.9rem, 10.5vw, 5.4rem);
-    color: var(--paper);
-    margin: 1rem 0 0;
-    text-shadow: 0 3px 0 rgba(166,25,46,.35), 0 14px 30px rgba(46,28,18,.3);
+    font-size: clamp(3.6rem, 15vw, 9.5rem);
+    line-height: .86; margin: .5rem 0 0;
+    color: var(--gold-lt);
+    text-shadow: 0 0 48px rgba(255,194,77,.55), 0 0 110px rgba(255,194,77,.3);
   }
-  .hero h1 .line2 { color: var(--gold); display: block; }
-  .feature {
-    display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.1rem;
-    background: var(--paper); border-radius: 1.1rem; padding: 1.1rem 1.4rem;
-    margin-top: 1.4rem; max-width: 30rem; box-shadow: var(--shadow);
+  .hero .subtitle {
+    font-family: var(--display); font-style: italic; font-weight: 400;
+    font-size: clamp(1.15rem, 3.4vw, 1.8rem); color: var(--on-dark); margin-top: .7rem;
   }
-  .feature .k {
-    font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
-    color: var(--green-dk); background: rgba(31,122,84,.12);
-    padding: .3rem .75rem; border-radius: 2rem;
+  .hero .filmmeta {
+    font-size: .8rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--on-dark-soft); margin-top: 1rem;
   }
-  .feature .t {
-    width: 100%; font-family: var(--font-display); font-weight: 800; line-height: 1;
-    font-size: clamp(2.1rem, 7vw, 2.9rem); color: var(--night);
+  .hero .at {
+    font-family: var(--display); font-weight: 600; font-size: clamp(1.25rem, 3.6vw, 1.9rem);
+    color: var(--on-dark); margin-top: 2.25rem; line-height: 1.25; max-width: 24ch;
   }
-  .feature .sub2 { width: 100%; font-size: .88rem; font-weight: 600; color: var(--ink-soft); margin-top: -.3rem; }
-  .feature .m { font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--red); }
-  .feature .imdb { font-size: .82rem; font-weight: 700; color: var(--green-dk); }
-  .lede { color: #4A2E1E; font-size: clamp(1.05rem, 2.3vw, 1.2rem); font-weight: 600; max-width: 36ch; margin-top: 1.3rem; }
+  .hero .at b { color: var(--gold); font-weight: 800; }
 
-  .cta-row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.9rem; }
+  .when {
+    display: flex; flex-wrap: wrap; gap: .5rem .75rem; margin-top: 1.5rem; align-items: center;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-size: .83rem; font-weight: 700; letter-spacing: .07em;
+    padding: .5rem 1rem; border-radius: 100px;
+    border: 1px solid rgba(255,231,163,.4); color: var(--gold-lt);
+    background: rgba(255,194,77,.09); white-space: nowrap;
+  }
+  .pill.free { border-color: rgba(110,220,160,.5); color: #9FE8C2; background: rgba(46,125,91,.22); }
+
+  .cta-row { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2.25rem; }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-    font-family: var(--font-display); font-size: 1.02rem; font-weight: 700;
-    padding: .8rem 1.65rem; border-radius: 2rem; text-decoration: none;
-    border: 0; cursor: pointer; box-shadow: var(--shadow-sm);
-    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    font-family: var(--body); font-size: .98rem; font-weight: 700; letter-spacing: .01em;
+    padding: .9rem 1.75rem; border-radius: 100px; text-decoration: none;
+    border: 1px solid transparent; cursor: pointer;
+    transition: transform .16s ease, box-shadow .16s ease, background .16s ease, border-color .16s ease;
   }
-  .btn:focus-visible { outline: 3px solid var(--night); outline-offset: 3px; }
-  .btn-red { background: var(--red); color: var(--paper); }
-  .btn-red:hover:not(:disabled) { background: var(--red-dk); transform: translateY(-2px); box-shadow: var(--shadow); }
-  .btn-red:disabled { opacity: .55; cursor: not-allowed; }
-  .btn-green { background: var(--green); color: var(--paper); }
-  .btn-green:hover { background: var(--green-dk); transform: translateY(-2px); box-shadow: var(--shadow); }
-  .btn-cream { background: var(--paper); color: var(--ink); }
-  .btn-cream:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .btn:focus-visible { outline: 3px solid var(--gold-lt); outline-offset: 3px; }
+  .btn-gold { background: var(--gold); color: #3A2400; box-shadow: 0 10px 34px rgba(255,194,77,.35); }
+  .btn-gold:hover:not(:disabled) { background: var(--gold-lt); transform: translateY(-2px); }
+  .btn-gold:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; }
+  .btn-ghost { border-color: rgba(255,243,222,.4); color: var(--on-dark); }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+  .btn-ink { background: var(--ink); color: var(--cream); }
+  .btn-ink:hover { background: #42294F; transform: translateY(-2px); }
 
-  .scene { width: 100%; height: auto; display: block; filter: drop-shadow(0 18px 32px rgba(46,28,18,.25)); border-radius: 1rem; }
+  /* ---------- night sections ---------- */
+  section { padding-block: clamp(3.5rem, 8vw, 6rem); position: relative; }
+  .band-film { background: linear-gradient(180deg, var(--indigo) 0%, var(--violet) 100%); }
+  .band-show { background: linear-gradient(180deg, var(--violet) 0%, var(--dusk) 100%); }
+  .band-how  { background: linear-gradient(180deg, var(--dusk) 0%, var(--rose) 100%); }
+  .band-light { background: var(--cream); color: var(--ink); }
+  .band-light h2, .band-light h3 { color: var(--ink); }
 
-  /* ---------- sections ---------- */
-  section { padding-block: clamp(3rem, 7vw, 4.75rem); }
-  .section-head { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; margin-bottom: 2.25rem; }
-  .section-head h2 { font-size: clamp(2rem, 6vw, 3.1rem); color: var(--green-dk); }
-  .section-head p { color: var(--ink-soft); max-width: 58ch; }
-  .band-cream { background: var(--cream-2); border-block: 2px dashed rgba(166,25,46,.22); }
-  .band-green { background: var(--green-dk); }
-  .band-green .section-head h2 { color: var(--paper); }
-  .band-green .section-head p { color: rgba(255,246,233,.82); }
+  .sec-head { margin-bottom: 2.5rem; }
+  .sec-head h2 { font-size: clamp(2rem, 6vw, 3.4rem); margin-top: .6rem; }
+  .sec-head p { color: var(--on-dark-soft); max-width: 52ch; margin-top: .9rem; font-size: 1.05rem; }
+  .band-light .sec-head p { color: var(--ink-soft); }
 
-  /* ---------- film ---------- */
-  .film { display: grid; gap: 2rem; grid-template-columns: 1fr; }
-  @media (min-width: 58rem) { .film { grid-template-columns: 22rem 1fr; gap: 3rem; align-items: start; } }
-  .poster { background: var(--night); border-radius: 1.1rem; overflow: hidden; box-shadow: var(--shadow); min-width: 0; }
+  /* ---------- the film ---------- */
+  .film { display: grid; gap: 2.5rem; grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 58rem) { .film { grid-template-columns: 20rem 1fr; gap: 3.5rem; } }
+  .poster {
+    border-radius: 1rem; overflow: hidden; min-width: 0;
+    box-shadow: 0 30px 70px rgba(0,0,0,.5), 0 0 0 1px rgba(255,231,163,.18);
+  }
   .poster svg { width: 100%; height: auto; display: block; }
-  .poster-foot { background: var(--paper); padding: 1rem 1.15rem; }
-  .poster-foot .t { font-family: var(--font-display); font-weight: 800; font-size: 1.75rem; line-height: 1; color: var(--night); }
-  .poster-foot .tagline { font-size: .82rem; font-weight: 700; color: var(--red); margin-top: .2rem; }
-  .poster-foot .s { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); margin-top: .3rem; }
 
-  .film-logline { font-family: var(--font-display); font-weight: 700; line-height: 1.18; font-size: clamp(1.35rem, 3.4vw, 1.8rem); color: var(--green-dk); max-width: 30ch; }
-  .film-body { color: var(--ink-soft); max-width: 56ch; }
-  .film-body + .film-body { margin-top: .9rem; }
-  .film-lead { font-size: 1.1rem; font-weight: 600; color: var(--ink); }
-  .specs { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); margin-top: 1.75rem; }
-  .spec { background: var(--paper); border-radius: .75rem; padding: .85rem 1rem; box-shadow: var(--shadow-sm); min-width: 0; }
-  .spec dt { font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
-  .spec dd { margin: .25rem 0 0; font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: var(--green-dk); line-height: 1.15; }
-  .voices { margin-top: 1.25rem; font-size: .92rem; color: var(--ink-soft); }
-  .voices b { color: var(--ink); }
-
-  /* ---------- showtimes ---------- */
-  .shows { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
-  @media (min-width: 48rem) { .shows { grid-template-columns: 1fr 1fr; } }
-  .show {
-    position: relative; min-width: 0; background: var(--paper);
-    border-radius: 1.1rem; padding: 1.75rem 1.6rem 1.6rem;
-    box-shadow: var(--shadow); overflow: hidden;
+  .logline {
+    font-family: var(--display); font-weight: 600; font-style: italic;
+    font-size: clamp(1.35rem, 3.6vw, 1.95rem); line-height: 1.3;
+    color: var(--gold-lt); max-width: 26ch;
   }
-  .show::before { content: ""; position: absolute; inset: 0 0 auto; height: .6rem; }
-  .show.g::before { background: repeating-linear-gradient(90deg, var(--green) 0 14px, #FFFFFF 14px 28px); }
-  .show.r::before { background: repeating-linear-gradient(90deg, var(--red) 0 14px, #FFFFFF 14px 28px); }
-  .show-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-top: .5rem; }
-  .show-day { font-size: .76rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
-  .show-date { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 6vw, 2.7rem); line-height: 1; margin: .2rem 0 0; color: var(--night); font-variant-numeric: tabular-nums; }
-  .tag { font-family: var(--font-display); font-size: .78rem; font-weight: 700; letter-spacing: .06em; padding: .3rem .75rem; border-radius: 2rem; white-space: nowrap; color: var(--paper); }
-  .tag-g { background: var(--green); }
-  .tag-r { background: var(--red); }
-  .show-rows { display: grid; gap: .5rem; margin-top: 1.25rem; }
-  .show-row { display: flex; justify-content: space-between; gap: 1rem; font-size: .95rem; border-bottom: 1px dotted var(--line); padding-bottom: .5rem; }
-  .show-row:last-child { border-bottom: 0; padding-bottom: 0; }
-  .show-row span:first-child { color: var(--ink-soft); }
-  .show-row span:last-child { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
-  .cars { display: inline-flex; gap: .3rem; align-items: center; }
-  .cars svg { width: 1.6rem; height: auto; display: block; }
-  .cars svg.gone { opacity: .22; }
+  .prose { color: var(--on-dark-soft); max-width: 54ch; margin-top: 1.5rem; font-size: 1.03rem; }
+  .prose + .prose { margin-top: .9rem; }
 
-  /* ---------- steps ---------- */
-  .steps { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
-  @media (min-width: 48rem) { .steps { grid-template-columns: repeat(3, 1fr); } }
-  .step { min-width: 0; background: rgba(255,255,255,.1); border-radius: 1rem; padding: 1.5rem; }
-  .step .n { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--gold); color: var(--green-dk); font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; }
-  .step h3 { font-size: 1.35rem; margin: .9rem 0 .5rem; color: var(--paper); }
-  .step p { color: rgba(255,246,233,.82); font-size: .95rem; }
+  .specs { display: grid; gap: 1px; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); margin-top: 2rem; background: rgba(255,231,163,.16); border: 1px solid rgba(255,231,163,.16); border-radius: .85rem; overflow: hidden; }
+  .spec { background: rgba(16,20,63,.55); padding: .9rem 1rem; min-width: 0; }
+  .spec dt { font-size: .66rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--on-dark-soft); }
+  .spec dd { margin: .3rem 0 0; font-family: var(--display); font-weight: 700; font-size: 1.1rem; color: var(--gold-lt); line-height: 1.15; }
+  .credits { margin-top: 1.5rem; font-size: .9rem; color: var(--on-dark-soft); line-height: 1.55; }
+  .credits b { color: var(--on-dark); font-weight: 700; }
 
-  /* ---------- reservation ---------- */
-  .ticket { background: var(--paper); border-radius: 1.25rem; box-shadow: var(--shadow); overflow: hidden; display: grid; grid-template-columns: 1fr; }
-  @media (min-width: 60rem) { .ticket { grid-template-columns: .9fr 1.1fr; } }
-  .ticket-side { background: linear-gradient(165deg, var(--red) 0%, var(--red-dk) 100%); color: var(--paper); padding: clamp(1.75rem, 4vw, 2.5rem); position: relative; }
-  .ticket-side h2 { font-size: clamp(1.9rem, 5.5vw, 2.6rem); color: var(--paper); }
-  .ticket-side .intro { margin-top: .9rem; color: rgba(255,246,233,.9); max-width: 36ch; }
-  .stub { border: 2px dashed rgba(255,246,233,.5); border-radius: .85rem; padding: 1.35rem; margin-top: 1.75rem; text-align: center; background: rgba(255,255,255,.1); }
-  .stub .admit { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.5rem, 4.5vw, 2rem); line-height: 1; }
-  .stub .sub { font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-top: .5rem; }
-  .stub hr { border: 0; border-top: 2px dashed rgba(255,246,233,.5); margin: 1.1rem 0; }
-  .stub .note { font-size: .9rem; color: rgba(255,246,233,.9); }
-  .ticket-form { padding: clamp(1.75rem, 4vw, 2.5rem); min-width: 0; }
+  /* ---------- showtimes as two lanterns ---------- */
+  .nights { display: grid; gap: 1.75rem; grid-template-columns: 1fr; }
+  @media (min-width: 48rem) { .nights { grid-template-columns: 1fr 1fr; gap: 2.25rem; } }
+  .lantern {
+    position: relative; min-width: 0; text-align: center;
+    border-radius: 1.25rem; padding: 2.5rem 1.5rem 2rem;
+    background: radial-gradient(120% 90% at 50% 0%, rgba(255,194,77,.26) 0%, rgba(255,194,77,.07) 45%, rgba(255,243,222,.04) 100%);
+    border: 1px solid rgba(255,231,163,.32);
+    box-shadow: 0 24px 60px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,231,163,.25);
+  }
+  .lantern::before {
+    content: ""; position: absolute; top: -13px; left: 50%; width: 26px; height: 26px; margin-left: -13px;
+    background: var(--gold-lt);
+    clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%);
+    box-shadow: 0 0 24px 7px rgba(255,194,77,.8);
+  }
+  .lantern .dow { font-size: .76rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--on-dark-soft); }
+  .lantern .date { font-family: var(--display); font-weight: 800; font-size: clamp(2.2rem, 7vw, 3.1rem); line-height: 1; margin: .4rem 0 0; color: var(--gold-lt); font-variant-numeric: tabular-nums; }
+  .lantern .note { font-size: .85rem; font-weight: 600; color: var(--gold); margin-top: .55rem; letter-spacing: .06em; }
+  .lantern .time { font-family: var(--display); font-weight: 600; font-size: 1.5rem; color: var(--on-dark); margin-top: 1.2rem; }
+  .lantern .sub { font-size: .9rem; color: var(--on-dark-soft); margin-top: .25rem; }
+  .seats { display: flex; justify-content: center; gap: .4rem; margin-top: 1.4rem; }
+  .seats svg { width: 2.1rem; height: auto; display: block; }
+  .seats svg.gone { opacity: .25; }
+  .seats-label { font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--on-dark-soft); margin-top: .7rem; }
 
-  form { display: grid; gap: 1.15rem; min-width: 0; }
+  /* ---------- the road ---------- */
+  .road { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
+  @media (min-width: 52rem) { .road { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
+  .stop { min-width: 0; }
+  .stop .num {
+    font-family: var(--display); font-weight: 800; font-size: 1rem;
+    color: var(--gold); letter-spacing: .12em;
+  }
+  .stop h3 { font-size: 1.45rem; margin: .5rem 0 .6rem; color: var(--on-dark); }
+  .stop p { color: rgba(255,243,222,.78); font-size: .97rem; }
+
+  /* ---------- dawn ---------- */
+  .dawn-strip { position: relative; overflow: hidden; padding: 0; background: linear-gradient(180deg, var(--rose) 0%, var(--sand) 46%, var(--dawn) 78%, var(--cream) 100%); }
+  .dawn-strip svg { width: 100%; height: clamp(8rem, 18vw, 14rem); display: block; }
+  .dawn-line {
+    position: absolute; inset: auto 0 auto 0; top: clamp(1.5rem, 4vw, 3rem);
+    text-align: center; font-family: var(--display); font-style: italic; font-weight: 600;
+    font-size: clamp(1.05rem, 3vw, 1.6rem); color: #5A2338;
+    padding-inline: 1.5rem;
+  }
+  .dawn-line .ref {
+    display: block; font-family: var(--body); font-style: normal; font-weight: 700;
+    font-size: .68rem; letter-spacing: .2em; text-transform: uppercase;
+    color: rgba(90,35,56,.72); margin-top: .5rem;
+  }
+
+  /* ---------- reserve ---------- */
+  .reserve-grid { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
+  @media (min-width: 60rem) { .reserve-grid { grid-template-columns: .85fr 1.15fr; gap: 4rem; align-items: start; } }
+  .band-light .eyebrow { color: var(--green); }
+  .band-light .beacon::before { background: var(--gold); box-shadow: 0 0 14px 3px rgba(255,194,77,.5); }
+  .reserve-lead { font-family: var(--display); font-weight: 600; font-size: clamp(1.15rem, 3vw, 1.45rem); color: var(--ink); line-height: 1.35; margin-top: 1rem; }
+  .reserve-note { color: var(--ink-soft); margin-top: 1rem; max-width: 36ch; }
+  .stub {
+    margin-top: 2rem; border: 2px dashed rgba(42,27,51,.3); border-radius: 1rem;
+    padding: 1.5rem; background: var(--cream-2); text-align: center; color: var(--ink);
+  }
+  .stub .admit { font-family: var(--display); font-weight: 800; font-size: 1.5rem; line-height: 1.1; }
+  .stub .meta { font-size: .76rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--red); margin-top: .6rem; }
+  .stub hr { border: 0; border-top: 2px dashed rgba(42,27,51,.25); margin: 1.15rem 0; }
+  .stub .fine { font-size: .9rem; color: var(--ink-soft); }
+
+  form { display: grid; gap: 1.2rem; min-width: 0; }
   fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
-  legend, .lbl { font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); padding: 0; margin-bottom: .55rem; display: block; }
-  .nights { display: grid; gap: .6rem; }
+  legend, .lbl { font-size: .72rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--ink-soft); padding: 0; margin-bottom: .6rem; display: block; }
+  .nights-pick { display: grid; gap: .65rem; }
   .night-opt {
-    display: flex; align-items: center; gap: .75rem; min-width: 0;
-    border: 2px solid var(--line); background: var(--cream); border-radius: .8rem;
-    padding: .8rem 1rem; cursor: pointer; font-size: .97rem;
+    display: flex; align-items: center; gap: .85rem; min-width: 0; cursor: pointer;
+    border: 2px solid rgba(42,27,51,.16); background: #fff; border-radius: .85rem;
+    padding: .9rem 1.1rem; font-size: .97rem; color: var(--ink);
     transition: border-color .15s ease, background .15s ease;
   }
   .night-opt:hover { border-color: var(--gold); }
-  .night-opt:has(input:checked) { border-color: var(--green); background: rgba(31,122,84,.09); }
-  .night-opt:has(input:focus-visible) { outline: 3px solid var(--night); outline-offset: 2px; }
-  .night-opt input { accent-color: var(--green); width: 1.1rem; height: 1.1rem; flex: none; }
+  .night-opt:has(input:checked) { border-color: var(--green); background: rgba(46,125,91,.08); }
+  .night-opt:has(input:focus-visible) { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .night-opt input { accent-color: var(--green); width: 1.15rem; height: 1.15rem; flex: none; }
   .night-opt .nm { font-weight: 700; font-variant-numeric: tabular-nums; }
-  .night-opt .left { margin-left: auto; font-size: .82rem; font-weight: 700; color: var(--green-dk); white-space: nowrap; }
-  .night-opt.full { opacity: .55; }
+  .night-opt .left { margin-left: auto; font-size: .82rem; font-weight: 700; color: var(--green); white-space: nowrap; }
+  .night-opt.full { opacity: .5; }
   .night-opt.full .left { color: var(--red); }
 
   input[type="text"], input[type="email"], input[type="tel"], select, textarea {
-    width: 100%; font-family: inherit; font-size: .97rem; color: var(--ink);
-    background: var(--cream); border: 2px solid var(--line); border-radius: .7rem;
-    padding: .7rem .9rem; min-width: 0;
+    width: 100%; font-family: inherit; font-size: .98rem; color: var(--ink);
+    background: #fff; border: 2px solid rgba(42,27,51,.16); border-radius: .75rem;
+    padding: .78rem .95rem; min-width: 0;
   }
   textarea { resize: vertical; min-height: 4.5rem; }
-  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 0; border-color: var(--green); box-shadow: 0 0 0 3px rgba(31,122,84,.18); }
-  .two { display: grid; gap: 1.15rem; grid-template-columns: 1fr; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 0; border-color: var(--green); box-shadow: 0 0 0 3px rgba(46,125,91,.18); }
+  .two { display: grid; gap: 1.2rem; grid-template-columns: 1fr; }
   @media (min-width: 32rem) { .two { grid-template-columns: 1fr 1fr; } }
   .hint { font-size: .82rem; color: var(--ink-soft); margin-top: .4rem; }
 
-  .msg { border-radius: .7rem; padding: .85rem 1rem; font-size: .92rem; font-weight: 600; border: 2px solid; }
-  .msg-err { background: rgba(215,38,61,.09); border-color: rgba(215,38,61,.45); color: var(--red-dk); }
-  .msg-info { background: rgba(247,179,43,.14); border-color: var(--gold); color: #7A5410; }
+  .msg { border-radius: .75rem; padding: .9rem 1.05rem; font-size: .93rem; font-weight: 600; border: 2px solid; }
+  .msg-err { background: rgba(200,56,74,.08); border-color: rgba(200,56,74,.45); color: #8E1F30; }
+  .msg-info { background: rgba(255,194,77,.16); border-color: var(--gold); color: #6B4405; }
 
-  .done { text-align: center; padding: 1.25rem 0; }
-  .done .check { width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--green); color: var(--paper); display: grid; place-items: center; margin: 0 auto 1.1rem; font-size: 1.7rem; font-weight: 700; }
-  .done h3 { font-size: 1.8rem; color: var(--green-dk); }
-  .done > p { color: var(--ink-soft); margin-top: .75rem; }
-  .done dl { display: grid; gap: .55rem; margin: 1.5rem 0 0; text-align: left; border-top: 2px dashed var(--line); padding-top: 1.25rem; }
+  .done { text-align: center; padding: 1.25rem 0; color: var(--ink); }
+  .done .check { width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; margin: 0 auto 1.15rem; font-size: 1.7rem; }
+  .done h3 { font-size: 1.9rem; }
+  .done > p { color: var(--ink-soft); margin-top: .8rem; }
+  .done dl { display: grid; gap: .6rem; margin: 1.6rem 0 0; text-align: left; border-top: 2px dashed rgba(42,27,51,.2); padding-top: 1.3rem; }
   .done dl div { display: flex; justify-content: space-between; gap: 1rem; font-size: .95rem; }
   .done dt { color: var(--ink-soft); }
   .done dd { margin: 0; font-weight: 700; text-align: right; min-width: 0; }
 
-  /* ---------- details ---------- */
-  .details { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
-  @media (min-width: 48rem) { .details { grid-template-columns: 1fr 1fr; } }
-  .detail { min-width: 0; background: var(--paper); border-radius: 1rem; padding: 1.4rem 1.5rem; box-shadow: var(--shadow-sm); }
-  .detail h3 { font-size: 1.2rem; color: var(--green-dk); }
-  .detail p { color: var(--ink-soft); font-size: .95rem; margin-top: .4rem; }
+  /* ---------- good to know ---------- */
+  .knows { display: grid; gap: 1.5rem 2.5rem; grid-template-columns: 1fr; }
+  @media (min-width: 48rem) { .knows { grid-template-columns: 1fr 1fr; } }
+  .know { min-width: 0; padding-top: 1.1rem; border-top: 2px solid rgba(42,27,51,.14); }
+  .know h3 { font-size: 1.15rem; }
+  .know p { color: var(--ink-soft); font-size: .96rem; margin-top: .45rem; }
 
-  footer { background: var(--green-dk); color: var(--paper); padding-block: 2.75rem; }
-  .foot { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: baseline; justify-content: space-between; }
-  .foot .mark { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; }
-  .foot p { color: rgba(255,246,233,.8); font-size: .9rem; }
+  footer { background: var(--night); padding-block: 3rem; }
+  .foot { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; align-items: baseline; justify-content: space-between; }
+  .foot .mark { font-family: var(--display); font-weight: 800; font-size: 1.2rem; color: var(--gold-lt); }
+  .foot p { color: var(--on-dark-soft); font-size: .88rem; }
 
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
@@ -269,413 +336,379 @@
   }
 </style>
 
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<div class="page">
+
 <header class="hero">
+  <!-- The Star of Bethlehem, drawn rather than photographed -->
+  <svg class="star-mark" viewBox="0 0 600 600" aria-hidden="true">
+    <defs>
+      <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#FFFBEC" stop-opacity=".95"/>
+        <stop offset=".18" stop-color="#FFE7A3" stop-opacity=".55"/>
+        <stop offset=".45" stop-color="#FFC24D" stop-opacity=".22"/>
+        <stop offset="1" stop-color="#FFC24D" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFE7A3" stop-opacity="0"/>
+        <stop offset=".5" stop-color="#FFF8DC" stop-opacity=".9"/>
+        <stop offset="1" stop-color="#FFE7A3" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <circle cx="300" cy="300" r="300" fill="url(#halo)"/>
+    <g opacity=".5">
+      <rect x="297" y="20" width="6" height="560" fill="url(#ray)"/>
+      <rect x="20" y="297" width="560" height="6" fill="url(#ray)" transform="rotate(90 300 300)"/>
+      <rect x="297" y="60" width="6" height="480" fill="url(#ray)" transform="rotate(45 300 300)"/>
+      <rect x="297" y="60" width="6" height="480" fill="url(#ray)" transform="rotate(-45 300 300)"/>
+    </g>
+    <path d="M300 92 L318 272 L470 300 L318 328 L300 508 L282 328 L130 300 L282 272 Z" fill="#FFF8DC"/>
+    <path d="M300 170 L310 288 L392 300 L310 312 L300 430 L290 312 L208 300 L290 288 Z" fill="#FFFFFF"/>
+  </svg>
+
+  <!-- the hills outside Bethlehem, with Bo, Ruth and Dave on the ridge -->
+  <svg class="dunes" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 236 Q180 150 360 206 Q520 256 680 214 Q880 162 1060 220 Q1260 284 1430 212 Q1520 174 1600 202 L1600 420 L0 420 Z" fill="#2B2063" opacity=".9"/>
+    <path d="M0 296 Q200 226 420 282 Q640 338 860 290 Q1080 242 1300 296 Q1460 336 1600 300 L1600 420 L0 420 Z" fill="#241A52"/>
+    <g fill="#160F3A">
+      <rect x="1120" y="258" width="38" height="52"/><path d="M1120 258 h38 l-19-16 z"/>
+      <rect x="1166" y="240" width="28" height="70"/><circle cx="1180" cy="240" r="14"/>
+      <rect x="1202" y="266" width="30" height="44"/><path d="M1202 266 h30 l-15-14 z"/>
+    </g>
+    <g stroke="#160F3A" stroke-width="7" fill="none" stroke-linecap="round">
+      <path d="M250 330 Q242 262 256 224"/>
+      <path d="M256 224 Q222 204 198 216"/><path d="M256 224 Q292 202 314 214"/>
+      <path d="M256 224 Q236 196 240 176"/><path d="M256 224 Q278 196 276 174"/>
+    </g>
+    <path d="M0 348 Q240 300 500 340 Q760 380 1020 338 Q1300 292 1600 344 L1600 420 L0 420 Z" fill="#160F3A"/>
+    <g fill="#0B0825">
+      <g transform="translate(600 286) scale(1.25)">
+        <ellipse cx="30" cy="20" rx="26" ry="14"/>
+        <rect x="9" y="30" width="7" height="22" rx="3"/><rect x="21" y="32" width="7" height="20" rx="3"/>
+        <rect x="37" y="32" width="7" height="20" rx="3"/><rect x="48" y="30" width="7" height="22" rx="3"/>
+        <path d="M46 14 L62 -12 L73 -6 L57 18 Z"/>
+        <ellipse cx="72" cy="-13" rx="12" ry="8.5" transform="rotate(-28 72 -13)"/>
+        <path d="M65 -21 q-3-17 3-19 q6 2 3 19 z"/><path d="M75 -22 q3-16 9-15 q3 5 -4 18 z"/>
+        <path d="M5 13 q-11 7 -9 19 q5-2 7-9 q2-6 5-7 z"/>
+      </g>
+      <g transform="translate(726 316) scale(.95)">
+        <ellipse cx="22" cy="16" rx="19" ry="13"/>
+        <rect x="10" y="26" width="5" height="14" rx="2"/><rect x="30" y="26" width="5" height="14" rx="2"/>
+        <circle cx="41" cy="9" r="8"/><path d="M36 2 q-4-7 1-8 q4 1 3 8 z"/>
+      </g>
+      <g transform="translate(800 228) scale(1.7)">
+        <path d="M0 7 q9-11 17-2 q8-9 17 2 q-9-4-17 5 q-8-9-17-5 z"/>
+      </g>
+    </g>
+  </svg>
+
   <div class="wrap">
-    <div class="lights" aria-hidden="true">
-      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-    </div>
-    <div class="hero-grid">
-      <div>
-        <p class="eyebrow on-dusk">A backyard drive-in &middot; December 2026</p>
-        <h1>Christmas<br>Car Movie<br><span class="line2">Show</span></h1>
-        <div class="feature">
-          <span class="k">This year&rsquo;s film</span>
-          <span class="t">The Star</span>
-          <span class="sub2">The Story of the First Christmas</span>
-          <span class="m">2017 &middot; 86 min &middot; Rated PG</span>
-          <a class="imdb" href="https://www.imdb.com/title/tt4587656/" target="_blank" rel="noopener">IMDb &rarr;</a>
-        </div>
-        <p class="lede">Free. Park in our backyard, stay in your car, and watch it on the big screen. Three cars a night, two nights only.</p>
-        <div class="cta-row">
-          <a class="btn btn-red" href="#reserve">Reserve a car</a>
-          <a class="btn btn-cream" href="#showtimes">See showtimes</a>
-        </div>
+    <div class="hero-inner">
+      <p class="showing">We are showing</p>
+      <h1>The Star</h1>
+      <p class="subtitle">The story of the first Christmas</p>
+      <p class="filmmeta">2017 &middot; 86 minutes &middot; Rated PG &middot; Sony Pictures Animation</p>
+      <p class="at">in our backyard, on a big screen, at the <b>Christmas Car Movie Show</b></p>
+      <div class="when">
+        <span class="pill">Fri, December 11</span>
+        <span class="pill">Fri, December 25</span>
+        <span class="pill">7:00 PM</span>
+        <span class="pill free">Free</span>
       </div>
-      <div>
-        <!-- Original illustration: our backyard screening, with the film's star on the screen -->
-        <svg class="scene" viewBox="0 0 800 560" role="img" aria-label="Illustration of three cars parked in a backyard in front of a big screen showing the Star of Bethlehem over the hills">
-          <defs>
-            <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#3C6FB5"/><stop offset=".45" stop-color="#78A8D8"/>
-              <stop offset=".78" stop-color="#F2BE86"/><stop offset="1" stop-color="#EE9A66"/>
-            </linearGradient>
-            <linearGradient id="screenG" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#1E3570"/><stop offset=".55" stop-color="#3D5FA8"/>
-              <stop offset="1" stop-color="#C98A5C"/>
-            </linearGradient>
-            <radialGradient id="starG" cx=".5" cy=".5" r=".5">
-              <stop offset="0" stop-color="#FFFBEA"/><stop offset=".35" stop-color="#FFE9A8"/>
-              <stop offset="1" stop-color="#F7B32B" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="grassG" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#2C8A5E"/><stop offset="1" stop-color="#176B46"/>
-            </linearGradient>
-            <clipPath id="screenClip"><rect x="118" y="78" width="564" height="300" rx="10"/></clipPath>
-          </defs>
-
-          <rect width="800" height="560" rx="16" fill="url(#skyG)"/>
-
-          <!-- evening stars -->
-          <g fill="#FFF6E9">
-            <circle cx="70" cy="60" r="3"/><circle cx="150" cy="38" r="2"/><circle cx="250" cy="52" r="2.4"/>
-            <circle cx="600" cy="40" r="2.2"/><circle cx="700" cy="66" r="3"/><circle cx="745" cy="130" r="2"/>
-            <circle cx="40" cy="150" r="2.2"/><circle cx="520" cy="30" r="2"/>
-          </g>
-
-          <!-- screen frame -->
-          <rect x="104" y="64" width="592" height="328" rx="18" fill="#FFF6E9"/>
-          <rect x="112" y="72" width="576" height="312" rx="13" fill="#2E1C12" opacity=".25"/>
-          <rect x="118" y="78" width="564" height="300" rx="10" fill="url(#screenG)"/>
-
-          <g clip-path="url(#screenClip)">
-            <!-- the star -->
-            <circle cx="430" cy="150" r="130" fill="url(#starG)"/>
-            <g transform="translate(430 150)" fill="#FFF8DC">
-              <path d="M0-58 L11-13 L56 0 L11 13 L0 58 L-11 13 L-56 0 L-11-13 Z"/>
-              <path d="M0-30 L6-7 L30 0 L6 7 L0 30 L-6 7 L-30 0 L-6-7 Z" fill="#FFFFFF"/>
-            </g>
-            <g stroke="#FFF8DC" stroke-width="2" opacity=".55">
-              <line x1="430" y1="150" x2="430" y2="30"/><line x1="430" y1="150" x2="430" y2="300"/>
-              <line x1="430" y1="150" x2="290" y2="150"/><line x1="430" y1="150" x2="570" y2="150"/>
-            </g>
-            <!-- hills and town -->
-            <path d="M118 300 Q220 232 320 282 Q400 322 470 286 Q560 240 682 300 L682 378 L118 378 Z" fill="#7A4E86"/>
-            <path d="M118 322 Q240 272 350 318 Q470 364 600 316 Q650 298 682 312 L682 378 L118 378 Z" fill="#5E3A6B"/>
-            <g fill="#3F2552">
-              <rect x="300" y="286" width="26" height="34"/><rect x="332" y="276" width="20" height="44"/>
-              <path d="M300 286 h26 l-13-11 z"/><circle cx="342" cy="276" r="10"/>
-              <rect x="358" y="290" width="22" height="30"/><path d="M358 290 h22 l-11-10 z"/>
-            </g>
-            <!-- palms -->
-            <g stroke="#3F2552" stroke-width="5" fill="none" stroke-linecap="round">
-              <path d="M180 378 Q176 330 186 302"/>
-              <path d="M186 302 Q164 288 150 296"/><path d="M186 302 Q208 286 222 294"/>
-              <path d="M186 302 Q172 282 176 268"/><path d="M186 302 Q200 282 198 266"/>
-            </g>
-            <!-- Bo, Ruth and Dave on the road -->
-            <g fill="#2E1C12" opacity=".92">
-              <g transform="translate(508 302) scale(0.72)"><ellipse cx="30" cy="20" rx="26" ry="14"/><rect x="9" y="30" width="7" height="22" rx="3"/><rect x="21" y="32" width="7" height="20" rx="3"/><rect x="37" y="32" width="7" height="20" rx="3"/><rect x="48" y="30" width="7" height="22" rx="3"/><path d="M46 14 L62 -12 L73 -6 L57 18 Z"/><ellipse cx="72" cy="-13" rx="12" ry="8.5" transform="rotate(-28 72 -13)"/><path d="M65 -21 q-3-17 3-19 q6 2 3 19 z"/><path d="M75 -22 q3-16 9-15 q3 5 -4 18 z"/><path d="M5 13 q-11 7 -9 19 q5-2 7-9 q2-6 5-7 z"/></g>
-              <g transform="translate(584 322) scale(0.6)"><ellipse cx="22" cy="16" rx="19" ry="13"/><rect x="10" y="26" width="5" height="14" rx="2"/><rect x="30" y="26" width="5" height="14" rx="2"/><circle cx="41" cy="9" r="8"/><path d="M36 2 q-4-7 1-8 q4 1 3 8 z"/></g>
-              <g transform="translate(466 288) scale(1.2)"><path d="M0 7 q9-11 17-2 q8-9 17 2 q-9-4-17 5 q-8-9-17-5 z"/></g>
-            </g>
-            <text x="400" y="356" text-anchor="middle" font-family="Baloo 2, Trebuchet MS, sans-serif" font-size="46" font-weight="800" fill="#FFF6E9">The Star</text>
-          </g>
-
-          <!-- screen legs -->
-          <rect x="196" y="392" width="16" height="54" rx="4" fill="#5B4636"/>
-          <rect x="588" y="392" width="16" height="54" rx="4" fill="#5B4636"/>
-
-          <!-- grass -->
-          <path d="M0 436 Q400 408 800 436 L800 560 L0 560 Z" fill="url(#grassG)"/>
-
-          <!-- a little garland on the fence line -->
-          <g>
-            <path d="M0 452 Q200 478 400 452 Q600 426 800 452" stroke="#13543A" stroke-width="3" fill="none" opacity=".5"/>
-            <circle cx="120" cy="466" r="6" fill="#F7B32B"/><circle cx="260" cy="470" r="6" fill="#D7263D"/>
-            <circle cx="400" cy="452" r="6" fill="#6FD08C"/><circle cx="540" cy="440" r="6" fill="#4F9FD8"/>
-            <circle cx="680" cy="442" r="6" fill="#F7B32B"/>
-          </g>
-
-          <!-- three cars, back view -->
-          <g>
-            <g transform="translate(150 470) scale(1.05)">
-              <path d="M8 44 q2-20 14-24 l10-16 q4-6 12-6 h36 q8 0 12 6 l10 16 q12 4 14 24 z" fill="#D7263D"/>
-              <path d="M30 22 q3-10 10-10 h30 q7 0 10 10 z" fill="#9FD2EC"/>
-              <circle cx="24" cy="46" r="8" fill="#2E1C12"/><circle cx="92" cy="46" r="8" fill="#2E1C12"/>
-              <rect x="14" y="34" width="10" height="5" rx="2" fill="#FFE9A8"/>
-              <rect x="92" y="34" width="10" height="5" rx="2" fill="#FFE9A8"/>
-            </g>
-            <g transform="translate(340 468) scale(1.08)">
-              <path d="M8 44 q2-20 14-24 l10-16 q4-6 12-6 h36 q8 0 12 6 l10 16 q12 4 14 24 z" fill="#1F7A54"/>
-              <path d="M30 22 q3-10 10-10 h30 q7 0 10 10 z" fill="#9FD2EC"/>
-              <circle cx="24" cy="46" r="8" fill="#2E1C12"/><circle cx="92" cy="46" r="8" fill="#2E1C12"/>
-              <rect x="14" y="34" width="10" height="5" rx="2" fill="#FFE9A8"/>
-              <rect x="92" y="34" width="10" height="5" rx="2" fill="#FFE9A8"/>
-            </g>
-            <g transform="translate(548 468) scale(1.02)">
-              <path d="M8 44 q2-20 14-24 l10-16 q4-6 12-6 h36 q8 0 12 6 l10 16 q12 4 14 24 z" fill="#4F9FD8"/>
-              <path d="M30 22 q3-10 10-10 h30 q7 0 10 10 z" fill="#9FD2EC"/>
-              <circle cx="24" cy="46" r="8" fill="#2E1C12"/><circle cx="92" cy="46" r="8" fill="#2E1C12"/>
-              <rect x="14" y="34" width="10" height="5" rx="2" fill="#FFE9A8"/>
-              <rect x="92" y="34" width="10" height="5" rx="2" fill="#FFE9A8"/>
-            </g>
-          </g>
-        </svg>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="#reserve">Reserve a car</a>
+        <a class="btn btn-ghost" href="#film">About the film</a>
       </div>
     </div>
   </div>
 </header>
 
-<main>
-  <section id="film">
+<div class="journey">
+
+  <section id="film" class="band-film">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">This year&rsquo;s feature</p>
-        <h2>One film, both nights</h2>
-        <p>Last year we ran two films across the evening. This year it is one &mdash; the Christmas story told by the animals who were standing right there when it happened.</p>
+      <div class="sec-head">
+        <p class="eyebrow beacon">The film</p>
+        <h2>Told by the animals who were there</h2>
       </div>
       <div class="film">
         <div class="poster">
-          <!-- Original poster art: the star over the stable road -->
-          <svg viewBox="0 0 400 480" role="img" aria-label="Poster illustration: the Star of Bethlehem shining over a donkey, a sheep and a dove on the road">
+          <svg viewBox="0 0 400 520" role="img" aria-label="Poster illustration: the Star of Bethlehem shining over a donkey, a sheep and a dove on the road">
             <defs>
               <linearGradient id="pSky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#13255A"/><stop offset=".5" stop-color="#2C4C96"/>
-                <stop offset="1" stop-color="#C97C4E"/>
+                <stop offset="0" stop-color="#0B0E33"/><stop offset=".42" stop-color="#2E2270"/>
+                <stop offset=".74" stop-color="#7E4273"/><stop offset="1" stop-color="#C9794E"/>
               </linearGradient>
               <radialGradient id="pStar" cx=".5" cy=".5" r=".5">
-                <stop offset="0" stop-color="#FFFDF2"/><stop offset=".3" stop-color="#FFE9A8"/>
-                <stop offset="1" stop-color="#F7B32B" stop-opacity="0"/>
+                <stop offset="0" stop-color="#FFFDF2"/><stop offset=".22" stop-color="#FFE7A3" stop-opacity=".8"/>
+                <stop offset="1" stop-color="#FFC24D" stop-opacity="0"/>
               </radialGradient>
             </defs>
-            <rect width="400" height="480" fill="url(#pSky)"/>
-            <g fill="#FFF6E9" opacity=".9">
-              <circle cx="46" cy="60" r="2.5"/><circle cx="110" cy="34" r="1.8"/><circle cx="330" cy="44" r="2.2"/>
-              <circle cx="366" cy="110" r="2.6"/><circle cx="30" cy="150" r="2"/><circle cx="250" cy="28" r="1.8"/>
+            <rect width="400" height="520" fill="url(#pSky)"/>
+            <g fill="#FFF7EA">
+              <circle cx="44" cy="58" r="2.4"/><circle cx="108" cy="32" r="1.7"/><circle cx="332" cy="46" r="2.1"/>
+              <circle cx="368" cy="112" r="2.5"/><circle cx="28" cy="148" r="1.9"/><circle cx="252" cy="26" r="1.7"/>
+              <circle cx="150" cy="84" r="1.5"/><circle cx="300" cy="170" r="1.6"/>
             </g>
-            <circle cx="200" cy="140" r="120" fill="url(#pStar)"/>
-            <g transform="translate(200 140)" fill="#FFF8DC">
-              <path d="M0-64 L12-14 L62 0 L12 14 L0 64 L-12 14 L-62 0 L-12-14 Z"/>
-              <path d="M0-32 L7-7 L32 0 L7 7 L0 32 L-7 7 L-32 0 L-7-7 Z" fill="#FFFFFF"/>
+            <circle cx="200" cy="150" r="140" fill="url(#pStar)"/>
+            <g stroke="#FFF8DC" stroke-width="2" opacity=".38">
+              <line x1="200" y1="150" x2="200" y2="14"/><line x1="200" y1="150" x2="200" y2="330"/>
+              <line x1="200" y1="150" x2="58" y2="150"/><line x1="200" y1="150" x2="342" y2="150"/>
             </g>
-            <g stroke="#FFF8DC" stroke-width="2" opacity=".4">
-              <line x1="200" y1="140" x2="200" y2="20"/><line x1="200" y1="140" x2="200" y2="300"/>
-              <line x1="200" y1="140" x2="80" y2="140"/><line x1="200" y1="140" x2="320" y2="140"/>
+            <path d="M200 66 L212 136 L282 150 L212 164 L200 234 L188 164 L118 150 L188 136 Z" fill="#FFF8DC"/>
+            <path d="M200 106 L206 144 L244 150 L206 156 L200 194 L194 156 L156 150 L194 144 Z" fill="#FFFFFF"/>
+            <path d="M0 360 Q92 294 184 340 Q264 380 326 346 Q368 322 400 348 L400 520 L0 520 Z" fill="#5E3270"/>
+            <path d="M0 394 Q112 344 214 388 Q316 432 400 382 L400 520 L0 520 Z" fill="#3E2056"/>
+            <g fill="#241038">
+              <rect x="250" y="346" width="30" height="42"/><path d="M250 346 h30 l-15-13 z"/>
+              <rect x="286" y="332" width="22" height="56"/><circle cx="297" cy="332" r="11"/>
             </g>
-            <path d="M0 330 Q90 268 180 312 Q260 350 320 318 Q362 296 400 320 L400 480 L0 480 Z" fill="#6B4080"/>
-            <path d="M0 362 Q110 316 210 358 Q310 398 400 352 L400 480 L0 480 Z" fill="#4A2A5C"/>
-            <g fill="#2E1840">
-              <rect x="248" y="318" width="30" height="40"/><path d="M248 318 h30 l-15-13 z"/>
-              <rect x="284" y="306" width="22" height="52"/><circle cx="295" cy="306" r="11"/>
+            <g stroke="#241038" stroke-width="6" fill="none" stroke-linecap="round">
+              <path d="M68 452 Q62 388 74 354"/>
+              <path d="M74 354 Q48 338 32 348"/><path d="M74 354 Q100 336 116 346"/>
+              <path d="M74 354 Q58 330 62 314"/><path d="M74 354 Q90 330 88 312"/>
             </g>
-            <g stroke="#2E1840" stroke-width="6" fill="none" stroke-linecap="round">
-              <path d="M70 420 Q64 360 76 328"/>
-              <path d="M76 328 Q50 312 34 322"/><path d="M76 328 Q102 310 118 320"/>
-              <path d="M76 328 Q60 304 64 288"/><path d="M76 328 Q92 304 90 286"/>
-            </g>
-            <g fill="#20102C">
-              <g transform="translate(146 392) scale(1.15)"><ellipse cx="30" cy="20" rx="26" ry="14"/><rect x="9" y="30" width="7" height="22" rx="3"/><rect x="21" y="32" width="7" height="20" rx="3"/><rect x="37" y="32" width="7" height="20" rx="3"/><rect x="48" y="30" width="7" height="22" rx="3"/><path d="M46 14 L62 -12 L73 -6 L57 18 Z"/><ellipse cx="72" cy="-13" rx="12" ry="8.5" transform="rotate(-28 72 -13)"/><path d="M65 -21 q-3-17 3-19 q6 2 3 19 z"/><path d="M75 -22 q3-16 9-15 q3 5 -4 18 z"/><path d="M5 13 q-11 7 -9 19 q5-2 7-9 q2-6 5-7 z"/></g>
-              <g transform="translate(248 412) scale(0.85)"><ellipse cx="22" cy="16" rx="19" ry="13"/><rect x="10" y="26" width="5" height="14" rx="2"/><rect x="30" y="26" width="5" height="14" rx="2"/><circle cx="41" cy="9" r="8"/><path d="M36 2 q-4-7 1-8 q4 1 3 8 z"/></g>
-              <g transform="translate(296 244) scale(1.6)"><path d="M0 7 q9-11 17-2 q8-9 17 2 q-9-4-17 5 q-8-9-17-5 z"/></g>
+            <g fill="#150825">
+              <g transform="translate(146 420) scale(1.25)">
+                <ellipse cx="30" cy="20" rx="26" ry="14"/>
+                <rect x="9" y="30" width="7" height="22" rx="3"/><rect x="21" y="32" width="7" height="20" rx="3"/>
+                <rect x="37" y="32" width="7" height="20" rx="3"/><rect x="48" y="30" width="7" height="22" rx="3"/>
+                <path d="M46 14 L62 -12 L73 -6 L57 18 Z"/>
+                <ellipse cx="72" cy="-13" rx="12" ry="8.5" transform="rotate(-28 72 -13)"/>
+                <path d="M65 -21 q-3-17 3-19 q6 2 3 19 z"/><path d="M75 -22 q3-16 9-15 q3 5 -4 18 z"/>
+                <path d="M5 13 q-11 7 -9 19 q5-2 7-9 q2-6 5-7 z"/>
+              </g>
+              <g transform="translate(252 448) scale(.9)">
+                <ellipse cx="22" cy="16" rx="19" ry="13"/>
+                <rect x="10" y="26" width="5" height="14" rx="2"/><rect x="30" y="26" width="5" height="14" rx="2"/>
+                <circle cx="41" cy="9" r="8"/><path d="M36 2 q-4-7 1-8 q4 1 3 8 z"/>
+              </g>
+              <g transform="translate(300 268) scale(1.5)">
+                <path d="M0 7 q9-11 17-2 q8-9 17 2 q-9-4-17 5 q-8-9-17-5 z"/>
+              </g>
             </g>
           </svg>
-          <div class="poster-foot">
-            <p class="t">The Star</p>
-            <p class="tagline">The Story of the First Christmas</p>
-            <p class="s">2017 &middot; 86 min &middot; Rated PG</p>
-          </div>
         </div>
         <div>
-          <p class="film-logline">A small but brave donkey and his animal friends become the unsung heroes of the first Christmas.</p>
-          <p class="film-body">Bo wants more out of life than walking in circles at the village mill. He breaks loose, picks up a sheep named Ruth and a dove named Dave along the way, and the three of them end up on the road to Bethlehem beside Mary and Joseph.</p>
-          <p class="film-body">It is animated, it is funny, and it keeps the nativity right at the center. Good for the children and for whoever is driving them.</p>
+          <p class="logline">A small but brave donkey and his animal friends become the unsung heroes of the first Christmas.</p>
+          <p class="prose">Bo wants more out of life than walking in circles at the village mill. He breaks loose, picks up a sheep named Ruth and a dove named Dave along the way, and the three of them end up on the road to Bethlehem, walking beside Mary and Joseph without quite realising what they are part of.</p>
+          <p class="prose">It is animated, it is funny, and it keeps the nativity right at the centre. Made for children, and easy on whoever is driving them.</p>
           <dl class="specs">
+            <div class="spec"><dt>Year</dt><dd>2017</dd></div>
             <div class="spec"><dt>Runtime</dt><dd>86 min</dd></div>
             <div class="spec"><dt>Rating</dt><dd>PG</dd></div>
-            <div class="spec"><dt>Released</dt><dd>2017</dd></div>
-            <div class="spec"><dt>Director</dt><dd>Timothy Reckart</dd></div>
+            <div class="spec"><dt>Director</dt><dd>T. Reckart</dd></div>
           </dl>
-          <p class="voices"><b>Studio:</b> Sony Pictures Animation, with Affirm Films and The Jim Henson Company.<br><b>Voices:</b> Steven Yeun, Gina Rodriguez, Zachary Levi, Keegan-Michael Key, Oprah Winfrey, Christopher Plummer.</p>
-          <p style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.75rem"><a class="btn btn-green" href="https://www.youtube.com/watch?v=tVgQuZf5o1M" target="_blank" rel="noopener">Watch the trailer</a><a class="btn btn-cream" href="https://www.imdb.com/title/tt4587656/" target="_blank" rel="noopener">See it on IMDb</a></p>
+          <p class="credits"><b>Studio:</b> Sony Pictures Animation, with Affirm Films and The Jim Henson Company.<br><b>Voices:</b> Steven Yeun, Gina Rodriguez, Zachary Levi, Keegan-Michael Key, Oprah Winfrey, Christopher Plummer.</p>
+          <div class="cta-row">
+            <a class="btn btn-ghost" href="https://www.youtube.com/watch?v=tVgQuZf5o1M" target="_blank" rel="noopener">Watch the trailer</a>
+            <a class="btn btn-ghost" href="https://www.imdb.com/title/tt4587656/" target="_blank" rel="noopener">IMDb</a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="showtimes" class="band-cream">
+  <section id="showtimes" class="band-show">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Showtimes</p>
-        <h2>Two nights in December</h2>
-        <p>Same film, same start time, three cars each. Pick whichever night suits your family.</p>
+      <div class="sec-head">
+        <p class="eyebrow beacon">Two nights</p>
+        <h2>Pick a night and follow it here</h2>
+        <p>The same film, the same hour, three cars each night. Six spots for the whole season.</p>
       </div>
-      <div class="shows">
-        <article class="show g">
-          <div class="show-top">
-            <div>
-              <p class="show-day">Friday</p>
-              <h3 class="show-date">December 11</h3>
-            </div>
-            <span class="tag tag-g">Opening night</span>
-          </div>
-          <div class="show-rows">
-            <p class="show-row"><span>Film starts</span><span>7:00 PM</span></p>
-            <p class="show-row"><span>Out by</span><span>8:40 PM</span></p>
-            <p class="show-row"><span>Cars left</span><span class="cars" data-cars="dec11"></span></p>
-          </div>
+      <div class="nights">
+        <article class="lantern">
+          <p class="dow">Friday</p>
+          <p class="date">December 11</p>
+          <p class="note">Opening night</p>
+          <p class="time">7:00 PM</p>
+          <p class="sub">Out by about 8:40</p>
+          <div class="seats" data-cars="dec11"></div>
+          <p class="seats-label" data-left="dec11">3 of 3 cars free</p>
         </article>
-        <article class="show r">
-          <div class="show-top">
-            <div>
-              <p class="show-day">Friday</p>
-              <h3 class="show-date">December 25</h3>
-            </div>
-            <span class="tag tag-r">Christmas night</span>
-          </div>
-          <div class="show-rows">
-            <p class="show-row"><span>Film starts</span><span>7:00 PM</span></p>
-            <p class="show-row"><span>Out by</span><span>8:40 PM</span></p>
-            <p class="show-row"><span>Cars left</span><span class="cars" data-cars="dec25"></span></p>
-          </div>
+        <article class="lantern">
+          <p class="dow">Friday</p>
+          <p class="date">December 25</p>
+          <p class="note">Christmas night</p>
+          <p class="time">7:00 PM</p>
+          <p class="sub">Out by about 8:40</p>
+          <div class="seats" data-cars="dec25"></div>
+          <p class="seats-label" data-left="dec25">3 of 3 cars free</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section id="how" class="band-green">
+  <section id="how" class="band-how">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow on-dusk">How the night works</p>
-        <h2>Three steps, then park</h2>
+      <div class="sec-head">
+        <p class="eyebrow beacon">The road in</p>
+        <h2>Three stops, then park</h2>
       </div>
-      <div class="steps">
-        <div class="step">
-          <p class="n">1</p>
-          <h3>Reserve your car</h3>
-          <p>One reservation covers the whole car &mdash; a couple, a family, however many seat belts you have. You are booking a parking spot, not a seat per person.</p>
+      <div class="road">
+        <div class="stop">
+          <p class="num">ONE</p>
+          <h3>Reserve the car</h3>
+          <p>One booking covers the whole car &mdash; a couple, a family, however many seat belts you have. You are holding a parking spot, not a seat each.</p>
         </div>
-        <div class="step">
-          <p class="n">2</p>
-          <h3>Arrive before 7</h3>
-          <p>Come down the driveway and we will point you to your spot. With three cars a night, getting in and parked takes a minute.</p>
+        <div class="stop">
+          <p class="num">TWO</p>
+          <h3>Arrive before seven</h3>
+          <p>Come down the driveway and we will wave you into your spot. With three cars a night, parking takes a minute.</p>
         </div>
-        <div class="step">
-          <p class="n">3</p>
-          <h3>Watch from your car</h3>
+        <div class="stop">
+          <p class="num">THREE</p>
+          <h3>Watch from the car</h3>
           <p>The screen goes up in the backyard and the film runs once, start to finish. Bring blankets &mdash; December is December.</p>
         </div>
       </div>
     </div>
   </section>
+</div>
 
-  <section id="reserve">
-    <div class="wrap">
-      <div class="ticket">
-        <div class="ticket-side">
-          <p class="eyebrow on-dusk">Reservations</p>
-          <h2>Claim one of six spots</h2>
-          <p class="intro">Three cars on December 11, three cars on December 25, free of charge. Fill this in and your spot is held &mdash; we will email you the address and the last details.</p>
-          <div class="stub">
-            <p class="admit">Admit<br>One Car</p>
-            <p class="sub">The Star &middot; 7:00 PM &middot; Free</p>
-            <hr>
-            <p class="note">Booking is per car, whoever is riding with you.</p>
-          </div>
+<div class="dawn-strip">
+  <p class="dawn-line">&ldquo;and the star&hellip; went before them&rdquo;<span class="ref">Matthew 2:9</span></p>
+  <svg viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="sunGlow" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#FFF9E8" stop-opacity=".95"/>
+        <stop offset=".34" stop-color="#FFE7A3" stop-opacity=".6"/>
+        <stop offset=".68" stop-color="#FFD089" stop-opacity=".22"/>
+        <stop offset="1" stop-color="#FFD089" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="800" cy="246" r="186" fill="url(#sunGlow)"/>
+    <circle cx="800" cy="246" r="56" fill="#FFF9E8" opacity=".92"/>
+    <path d="M0 232 Q220 186 460 226 Q700 266 940 224 Q1200 178 1420 228 Q1520 250 1600 232 L1600 300 L0 300 Z" fill="#F3C68F"/>
+    <path d="M0 266 Q260 232 520 266 Q780 300 1060 262 Q1340 224 1600 268 L1600 300 L0 300 Z" fill="#FFF7EA"/>
+  </svg>
+</div>
+
+<section id="reserve" class="band-light">
+  <div class="wrap">
+    <div class="reserve-grid">
+      <div>
+        <p class="eyebrow">Reservations</p>
+        <h2 style="font-size:clamp(2rem,6vw,3rem);margin-top:.6rem">Claim one of six spots</h2>
+        <p class="reserve-lead">Three cars on December 11. Three cars on December 25. Nothing to pay.</p>
+        <p class="reserve-note">Fill this in and the spot is held. We will email you the address and the last details before the night.</p>
+        <div class="stub">
+          <p class="admit">Admit<br>One Car</p>
+          <p class="meta">The Star &middot; 7:00 PM &middot; Free</p>
+          <hr>
+          <p class="fine">Booked per car, whoever is riding with you.</p>
         </div>
+      </div>
 
-        <div class="ticket-form">
-          <form id="bookForm" novalidate>
-            <fieldset>
-              <legend>Choose your night</legend>
-              <div class="nights">
-                <label class="night-opt" data-night-opt="dec11">
-                  <input type="radio" name="night" id="nightDec11" value="dec11" checked>
-                  <span class="nm">Friday, December 11</span>
-                  <span class="left" data-left-form="dec11">3 cars left</span>
-                </label>
-                <label class="night-opt" data-night-opt="dec25">
-                  <input type="radio" name="night" id="nightDec25" value="dec25">
-                  <span class="nm">Friday, December 25</span>
-                  <span class="left" data-left-form="dec25">3 cars left</span>
-                </label>
-              </div>
-            </fieldset>
-
-            <div>
-              <label class="lbl" for="name">Name</label>
-              <input type="text" id="name" name="name" autocomplete="name" required>
+      <div>
+        <form id="bookForm" novalidate>
+          <fieldset>
+            <legend>Choose your night</legend>
+            <div class="nights-pick">
+              <label class="night-opt" data-night-opt="dec11">
+                <input type="radio" name="night" id="nightDec11" value="dec11" checked>
+                <span class="nm">Friday, December 11</span>
+                <span class="left" data-left-form="dec11">3 cars left</span>
+              </label>
+              <label class="night-opt" data-night-opt="dec25">
+                <input type="radio" name="night" id="nightDec25" value="dec25">
+                <span class="nm">Friday, December 25</span>
+                <span class="left" data-left-form="dec25">3 cars left</span>
+              </label>
             </div>
+          </fieldset>
 
-            <div class="two">
-              <div>
-                <label class="lbl" for="email">Email</label>
-                <input type="email" id="email" name="email" autocomplete="email" required>
-              </div>
-              <div>
-                <label class="lbl" for="phone">Phone</label>
-                <input type="tel" id="phone" name="phone" autocomplete="tel" required>
-              </div>
-            </div>
-
-            <div>
-              <label class="lbl" for="people">People in the car</label>
-              <select id="people" name="people" required>
-                <option value="1">1</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4" selected>4</option>
-                <option value="5">5</option>
-                <option value="6">6</option>
-                <option value="7">7 or more</option>
-              </select>
-              <p class="hint">Just so we know how many to expect &mdash; it does not change your spot.</p>
-            </div>
-
-            <div>
-              <label class="lbl" for="notes">Anything we should know <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
-              <textarea id="notes" name="notes" rows="3"></textarea>
-            </div>
-
-            <div id="formMsg" hidden></div>
-
-            <button type="submit" class="btn btn-red" id="submitBtn">Reserve my car</button>
-          </form>
-
-          <div id="confirmation" class="done" hidden>
-            <div class="check" aria-hidden="true">&#10003;</div>
-            <h3>Your car is in</h3>
-            <p>We will email you the address and the last details before the night.</p>
-            <dl>
-              <div><dt>Night</dt><dd id="cNight"></dd></div>
-              <div><dt>Film starts</dt><dd>7:00 PM</dd></div>
-              <div><dt>Reserved for</dt><dd id="cName"></dd></div>
-              <div><dt>In the car</dt><dd id="cPeople"></dd></div>
-            </dl>
+          <div>
+            <label class="lbl" for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
           </div>
+
+          <div class="two">
+            <div>
+              <label class="lbl" for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+            </div>
+            <div>
+              <label class="lbl" for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" required>
+            </div>
+          </div>
+
+          <div>
+            <label class="lbl" for="people">People in the car</label>
+            <select id="people" name="people" required>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4" selected>4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7 or more</option>
+            </select>
+            <p class="hint">So we know how many to expect &mdash; it does not change your spot.</p>
+          </div>
+
+          <div>
+            <label class="lbl" for="notes">Anything we should know <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+            <textarea id="notes" name="notes" rows="3"></textarea>
+          </div>
+
+          <div id="formMsg" hidden></div>
+
+          <button type="submit" class="btn btn-ink" id="submitBtn">Reserve my car</button>
+        </form>
+
+        <div id="confirmation" class="done" hidden>
+          <div class="check" aria-hidden="true">&#10003;</div>
+          <h3>Your car is in</h3>
+          <p>We will email you the address and the last details before the night.</p>
+          <dl>
+            <div><dt>Night</dt><dd id="cNight"></dd></div>
+            <div><dt>Film starts</dt><dd>7:00 PM</dd></div>
+            <div><dt>Reserved for</dt><dd id="cName"></dd></div>
+            <div><dt>In the car</dt><dd id="cPeople"></dd></div>
+          </dl>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="details" class="band-cream">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Good to know</p>
-        <h2>Before you come</h2>
+<section class="band-light" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:2rem">
+      <p class="eyebrow">Good to know</p>
+      <h2 style="font-size:clamp(1.7rem,5vw,2.4rem);margin-top:.5rem">Before you come</h2>
+    </div>
+    <div class="knows">
+      <div class="know">
+        <h3>It is per car, not per person</h3>
+        <p>Book once for the car. Families, couples, a carful of friends &mdash; one reservation covers everyone riding with you.</p>
       </div>
-      <div class="details">
-        <div class="detail">
-          <h3>It is per car, not per person</h3>
-          <p>Book once for your car. Families, couples, a carful of friends &mdash; one reservation covers everyone riding with you.</p>
-        </div>
-        <div class="detail">
-          <h3>Six spots, that is all</h3>
-          <p>Our backyard fits three cars a night and we are opening two nights. When the six are gone, they are gone.</p>
-        </div>
-        <div class="detail">
-          <h3>It costs nothing</h3>
-          <p>There is no ticket and no charge. We are opening the backyard because it is Christmas &mdash; just reserve your car so we know to expect you.</p>
-        </div>
-        <div class="detail">
-          <h3>Bring the children</h3>
-          <p>The Star is rated PG and made for families. Animated, funny, and the nativity right at the heart of it.</p>
-        </div>
-        <div class="detail">
-          <h3>Where to go</h3>
-          <p>This is our home, so the address goes out with your confirmation rather than on the page.</p>
-        </div>
-        <div class="detail">
-          <h3>Cold or rain</h3>
-          <p>You are in your car, so a cold night is no problem. If the weather forces a change we will contact everyone who booked.</p>
-        </div>
+      <div class="know">
+        <h3>It costs nothing</h3>
+        <p>No ticket, no charge. We open the backyard because it is Christmas; the reservation only tells us to expect you.</p>
+      </div>
+      <div class="know">
+        <h3>Bring the children</h3>
+        <p>The Star is rated PG and made for families. Animated, funny, and the nativity right at the heart of it.</p>
+      </div>
+      <div class="know">
+        <h3>Where to go</h3>
+        <p>This is our home, so the address goes out with your confirmation rather than on this page.</p>
+      </div>
+      <div class="know">
+        <h3>Cold or rain</h3>
+        <p>You are in your car, so a cold night is no trouble. If the weather forces a change we will contact everyone who booked.</p>
+      </div>
+      <div class="know">
+        <h3>Six spots, that is all</h3>
+        <p>Three cars a night, two nights. When the six are gone, they are gone until next December.</p>
       </div>
     </div>
-  </section>
-</main>
+  </div>
+</section>
 
 <footer>
   <div class="wrap foot">
@@ -684,13 +717,83 @@
   </div>
 </footer>
 
+</div>
+
 <script>
   (function () {
     'use strict';
 
+    /* ---------- starfield ---------- */
+    var canvas = document.getElementById('stars');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (canvas && canvas.getContext) {
+      var ctx = canvas.getContext('2d');
+      var dots = [];
+      var raf = null;
+
+      function seed() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        var count = Math.round((window.innerWidth * window.innerHeight) / 7000);
+        dots = [];
+        for (var i = 0; i < count; i++) {
+          dots.push({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            r: Math.random() * 1.3 + .25,
+            base: Math.random() * .5 + .3,
+            speed: Math.random() * .0016 + .0005,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      function draw(t) {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (var i = 0; i < dots.length; i++) {
+          var d = dots[i];
+          var a = reduce ? d.base : d.base + Math.sin(t * d.speed + d.phase) * .3;
+          if (a < .04) a = .04;
+          ctx.globalAlpha = a;
+          ctx.fillStyle = i % 9 === 0 ? '#FFE7A3' : '#FFF7EA';
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        if (!reduce) raf = window.requestAnimationFrame(draw);
+      }
+
+      function fade() {
+        /* the stars belong to the night half of the page */
+        var dawn = document.querySelector('.dawn-strip');
+        if (!dawn) return;
+        var top = dawn.getBoundingClientRect().top;
+        var h = window.innerHeight;
+        var v = top > h ? 1 : (top < h * .25 ? 0 : (top - h * .25) / (h * .75));
+        canvas.style.opacity = String(Math.max(0, Math.min(1, v)));
+      }
+
+      seed();
+      if (reduce) draw(0); else raf = window.requestAnimationFrame(draw);
+      fade();
+
+      var resizeTimer = null;
+      window.addEventListener('resize', function () {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(function () { seed(); if (reduce) draw(0); fade(); }, 150);
+      });
+      window.addEventListener('scroll', fade, { passive: true });
+    }
+
+    /* ---------- booking ---------- */
     var CAPACITY = 3;
     var NIGHTS = { dec11: 'Friday, December 11', dec25: 'Friday, December 25' };
-    var CAR_COLORS = ['#D7263D', '#1F7A54', '#4F9FD8'];
+    var CAR_COLORS = ['#FFC24D', '#F0876B', '#8FD6B4'];
 
     var form = document.getElementById('bookForm');
     var msg = document.getElementById('formMsg');
@@ -700,8 +803,8 @@
     function carSvg(color, gone) {
       return '<svg viewBox="0 0 110 56" class="' + (gone ? 'gone' : '') + '" aria-hidden="true">' +
         '<path d="M8 44 q2-20 14-24 l10-16 q4-6 12-6 h36 q8 0 12 6 l10 16 q12 4 14 24 z" fill="' + color + '"/>' +
-        '<path d="M30 22 q3-10 10-10 h30 q7 0 10 10 z" fill="#9FD2EC"/>' +
-        '<circle cx="24" cy="46" r="8" fill="#2E1C12"/><circle cx="92" cy="46" r="8" fill="#2E1C12"/>' +
+        '<path d="M30 22 q3-10 10-10 h30 q7 0 10 10 z" fill="#2B2063"/>' +
+        '<circle cx="24" cy="46" r="8" fill="#160F3A"/><circle cx="92" cy="46" r="8" fill="#160F3A"/>' +
         '</svg>';
     }
 
@@ -717,12 +820,15 @@
         var taken = Math.min(CAPACITY, Math.max(0, (counts && counts[key]) || 0));
         var left = CAPACITY - taken;
 
-        var carsWrap = document.querySelector('[data-cars="' + key + '"]');
-        if (carsWrap) {
+        var wrap = document.querySelector('[data-cars="' + key + '"]');
+        if (wrap) {
           var html = '';
           for (var i = 0; i < CAPACITY; i++) html += carSvg(CAR_COLORS[i], i >= left);
-          carsWrap.innerHTML = html + '<span style="margin-left:.35rem">' + left + ' of ' + CAPACITY + '</span>';
+          wrap.innerHTML = html;
         }
+
+        var label = document.querySelector('[data-left="' + key + '"]');
+        if (label) label.textContent = left === 0 ? 'Full' : (left + ' of ' + CAPACITY + ' cars free');
 
         var formLeft = document.querySelector('[data-left-form="' + key + '"]');
         if (formLeft) formLeft.textContent = left === 0 ? 'Full' : (left === 1 ? '1 car left' : left + ' cars left');
@@ -749,7 +855,7 @@
       fetch('api/slots', { headers: { accept: 'application/json' } })
         .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('no api')); })
         .then(function (data) { if (data && data.counts) paint(data.counts); })
-        .catch(function () { /* no backend here: board stays at 3 of 3 */ });
+        .catch(function () { /* no backend here: the board stays at 3 of 3 */ });
     }
 
     form.addEventListener('submit', function (ev) {
