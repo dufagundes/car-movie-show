@@ -92,12 +92,22 @@
     text-shadow: 0 3px 0 rgba(166,25,46,.35), 0 14px 30px rgba(46,28,18,.3);
   }
   .hero h1 .line2 { color: var(--gold); display: block; }
-  .hero .year {
-    display: inline-block; margin-top: 1.1rem;
-    font-family: var(--font-display); font-weight: 700; font-size: 1rem; letter-spacing: .26em;
-    color: var(--green-dk); background: var(--paper);
-    padding: .35rem 1rem; border-radius: 2rem; box-shadow: var(--shadow-sm);
+  .feature {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.1rem;
+    background: var(--paper); border-radius: 1.1rem; padding: 1.1rem 1.4rem;
+    margin-top: 1.4rem; max-width: 30rem; box-shadow: var(--shadow);
   }
+  .feature .k {
+    font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--green-dk); background: rgba(31,122,84,.12);
+    padding: .3rem .75rem; border-radius: 2rem;
+  }
+  .feature .t {
+    width: 100%; font-family: var(--font-display); font-weight: 800; line-height: 1;
+    font-size: clamp(2.1rem, 7vw, 2.9rem); color: var(--night);
+  }
+  .feature .m { font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--red); }
+  .feature .imdb { font-size: .82rem; font-weight: 700; color: var(--green-dk); }
   .lede { color: #4A2E1E; font-size: clamp(1.05rem, 2.3vw, 1.2rem); font-weight: 600; max-width: 36ch; margin-top: 1.3rem; }
 
   .cta-row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.9rem; }
@@ -267,10 +277,15 @@
     </div>
     <div class="hero-grid">
       <div>
-        <p class="eyebrow on-dusk">A backyard drive-in &middot; Two nights only</p>
+        <p class="eyebrow on-dusk">A backyard drive-in &middot; December 2026</p>
         <h1>Christmas<br>Car Movie<br><span class="line2">Show</span></h1>
-        <p class="year">2026 &middot; Free to attend</p>
-        <p class="lede">Park in our backyard, stay in your car, and watch <em>The Star</em> on the big screen. Free, three cars a night, two nights only.</p>
+        <div class="feature">
+          <span class="k">This year&rsquo;s film</span>
+          <span class="t">The Star</span>
+          <span class="m">2017 &middot; 86 min &middot; Rated PG</span>
+          <a class="imdb" href="https://www.imdb.com/title/tt4587656/" target="_blank" rel="noopener">IMDb &rarr;</a>
+        </div>
+        <p class="lede">Free. Park in our backyard, stay in your car, and watch it on the big screen. Three cars a night, two nights only.</p>
         <div class="cta-row">
           <a class="btn btn-red" href="#reserve">Reserve a car</a>
           <a class="btn btn-cream" href="#showtimes">See showtimes</a>
@@ -343,6 +358,7 @@
               <g transform="translate(584 322) scale(0.6)"><ellipse cx="22" cy="16" rx="19" ry="13"/><rect x="10" y="26" width="5" height="14" rx="2"/><rect x="30" y="26" width="5" height="14" rx="2"/><circle cx="41" cy="9" r="8"/><path d="M36 2 q-4-7 1-8 q4 1 3 8 z"/></g>
               <g transform="translate(466 288) scale(1.2)"><path d="M0 7 q9-11 17-2 q8-9 17 2 q-9-4-17 5 q-8-9-17-5 z"/></g>
             </g>
+            <text x="400" y="356" text-anchor="middle" font-family="Baloo 2, Trebuchet MS, sans-serif" font-size="46" font-weight="800" fill="#FFF6E9">The Star</text>
           </g>
 
           <!-- screen legs -->
@@ -369,7 +385,7 @@
               <rect x="14" y="34" width="10" height="5" rx="2" fill="#FFE9A8"/>
               <rect x="92" y="34" width="10" height="5" rx="2" fill="#FFE9A8"/>
             </g>
-            <g transform="translate(340 480) scale(1.15)">
+            <g transform="translate(340 468) scale(1.08)">
               <path d="M8 44 q2-20 14-24 l10-16 q4-6 12-6 h36 q8 0 12 6 l10 16 q12 4 14 24 z" fill="#1F7A54"/>
               <path d="M30 22 q3-10 10-10 h30 q7 0 10 10 z" fill="#9FD2EC"/>
               <circle cx="24" cy="46" r="8" fill="#2E1C12"/><circle cx="92" cy="46" r="8" fill="#2E1C12"/>
@@ -458,7 +474,7 @@
             <div class="spec"><dt>Director</dt><dd>Timothy Reckart</dd></div>
           </dl>
           <p class="voices"><b>Studio:</b> Sony Pictures Animation, with Affirm Films and The Jim Henson Company.<br><b>Voices:</b> Steven Yeun, Gina Rodriguez, Zachary Levi, Keegan-Michael Key, Oprah Winfrey, Christopher Plummer.</p>
-          <p style="margin-top:1.5rem"><a class="btn btn-green" href="https://www.youtube.com/watch?v=gZNK1nkfWgQ" target="_blank" rel="noopener">Watch the trailer</a></p>
+          <p style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.75rem"><a class="btn btn-green" href="https://www.youtube.com/watch?v=gZNK1nkfWgQ" target="_blank" rel="noopener">Watch the trailer</a><a class="btn btn-cream" href="https://www.imdb.com/title/tt4587656/" target="_blank" rel="noopener">See it on IMDb</a></p>
         </div>
       </div>
     </div>
