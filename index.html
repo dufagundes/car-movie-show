@@ -1,0 +1,454 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Christmas Car Movie Show</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+  /* Layout: a night-sky single column. Projector-lit hero, then a two-card showtime
+     board, then a ticket-stub reservation panel. Committed dark theme on purpose —
+     the page is a drive-in after dark. */
+  :root {
+    --ink:      #0A1020;
+    --ink-2:    #111B2E;
+    --ink-3:    #18253C;
+    --cream:    #F5EEE3;
+    --muted:    #94A3BC;
+    --amber:    #F2B54C;
+    --amber-dk: #C98A24;
+    --berry:    #C9323D;
+    --pine:     #2C5A4A;
+    --line:     rgba(245,238,227,.14);
+    --font-display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+    --font-body: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 68rem;
+    margin-inline: auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 900; line-height: .95; text-wrap: balance; margin: 0; text-transform: uppercase; letter-spacing: .005em; }
+  p { margin: 0; }
+  a { color: var(--amber); }
+
+  .eyebrow {
+    font-family: var(--font-body);
+    font-size: .74rem;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin: 0;
+  }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+    padding-top: calc(env(safe-area-inset-top, 0px) + 4.5rem);
+    padding-bottom: 4rem;
+    background:
+      radial-gradient(130% 85% at 50% -12%, rgba(242,181,76,.26) 0%, rgba(242,181,76,.07) 38%, transparent 68%),
+      linear-gradient(180deg, #0C1526 0%, var(--ink) 72%);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero::after {
+    /* projector beam */
+    content: "";
+    position: absolute;
+    inset: -20% 50% auto auto;
+    width: 150%;
+    height: 120%;
+    transform: translateX(50%) rotate(8deg);
+    background: linear-gradient(100deg, transparent 42%, rgba(242,181,76,.055) 50%, transparent 58%);
+    pointer-events: none;
+  }
+  .hero > .wrap { position: relative; z-index: 1; }
+
+  .hero-grid { display: grid; gap: 2.75rem; grid-template-columns: 1fr; align-items: center; }
+  @media (min-width: 62rem) { .hero-grid { grid-template-columns: 1.08fr .92fr; gap: 3.5rem; } }
+
+  .hero h1 {
+    font-size: clamp(3rem, 11vw, 6.5rem);
+    margin: .7rem 0 0;
+  }
+  .hero h1 .yr { display: block; color: var(--amber); font-size: .34em; letter-spacing: .3em; font-weight: 700; margin-top: .9rem; }
+  .lede { color: var(--muted); font-size: clamp(1.03rem, 2.2vw, 1.18rem); max-width: 34ch; margin-top: 1.4rem; }
+
+  .cta-row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+  .btn {
+    display: inline-flex; align-items: center; gap: .55rem;
+    font-family: var(--font-body); font-size: .95rem; font-weight: 600;
+    padding: .85rem 1.5rem; border-radius: 2rem; text-decoration: none;
+    border: 1px solid transparent; cursor: pointer; transition: transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+  .btn-primary { background: var(--amber); color: #20160A; }
+  .btn-primary:hover { background: #FFC764; transform: translateY(-1px); }
+  .btn-ghost { border-color: var(--line); color: var(--cream); background: transparent; }
+  .btn-ghost:hover { border-color: var(--amber); color: var(--amber); }
+
+  /* the screen out in the yard */
+  .screen-art { position: relative; }
+  .screen {
+    aspect-ratio: 16 / 10;
+    max-width: 100%;
+    border-radius: .4rem;
+    background: linear-gradient(170deg, #F7EFE1 0%, #CBB69A 55%, #8E7A61 100%);
+    box-shadow: 0 0 0 .5rem #0E1727, 0 0 90px rgba(242,181,76,.3), 0 32px 60px rgba(0,0,0,.55);
+    display: grid; place-items: center;
+    position: relative; overflow: hidden;
+  }
+  .screen::before {
+    content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.05) 0 2px, transparent 2px 4px);
+  }
+  .screen-text { position: relative; text-align: center; color: #2A2013; padding: 1.25rem; }
+  .screen-text .small { font-size: .68rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; opacity: .72; }
+  .screen-text .big { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; font-size: clamp(1.4rem, 4.5vw, 2.1rem); line-height: 1; margin-top: .45rem; }
+  .posts { display: flex; justify-content: space-between; padding: 0 14%; }
+  .posts span { display: block; width: .55rem; height: 2.2rem; background: linear-gradient(180deg, #2A3650, #141E31); border-radius: 0 0 .2rem .2rem; }
+
+  /* ---------- generic section ---------- */
+  section { padding-block: clamp(3.25rem, 7vw, 5rem); }
+  .section-head { display: flex; flex-direction: column; gap: .5rem; margin-bottom: 2.25rem; }
+  .section-head h2 { font-size: clamp(1.9rem, 5.5vw, 2.9rem); }
+  .section-head p { color: var(--muted); max-width: 58ch; }
+
+  .band { background: var(--ink-2); border-block: 1px solid var(--line); }
+
+  /* ---------- the film ---------- */
+  .film { display: grid; gap: 1.75rem; grid-template-columns: 1fr; }
+  @media (min-width: 52rem) { .film { grid-template-columns: auto 1fr; align-items: start; gap: 2.5rem; } }
+  .reel {
+    width: 7.5rem; height: 7.5rem; border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, var(--ink-3) 0 18%, #0D1627 18% 22%, var(--ink-3) 22% 100%);
+    border: 1px solid var(--line);
+    display: grid; place-items: center; position: relative; flex: none;
+  }
+  .reel span { position: absolute; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--ink); border: 1px solid var(--line); }
+  .reel span:nth-child(1) { top: .9rem; }
+  .reel span:nth-child(2) { bottom: .9rem; }
+  .reel span:nth-child(3) { left: .9rem; }
+  .reel span:nth-child(4) { right: .9rem; }
+
+  .film-title {
+    font-family: var(--font-display); font-weight: 900; text-transform: uppercase;
+    font-size: clamp(1.75rem, 5vw, 2.6rem); line-height: 1; margin: 0;
+  }
+  .pending {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-family: var(--font-body); font-size: .72rem; font-weight: 600;
+    letter-spacing: .14em; text-transform: uppercase;
+    color: var(--amber); background: rgba(242,181,76,.12);
+    border: 1px dashed var(--amber-dk); border-radius: 2rem;
+    padding: .4rem .85rem; margin-bottom: .9rem;
+  }
+  .film-body { color: var(--muted); max-width: 58ch; margin-top: 1rem; }
+  .film-meta { display: flex; flex-wrap: wrap; gap: 1.75rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .film-meta div { min-width: 0; }
+  .film-meta dt { font-size: .7rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .film-meta dd { margin: .3rem 0 0; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; text-transform: uppercase; }
+
+  /* ---------- showtimes ---------- */
+  .shows { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+  @media (min-width: 46rem) { .shows { grid-template-columns: 1fr 1fr; } }
+
+  .show {
+    position: relative; min-width: 0;
+    background: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: .9rem;
+    padding: 1.6rem 1.5rem;
+    display: flex; flex-direction: column; gap: 1rem;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .band .show { background: #0D1627; }
+  .show:hover { border-color: rgba(242,181,76,.45); }
+  .show-top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  .show-day { font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .show-date { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; font-size: clamp(1.7rem, 5vw, 2.3rem); line-height: .95; margin: .25rem 0 0; font-variant-numeric: tabular-nums; }
+  .tag { font-size: .66rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; padding: .3rem .6rem; border-radius: 2rem; white-space: nowrap; }
+  .tag-berry { background: rgba(201,50,61,.18); color: #F08A92; border: 1px solid rgba(201,50,61,.45); }
+  .tag-pine { background: rgba(44,90,74,.25); color: #7FC4AC; border: 1px solid rgba(44,90,74,.6); }
+  .show-rows { display: grid; gap: .55rem; margin-top: .25rem; }
+  .show-row { display: flex; justify-content: space-between; gap: 1rem; font-size: .93rem; border-bottom: 1px dotted var(--line); padding-bottom: .55rem; }
+  .show-row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .show-row span:first-child { color: var(--muted); }
+  .show-row span:last-child { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+  .cars { display: flex; gap: .35rem; align-items: center; }
+  .cars i { width: 1.45rem; height: .85rem; border-radius: .18rem .35rem .18rem .18rem; background: var(--amber); display: block; }
+
+  /* ---------- steps ---------- */
+  .steps { display: grid; gap: 1.25rem; grid-template-columns: 1fr; counter-reset: s; }
+  @media (min-width: 46rem) { .steps { grid-template-columns: repeat(3, 1fr); } }
+  .step { min-width: 0; padding-top: 1.1rem; border-top: 2px solid var(--amber); }
+  .step .n { font-family: var(--font-display); font-weight: 900; font-size: .95rem; letter-spacing: .1em; color: var(--amber); }
+  .step h3 { font-size: 1.3rem; margin: .5rem 0 .5rem; }
+  .step p { color: var(--muted); font-size: .95rem; }
+
+  /* ---------- reserve ---------- */
+  .ticket {
+    background: linear-gradient(135deg, var(--ink-2) 0%, #142135 100%);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    padding: clamp(1.6rem, 4vw, 2.75rem);
+    display: grid; gap: 2rem; grid-template-columns: 1fr;
+  }
+  @media (min-width: 54rem) { .ticket { grid-template-columns: 1.15fr .85fr; gap: 3rem; align-items: center; } }
+  .ticket h2 { font-size: clamp(1.8rem, 5vw, 2.6rem); }
+  .ticket p { color: var(--muted); margin-top: .9rem; max-width: 46ch; }
+  .picker { display: grid; gap: .6rem; margin-top: 1.5rem; }
+  .pick {
+    display: flex; align-items: center; gap: .8rem;
+    border: 1px solid var(--line); background: rgba(10,16,32,.55);
+    border-radius: .65rem; padding: .85rem 1rem;
+    cursor: pointer; font-size: .95rem; text-align: left; width: 100%;
+    color: var(--cream); font-family: inherit;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .pick:hover { border-color: rgba(242,181,76,.5); }
+  .pick[aria-pressed="true"] { border-color: var(--amber); background: rgba(242,181,76,.1); }
+  .pick .dot { width: 1rem; height: 1rem; border-radius: 50%; border: 2px solid var(--muted); flex: none; }
+  .pick[aria-pressed="true"] .dot { border-color: var(--amber); background: var(--amber); box-shadow: inset 0 0 0 3px var(--ink-2); }
+  .pick b { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .pick em { font-style: normal; color: var(--muted); margin-left: auto; font-size: .85rem; white-space: nowrap; }
+
+  .stub {
+    border: 1px dashed var(--amber-dk);
+    border-radius: .75rem;
+    padding: 1.5rem;
+    background: rgba(242,181,76,.07);
+    text-align: center;
+  }
+  .stub .admit { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; font-size: clamp(1.5rem, 4.5vw, 2rem); line-height: 1; }
+  .stub .sub { font-size: .72rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--amber); margin-top: .6rem; }
+  .stub hr { border: 0; border-top: 1px dashed var(--amber-dk); margin: 1.15rem 0; }
+  .stub .note { font-size: .88rem; color: var(--muted); }
+
+  /* ---------- details ---------- */
+  .details { display: grid; gap: 1.5rem 2.5rem; grid-template-columns: 1fr; }
+  @media (min-width: 46rem) { .details { grid-template-columns: 1fr 1fr; } }
+  .detail { min-width: 0; }
+  .detail h3 { font-size: 1.15rem; }
+  .detail p { color: var(--muted); font-size: .95rem; margin-top: .45rem; }
+
+  footer { border-top: 1px solid var(--line); padding-block: 2.5rem; }
+  .foot { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: baseline; justify-content: space-between; }
+  .foot .mark { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; font-size: 1.1rem; letter-spacing: .04em; }
+  .foot p { color: var(--muted); font-size: .85rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+    .btn:hover { transform: none; }
+  }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">A backyard drive-in &middot; Two nights only</p>
+        <h1>Christmas<br>Car Movie<br>Show<span class="yr">2026</span></h1>
+        <p class="lede">Pull into our backyard, stay in your car, and watch a Christmas short film on the big screen. Three cars a night, two nights, no tickets at the gate.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#reserve">Reserve a car</a>
+          <a class="btn btn-ghost" href="#showtimes">See showtimes</a>
+        </div>
+      </div>
+      <div class="screen-art">
+        <div class="screen">
+          <div class="screen-text">
+            <p class="small">Tonight&rsquo;s feature</p>
+            <p class="big">One Christmas<br>Short Film</p>
+          </div>
+        </div>
+        <div class="posts"><span></span><span></span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="film">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">This year&rsquo;s feature</p>
+        <h2>One film, one story</h2>
+        <p>Last year we showed two films across the evening. This year it&rsquo;s a single Christian short film, so the night is shorter and the story is the whole point.</p>
+      </div>
+      <div class="film">
+        <div class="reel" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <div>
+          <p class="pending">Title announced soon</p>
+          <h3 class="film-title">From the Trees&hellip;</h3>
+          <p class="film-body">A Christian short film, shown once each night on a screen set up in the backyard. The full title and a short synopsis go here as soon as they are confirmed.</p>
+          <dl class="film-meta">
+            <div><dt>Format</dt><dd>Short film</dd></div>
+            <div><dt>Screenings</dt><dd>2 nights</dd></div>
+            <div><dt>Evening runs</dt><dd>7 &ndash; 9 PM</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="showtimes" class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Showtimes</p>
+        <h2>Two nights in December</h2>
+        <p>Both nights show the same film and start at the same time. Pick whichever night suits your family &mdash; each one holds three cars.</p>
+      </div>
+      <div class="shows">
+        <article class="show">
+          <div class="show-top">
+            <div>
+              <p class="show-day">Friday</p>
+              <h3 class="show-date">December 11</h3>
+            </div>
+            <span class="tag tag-pine">Opening night</span>
+          </div>
+          <div class="show-rows">
+            <p class="show-row"><span>Film starts</span><span>7:00 PM</span></p>
+            <p class="show-row"><span>Evening ends by</span><span>9:00 PM</span></p>
+            <p class="show-row"><span>Space for</span><span class="cars"><i></i><i></i><i></i> 3 cars</span></p>
+          </div>
+        </article>
+        <article class="show">
+          <div class="show-top">
+            <div>
+              <p class="show-day">Friday</p>
+              <h3 class="show-date">December 25</h3>
+            </div>
+            <span class="tag tag-berry">Christmas night</span>
+          </div>
+          <div class="show-rows">
+            <p class="show-row"><span>Film starts</span><span>7:00 PM</span></p>
+            <p class="show-row"><span>Evening ends by</span><span>9:00 PM</span></p>
+            <p class="show-row"><span>Space for</span><span class="cars"><i></i><i></i><i></i> 3 cars</span></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How the night works</p>
+        <h2>Three steps, then park</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <p class="n">STEP 01</p>
+          <h3>Reserve your car</h3>
+          <p>One reservation covers the whole car &mdash; a couple, a family, however many seat belts you have. You book a parking spot, not a seat per person.</p>
+        </div>
+        <div class="step">
+          <p class="n">STEP 02</p>
+          <h3>Arrive before 7</h3>
+          <p>Come down the driveway and we&rsquo;ll point you to your spot. With only three cars a night, getting in and parked is quick.</p>
+        </div>
+        <div class="step">
+          <p class="n">STEP 03</p>
+          <h3>Watch from your car</h3>
+          <p>The screen goes up in the backyard and the film plays once, start to finish. Bring blankets &mdash; December is December.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reserve" class="band">
+    <div class="wrap">
+      <div class="ticket">
+        <div>
+          <p class="eyebrow">Reservations</p>
+          <h2>Claim one of six spots</h2>
+          <p>Three cars on December 11, three cars on December 25. Choose a night and we&rsquo;ll take your details on the next screen.</p>
+          <div class="picker" role="group" aria-label="Choose a night">
+            <button type="button" class="pick" aria-pressed="true" data-night="December 11">
+              <span class="dot" aria-hidden="true"></span>
+              <b>Friday, December 11</b> <em>7:00 PM</em>
+            </button>
+            <button type="button" class="pick" aria-pressed="false" data-night="December 25">
+              <span class="dot" aria-hidden="true"></span>
+              <b>Friday, December 25</b> <em>7:00 PM</em>
+            </button>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" id="bookLink" href="https://christmascarmovieshow.simplybook.me/v2/book/" target="_blank" rel="noopener">Book December 11</a>
+          </div>
+        </div>
+        <div class="stub">
+          <p class="admit">Admit<br>One Car</p>
+          <p class="sub">Christmas Car Movie Show</p>
+          <hr>
+          <p class="note">Booking is per car. We send the address and the last details with your confirmation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="details">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Good to know</p>
+        <h2>Before you come</h2>
+      </div>
+      <div class="details">
+        <div class="detail">
+          <h3>It&rsquo;s per car, not per person</h3>
+          <p>Book once for your car. Families, couples, a carful of friends &mdash; one reservation covers everyone riding with you.</p>
+        </div>
+        <div class="detail">
+          <h3>Six spots, all season</h3>
+          <p>Our backyard fits three cars a night and we are opening two nights. When the six are gone, they are gone.</p>
+        </div>
+        <div class="detail">
+          <h3>Where to go</h3>
+          <p>This is our home, so the address goes out with your confirmation rather than on the page.</p>
+        </div>
+        <div class="detail">
+          <h3>Rain or cold</h3>
+          <p>You are in your car, so a cold night is no problem. If weather forces a change we will contact everyone who booked.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p class="mark">Christmas Car Movie Show &middot; 2026</p>
+    <p>A backyard drive-in. December 11 and December 25, 7:00 PM.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var picks = Array.prototype.slice.call(document.querySelectorAll('.pick'));
+    var link = document.getElementById('bookLink');
+    picks.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        picks.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+        link.textContent = 'Book ' + btn.dataset.night;
+      });
+    });
+  })();
+</script>
