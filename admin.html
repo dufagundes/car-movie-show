@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bookings &middot; Christmas Car Movie Show</title>
+<style>
+  :root {
+    --cream:#FFF6E9; --paper:#fff; --ink:#2E1C12; --soft:#7A6251;
+    --red:#D7263D; --green:#1F7A54; --green-dk:#13543A; --line:rgba(46,28,18,.14);
+    color-scheme: light;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--cream); color:var(--ink); font:16px/1.6 "Nunito Sans",ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  .wrap { max-width:60rem; margin-inline:auto; padding:2rem max(16px,env(safe-area-inset-left,0px)) 4rem max(16px,env(safe-area-inset-right,0px)); }
+  h1 { font-size:1.8rem; margin:0 0 .25rem; color:var(--green-dk); }
+  .sub { color:var(--soft); margin:0 0 2rem; }
+  form { display:flex; flex-wrap:wrap; gap:.6rem; margin-bottom:2rem; }
+  input { flex:1 1 16rem; min-width:0; font:inherit; padding:.65rem .85rem; border:2px solid var(--line); border-radius:.6rem; background:var(--paper); color:var(--ink); }
+  button { font:inherit; font-weight:700; padding:.65rem 1.4rem; border:0; border-radius:.6rem; background:var(--green); color:var(--paper); cursor:pointer; }
+  button:hover { background:var(--green-dk); }
+  .msg { padding:.8rem 1rem; border-radius:.6rem; border:2px solid var(--red); background:rgba(215,38,61,.08); color:var(--red); font-weight:600; margin-bottom:1.5rem; }
+  .night { background:var(--paper); border-radius:.9rem; padding:1.25rem 1.4rem; margin-bottom:1.25rem; box-shadow:0 6px 16px rgba(46,28,18,.1); }
+  .night h2 { font-size:1.25rem; margin:0 0 .15rem; }
+  .night .cap { color:var(--soft); font-size:.9rem; margin:0 0 1rem; }
+  table { width:100%; border-collapse:collapse; font-size:.93rem; }
+  th, td { text-align:left; padding:.55rem .5rem; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--soft); }
+  td.num { font-variant-numeric:tabular-nums; }
+  .empty { color:var(--soft); font-style:italic; }
+  .scroll { overflow-x:auto; }
+  @media (max-width:40rem) { .wrap { padding-top:1.25rem; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Bookings</h1>
+  <p class="sub">Christmas Car Movie Show &middot; The Star &middot; December 11 and 25, 7:00 PM</p>
+
+  <form id="keyForm">
+    <input type="password" id="key" placeholder="Admin key" autocomplete="current-password" required>
+    <button type="submit">Show bookings</button>
+  </form>
+
+  <div id="msg" class="msg" hidden></div>
+  <div id="out"></div>
+</div>
+
+<script>
+  (function () {
+    'use strict';
+    var form = document.getElementById('keyForm');
+    var msg = document.getElementById('msg');
+    var out = document.getElementById('out');
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c];
+      });
+    }
+
+    function render(data) {
+      var nights = data.nights || {};
+      var bookings = data.bookings || [];
+      var html = '';
+
+      Object.keys(nights).forEach(function (key) {
+        var night = nights[key];
+        var rows = bookings.filter(function (b) { return b.night === key; });
+        html += '<div class="night"><h2>' + esc(night.label) + '</h2>' +
+          '<p class="cap">' + rows.length + ' of ' + night.capacity + ' cars booked</p>';
+
+        if (!rows.length) {
+          html += '<p class="empty">No bookings yet.</p>';
+        } else {
+          html += '<div class="scroll"><table><thead><tr>' +
+            '<th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>People</th><th>Notes</th><th>Booked</th>' +
+            '</tr></thead><tbody>';
+          rows.forEach(function (b) {
+            html += '<tr>' +
+              '<td class="num">' + esc(b.spot) + '</td>' +
+              '<td>' + esc(b.name) + '</td>' +
+              '<td>' + esc(b.email) + '</td>' +
+              '<td class="num">' + esc(b.phone) + '</td>' +
+              '<td class="num">' + esc(b.people) + '</td>' +
+              '<td>' + esc(b.notes) + '</td>' +
+              '<td class="num">' + esc((b.createdAt || '').slice(0, 10)) + '</td>' +
+              '</tr>';
+          });
+          html += '</tbody></table></div>';
+        }
+        html += '</div>';
+      });
+
+      out.innerHTML = html;
+    }
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      msg.hidden = true;
+      out.innerHTML = '';
+      var key = document.getElementById('key').value;
+
+      fetch('api/bookings', { headers: { 'x-admin-key': key, accept: 'application/json' } })
+        .then(function (r) { return r.json().then(function (b) { return { ok: r.ok, body: b }; }); })
+        .then(function (res) {
+          if (!res.ok) {
+            msg.textContent = res.body && res.body.error ? res.body.error : 'Could not load the bookings.';
+            msg.hidden = false;
+            return;
+          }
+          render(res.body);
+        })
+        .catch(function () {
+          msg.textContent = 'Could not reach the server.';
+          msg.hidden = false;
+        });
+    });
+  })();
+</script>
+</body>
+</html>
