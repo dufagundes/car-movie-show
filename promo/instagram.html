@@ -60,16 +60,18 @@
 
   /* ---------- S2 film ---------- */
   #s2 { background:var(--cream); }
-  #s2 .pad { flex:1; display:flex; flex-direction:column; justify-content:center; padding:62px 70px; min-height:0; }
-  #s2 .head { display:flex; justify-content:space-between; align-items:flex-start; }
-  #s2 .grid { display:grid; grid-template-columns:400px 1fr; gap:48px; align-items:center; margin-top:44px; }
+  #s2 .pad { flex:1; display:flex; flex-direction:column; justify-content:center; padding:60px 70px; min-height:0; }
+  #s2 .head { display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:flex-start; }
+  #s2 .grid { display:grid; grid-template-columns:366px 1fr; gap:44px; align-items:center; margin-top:36px; }
   #s2 .strip { flex:none; background:var(--green-dk); color:var(--paper); font-family:var(--display); font-weight:800; font-size:42px; letter-spacing:.04em; text-align:center; padding:26px 20px; }
   #s2 .poster { border-radius:24px; overflow:hidden; box-shadow:0 20px 50px rgba(46,28,18,.22); background:var(--night); }
   #s2 .poster svg { width:100%; height:auto; display:block; }
-  #s2 h2 { font-size:116px; color:var(--night); line-height:.92; }
-  #s2 .meta { font-family:var(--body); font-size:26px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--red); margin-top:16px; }
-  #s2 p { font-size:31px; line-height:1.45; color:var(--ink); margin-top:28px; }
-  #s2 .studio { font-size:23px; color:var(--soft); margin-top:26px; line-height:1.4; }
+  #s2 h2 { font-size:100px; color:var(--night); line-height:.92; }
+  #s2 .tagline { font-size:25px; font-weight:800; color:var(--green); margin-top:8px; }
+  #s2 .meta { font-family:var(--body); font-size:26px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--red); margin-top:14px; }
+  #s2 .logline { font-family:var(--display); font-weight:800; font-size:36px; line-height:1.15; color:var(--green-dk); margin-top:22px; }
+  #s2 p { font-size:27px; line-height:1.4; color:var(--ink); margin-top:20px; }
+  #s2 .studio { font-size:21px; color:var(--soft); margin-top:20px; line-height:1.35; }
 
   /* ---------- S3 dates ---------- */
   #s3 { background:var(--green-dk); padding:70px; align-items:center; justify-content:center; }
@@ -207,7 +209,7 @@
   <div class="pad">
   <div class="head">
     <span class="chip chip-green">This year&rsquo;s feature</span>
-    <span class="chip chip-gold">One film, both nights</span>
+    <span class="chip chip-gold">Both nights</span>
   </div>
   <div class="grid">
     <div class="poster">
@@ -254,9 +256,10 @@
     </div>
     <div>
       <h2>The Star</h2>
+      <p class="tagline">The Story of the First Christmas</p>
       <p class="meta">2017 &middot; 86 min &middot; Rated PG</p>
-      <p>Bo is a small donkey who wants more out of life than the village mill. He breaks loose, picks up a sheep and a dove along the way, and the three of them end up on the road to Bethlehem beside Mary and Joseph.</p>
-      <p>Animated, funny, and the nativity right at the heart of it.</p>
+      <p class="logline">A small but brave donkey and his animal friends become the unsung heroes of the first Christmas.</p>
+      <p>Bo breaks loose from the village mill, picks up a sheep and a dove along the way, and the three of them end up on the road to Bethlehem beside Mary and Joseph.</p>
       <p class="studio">Sony Pictures Animation, with Affirm Films and The Jim Henson Company.<br>Voices: Steven Yeun, Gina Rodriguez, Zachary Levi, Oprah Winfrey.</p>
     </div>
   </div>

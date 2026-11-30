@@ -106,6 +106,7 @@
     width: 100%; font-family: var(--font-display); font-weight: 800; line-height: 1;
     font-size: clamp(2.1rem, 7vw, 2.9rem); color: var(--night);
   }
+  .feature .sub2 { width: 100%; font-size: .88rem; font-weight: 600; color: var(--ink-soft); margin-top: -.3rem; }
   .feature .m { font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--red); }
   .feature .imdb { font-size: .82rem; font-weight: 700; color: var(--green-dk); }
   .lede { color: #4A2E1E; font-size: clamp(1.05rem, 2.3vw, 1.2rem); font-weight: 600; max-width: 36ch; margin-top: 1.3rem; }
@@ -146,8 +147,10 @@
   .poster svg { width: 100%; height: auto; display: block; }
   .poster-foot { background: var(--paper); padding: 1rem 1.15rem; }
   .poster-foot .t { font-family: var(--font-display); font-weight: 800; font-size: 1.75rem; line-height: 1; color: var(--night); }
+  .poster-foot .tagline { font-size: .82rem; font-weight: 700; color: var(--red); margin-top: .2rem; }
   .poster-foot .s { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); margin-top: .3rem; }
 
+  .film-logline { font-family: var(--font-display); font-weight: 700; line-height: 1.18; font-size: clamp(1.35rem, 3.4vw, 1.8rem); color: var(--green-dk); max-width: 30ch; }
   .film-body { color: var(--ink-soft); max-width: 56ch; }
   .film-body + .film-body { margin-top: .9rem; }
   .film-lead { font-size: 1.1rem; font-weight: 600; color: var(--ink); }
@@ -282,6 +285,7 @@
         <div class="feature">
           <span class="k">This year&rsquo;s film</span>
           <span class="t">The Star</span>
+          <span class="sub2">The Story of the First Christmas</span>
           <span class="m">2017 &middot; 86 min &middot; Rated PG</span>
           <a class="imdb" href="https://www.imdb.com/title/tt4587656/" target="_blank" rel="noopener">IMDb &rarr;</a>
         </div>
@@ -461,11 +465,13 @@
           </svg>
           <div class="poster-foot">
             <p class="t">The Star</p>
+            <p class="tagline">The Story of the First Christmas</p>
             <p class="s">2017 &middot; 86 min &middot; Rated PG</p>
           </div>
         </div>
         <div>
-          <p class="film-body film-lead">Bo is a small donkey who wants more out of life than walking in circles at the village mill. He breaks loose, picks up a sheep named Ruth and a dove named Dave along the way, and the three of them end up on the road to Bethlehem beside Mary and Joseph &mdash; unlikely heroes of the first Christmas.</p>
+          <p class="film-logline">A small but brave donkey and his animal friends become the unsung heroes of the first Christmas.</p>
+          <p class="film-body">Bo wants more out of life than walking in circles at the village mill. He breaks loose, picks up a sheep named Ruth and a dove named Dave along the way, and the three of them end up on the road to Bethlehem beside Mary and Joseph.</p>
           <p class="film-body">It is animated, it is funny, and it keeps the nativity right at the center. Good for the children and for whoever is driving them.</p>
           <dl class="specs">
             <div class="spec"><dt>Runtime</dt><dd>86 min</dd></div>
