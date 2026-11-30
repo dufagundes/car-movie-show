@@ -74,7 +74,7 @@
           html += '<p class="empty">No bookings yet.</p>';
         } else {
           html += '<div class="scroll"><table><thead><tr>' +
-            '<th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>People</th><th>Notes</th><th>Booked</th>' +
+            '<th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>Adults</th><th>Children</th><th>Vehicle</th><th>Notes</th><th>Booked</th>' +
             '</tr></thead><tbody>';
           rows.forEach(function (b) {
             html += '<tr>' +
@@ -82,7 +82,9 @@
               '<td>' + esc(b.name) + '</td>' +
               '<td>' + esc(b.email) + '</td>' +
               '<td class="num">' + esc(b.phone) + '</td>' +
-              '<td class="num">' + esc(b.people) + '</td>' +
+              '<td class="num">' + esc(b.adults != null ? b.adults : b.people) + '</td>' +
+              '<td class="num">' + esc(b.children != null ? b.children : '') + '</td>' +
+              '<td>' + esc(b.vehicle || '') + '</td>' +
               '<td>' + esc(b.notes) + '</td>' +
               '<td class="num">' + esc((b.createdAt || '').slice(0, 10)) + '</td>' +
               '</tr>';

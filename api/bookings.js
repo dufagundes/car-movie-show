@@ -1,4 +1,4 @@
-import { NIGHTS, book, allBookings } from '../lib/store.js';
+import { NIGHTS, VEHICLES, book, allBookings } from '../lib/store.js';
 
 const MAX = { name: 120, email: 160, phone: 40, notes: 600 };
 
@@ -22,7 +22,10 @@ export default async function handler(req, res) {
   const email = clean(body.email, MAX.email);
   const phone = clean(body.phone, MAX.phone);
   const notes = clean(body.notes, MAX.notes);
-  const people = Math.min(12, Math.max(1, parseInt(body.people, 10) || 1));
+  const adults = Math.min(12, Math.max(1, parseInt(body.adults, 10) || 1));
+  const children = Math.min(12, Math.max(0, parseInt(body.children, 10) || 0));
+  const vehicle = VEHICLES.includes(String(body.vehicle)) ? String(body.vehicle) : 'Other';
+  const people = adults + children;
 
   if (!name) return res.status(400).json({ error: 'Please tell us your name.' });
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
@@ -33,7 +36,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const record = await book(night, { name, email, phone, people, notes });
+    const record = await book(night, { name, email, phone, adults, children, people, vehicle, notes });
     return res.status(201).json({
       ok: true,
       booking: {
@@ -43,6 +46,7 @@ export default async function handler(req, res) {
         time: NIGHTS[night].time,
         name: record.name,
         people: record.people,
+        vehicle: record.vehicle,
       },
     });
   } catch (err) {
