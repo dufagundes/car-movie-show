@@ -1,8 +1,8 @@
 {
-  "name": "christmas-car-movie-show",
+  "name": "follow-the-star-drive-in",
   "version": "1.0.0",
   "private": true,
-  "description": "Booking site for the Christmas Car Movie Show, a backyard drive-in screening of The Star.",
+  "description": "Booking site for Follow the Star, a backyard Christmas drive-in screening of The Star.",
   "type": "module",
   "scripts": {
     "dev": "vercel dev",

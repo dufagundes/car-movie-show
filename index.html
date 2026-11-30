@@ -1,5 +1,5 @@
 <meta name="claude:viewport-fit-sides" content="cover">
-<title>The Star at the Car Movie Show</title>
+<title>Follow the Star</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=Karla:wght@400;500;600;700&display=swap">
@@ -100,8 +100,8 @@
     position: relative; overflow: hidden;
     margin-top: calc(-1 * env(safe-area-inset-top, 0px));
     padding-top: calc(env(safe-area-inset-top, 0px) + clamp(3rem, 9vw, 6rem));
-    padding-bottom: clamp(12rem, 24vw, 19rem);
-    background: linear-gradient(178deg, #0B0E33 0%, var(--night) 22%, var(--night-2) 58%, var(--indigo) 100%);
+    padding-bottom: clamp(17rem, 36vw, 28rem);
+    background: linear-gradient(177deg, #1E1140 0%, #38194F 16%, #63275F 34%, #A03B63 54%, #D05C42 70%, #EE9049 84%, #FFC978 100%);
   }
   .hero > .wrap { position: relative; z-index: 4; }
   .hero-inner { max-width: 44rem; }
@@ -117,7 +117,7 @@
 
   .dunes {
     position: absolute; left: 0; right: 0; bottom: -1px; z-index: 3;
-    width: 100%; height: clamp(11rem, 26vw, 20rem); display: block;
+    width: 100%; height: clamp(16rem, 36vw, 27rem); display: block;
   }
 
   .showing { font-size: .8rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--on-dark-soft); }
@@ -172,7 +172,7 @@
 
   /* ---------- night sections ---------- */
   section { padding-block: clamp(3.5rem, 8vw, 6rem); position: relative; }
-  .band-film { background: linear-gradient(180deg, var(--indigo) 0%, var(--violet) 100%); }
+  .band-film { background: linear-gradient(180deg, #2E2060 0%, var(--violet) 100%); }
   .band-show { background: linear-gradient(180deg, var(--violet) 0%, var(--dusk) 100%); }
   .band-how  { background: linear-gradient(180deg, var(--dusk) 0%, var(--rose) 100%); }
   .band-light { background: var(--cream); color: var(--ink); }
@@ -243,6 +243,10 @@
   }
   .stop h3 { font-size: 1.45rem; margin: .5rem 0 .6rem; color: var(--on-dark); }
   .stop p { color: rgba(255,243,222,.78); font-size: .97rem; }
+
+  /* ---------- dusk: the hero's warm ground sinking into the night ---------- */
+  .dusk-strip { position: relative; overflow: hidden; padding: 0; background: linear-gradient(180deg, #E8B07A 0%, #B8705E 30%, #7A3A5E 62%, #2E2060 100%); }
+  .dusk-strip svg { width: 100%; height: clamp(5rem, 11vw, 9rem); display: block; }
 
   /* ---------- dawn ---------- */
   .dawn-strip { position: relative; overflow: hidden; padding: 0; background: linear-gradient(180deg, var(--rose) 0%, var(--sand) 46%, var(--dawn) 78%, var(--cream) 100%); }
@@ -368,39 +372,101 @@
   </svg>
 
   <!-- the hills outside Bethlehem, with Bo, Ruth and Dave on the ridge -->
-  <svg class="dunes" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <path d="M0 236 Q180 150 360 206 Q520 256 680 214 Q880 162 1060 220 Q1260 284 1430 212 Q1520 174 1600 202 L1600 420 L0 420 Z" fill="#2B2063" opacity=".9"/>
-    <path d="M0 296 Q200 226 420 282 Q640 338 860 290 Q1080 242 1300 296 Q1460 336 1600 300 L1600 420 L0 420 Z" fill="#241A52"/>
-    <g fill="#160F3A">
-      <rect x="1120" y="258" width="38" height="52"/><path d="M1120 258 h38 l-19-16 z"/>
-      <rect x="1166" y="240" width="28" height="70"/><circle cx="1180" cy="240" r="14"/>
-      <rect x="1202" y="266" width="30" height="44"/><path d="M1202 266 h30 l-15-14 z"/>
+  <svg class="dunes" viewBox="0 0 1600 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 212 Q190 140 380 188 Q560 232 740 192 Q950 146 1140 198 Q1340 254 1500 190 Q1560 166 1600 182 L1600 520 L0 520 Z" fill="#8E4470" opacity=".85"/>
+    <path d="M0 272 Q210 206 440 258 Q670 310 890 262 Q1120 212 1340 266 Q1490 304 1600 274 L1600 520 L0 520 Z" fill="#6E3366"/>
+    <g fill="#5A2A5C" transform="translate(1316 196) scale(.82)" opacity=".92">
+      <rect x="0" y="40" width="34" height="48"/><path d="M0 40 h34 l-17 -14 z"/>
+      <rect x="40" y="22" width="26" height="66"/><path d="M40 22 q13 -20 26 0 z"/>
+      <rect x="72" y="48" width="30" height="40"/><path d="M72 48 h30 l-15 -13 z"/>
+      <rect x="108" y="34" width="22" height="54"/><circle cx="119" cy="34" r="12"/>
+      <rect x="136" y="56" width="26" height="32"/><path d="M136 56 h26 l-13 -11 z"/>
+      <rect x="10" y="62" width="8" height="14" fill="#F0A33C" opacity=".75"/>
+      <rect x="48" y="48" width="8" height="12" fill="#F0A33C" opacity=".75"/>
+      <rect x="116" y="56" width="7" height="12" fill="#F0A33C" opacity=".75"/>
     </g>
-    <g stroke="#160F3A" stroke-width="7" fill="none" stroke-linecap="round">
-      <path d="M250 330 Q242 262 256 224"/>
-      <path d="M256 224 Q222 204 198 216"/><path d="M256 224 Q292 202 314 214"/>
-      <path d="M256 224 Q236 196 240 176"/><path d="M256 224 Q278 196 276 174"/>
-    </g>
-    <path d="M0 348 Q240 300 500 340 Q760 380 1020 338 Q1300 292 1600 344 L1600 420 L0 420 Z" fill="#160F3A"/>
-    <g fill="#0B0825">
-      <g transform="translate(600 286) scale(1.25)">
-        <ellipse cx="30" cy="20" rx="26" ry="14"/>
-        <rect x="9" y="30" width="7" height="22" rx="3"/><rect x="21" y="32" width="7" height="20" rx="3"/>
-        <rect x="37" y="32" width="7" height="20" rx="3"/><rect x="48" y="30" width="7" height="22" rx="3"/>
-        <path d="M46 14 L62 -12 L73 -6 L57 18 Z"/>
-        <ellipse cx="72" cy="-13" rx="12" ry="8.5" transform="rotate(-28 72 -13)"/>
-        <path d="M65 -21 q-3-17 3-19 q6 2 3 19 z"/><path d="M75 -22 q3-16 9-15 q3 5 -4 18 z"/>
-        <path d="M5 13 q-11 7 -9 19 q5-2 7-9 q2-6 5-7 z"/>
+    <g transform="translate(150 0)">
+      <path d="M72 330 Q58 250 80 196 l20 5 Q82 252 94 330 z" fill="#4E2355"/>
+      <g stroke="#4E2355" stroke-width="11" fill="none" stroke-linecap="round">
+        <path d="M90 196 Q44 168 6 188"/><path d="M90 196 Q140 166 180 186"/>
+        <path d="M90 196 Q56 150 58 116"/><path d="M90 196 Q126 150 126 114"/>
+        <path d="M90 196 Q92 148 92 118"/>
       </g>
-      <g transform="translate(726 316) scale(.95)">
-        <ellipse cx="22" cy="16" rx="19" ry="13"/>
-        <rect x="10" y="26" width="5" height="14" rx="2"/><rect x="30" y="26" width="5" height="14" rx="2"/>
-        <circle cx="41" cy="9" r="8"/><path d="M36 2 q-4-7 1-8 q4 1 3 8 z"/>
-      </g>
-      <g transform="translate(800 228) scale(1.7)">
-        <path d="M0 7 q9-11 17-2 q8-9 17 2 q-9-4-17 5 q-8-9-17-5 z"/>
+      <g fill="#4E2355">
+        <circle cx="78" cy="206" r="7"/><circle cx="100" cy="208" r="7"/><circle cx="89" cy="216" r="7"/>
       </g>
     </g>
+    <path d="M0 338 Q250 286 520 330 Q790 374 1050 328 Q1330 278 1600 336 L1600 520 L0 520 Z" fill="#53244F"/>
+    <path d="M0 418 Q300 372 620 410 Q940 448 1240 404 Q1430 376 1600 410 L1600 520 L0 520 Z" fill="#C98A5E"/>
+    <path d="M0 452 Q320 414 660 448 Q1000 482 1300 442 Q1460 420 1600 448 L1600 520 L0 520 Z" fill="#E8B07A"/>
+    
+      <g transform="translate(560 118) scale(1.5)">
+        <rect x="40" y="150" width="22" height="78" rx="11" fill="#6F6291"/>
+        <rect x="78" y="156" width="22" height="72" rx="11" fill="#6F6291"/>
+        <ellipse cx="105" cy="120" rx="78" ry="58" fill="#8E81AE"/>
+        <rect x="140" y="152" width="23" height="76" rx="11" fill="#8E81AE"/>
+        <rect x="172" y="148" width="23" height="80" rx="11" fill="#9C8FBC"/>
+        <rect x="40" y="214" width="22" height="17" rx="7" fill="#3E3357"/>
+        <rect x="78" y="214" width="22" height="17" rx="7" fill="#3E3357"/>
+        <rect x="140" y="214" width="23" height="17" rx="7" fill="#3E3357"/>
+        <rect x="172" y="214" width="23" height="17" rx="7" fill="#3E3357"/>
+        <ellipse cx="112" cy="142" rx="58" ry="32" fill="#C3B6D8"/>
+        <path d="M30 95 q-26 16 -20 48 q12 -6 16 -22 q4 -16 12 -18 z" fill="#6F6291"/>
+        <path d="M158 96 q18 -46 54 -62 l36 38 q-32 20 -46 58 z" fill="#9C8FBC"/>
+        <g transform="rotate(-12 240 52)">
+          <g transform="rotate(-18 210 6)">
+            <ellipse cx="210" cy="-16" rx="16" ry="48" fill="#9C8FBC"/>
+            <ellipse cx="210" cy="-12" rx="8" ry="35" fill="#E0A9B8"/>
+          </g>
+          <g transform="rotate(16 254 2)">
+            <ellipse cx="254" cy="-20" rx="15" ry="45" fill="#8E81AE"/>
+            <ellipse cx="254" cy="-16" rx="7" ry="33" fill="#D199AA"/>
+          </g>
+          <ellipse cx="240" cy="52" rx="53" ry="41" fill="#9C8FBC"/>
+          <ellipse cx="280" cy="70" rx="35" ry="27" fill="#D8CDE8"/>
+          <ellipse cx="292" cy="63" rx="5" ry="7" fill="#5A4B78"/>
+          <ellipse cx="275" cy="74" rx="5" ry="7" fill="#5A4B78"/>
+          <path d="M270 86 q12 8 24 0" stroke="#5A4B78" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <ellipse cx="234" cy="38" rx="16" ry="17" fill="#FFFFFF"/>
+          <ellipse cx="262" cy="35" rx="14" ry="16" fill="#FFFFFF"/>
+          <circle cx="238" cy="41" r="8" fill="#2E2246"/>
+          <circle cx="265" cy="37" r="7" fill="#2E2246"/>
+          <circle cx="241" cy="37" r="3" fill="#FFFFFF"/>
+          <circle cx="268" cy="34" r="2.5" fill="#FFFFFF"/>
+          <path d="M204 16 q16 -24 36 -18 q-11 14 -7 27 q-16 -7 -29 -9 z" fill="#4E3F6E"/>
+        </g>
+      </g>
+    
+      <g transform="translate(1000 268) scale(1.3)">
+        <rect x="34" y="104" width="15" height="48" rx="7" fill="#6A5A7E"/>
+        <rect x="66" y="108" width="15" height="44" rx="7" fill="#6A5A7E"/>
+        <rect x="104" y="106" width="15" height="46" rx="7" fill="#7A6A8E"/>
+        <circle cx="52" cy="62" r="23" fill="#FFF3E2"/>
+        <circle cx="86" cy="48" r="25" fill="#FFFBF2"/>
+        <circle cx="118" cy="64" r="20" fill="#FFF3E2"/>
+        <ellipse cx="84" cy="80" rx="58" ry="32" fill="#FFF6E8"/>
+        <ellipse cx="140" cy="78" rx="25" ry="28" fill="#5E4E72"/>
+        <ellipse cx="126" cy="56" rx="17" ry="11" transform="rotate(-26 126 56)" fill="#4E4062"/>
+        <ellipse cx="162" cy="62" rx="16" ry="10" transform="rotate(24 162 62)" fill="#4E4062"/>
+        <ellipse cx="133" cy="75" rx="8" ry="9" fill="#FFFFFF"/>
+        <ellipse cx="151" cy="75" rx="8" ry="9" fill="#FFFFFF"/>
+        <circle cx="134" cy="77" r="4.5" fill="#241B33"/>
+        <circle cx="152" cy="77" r="4.5" fill="#241B33"/>
+        <circle cx="136" cy="74" r="1.8" fill="#FFFFFF"/>
+        <ellipse cx="143" cy="92" rx="8" ry="5" fill="#E0A9B8"/>
+        <path d="M130 48 q12 -16 25 -4 q-12 2 -17 11 z" fill="#FFF6E8"/>
+      </g>
+    
+      <g transform="translate(1230 70) scale(1.45)">
+        <path d="M40 30 q-32 -32 -4 -38 q15 11 19 32 z" fill="#F3E7D8"/>
+        <ellipse cx="60" cy="42" rx="35" ry="23" fill="#FFFBF2"/>
+        <path d="M70 32 q24 -36 47 -19 q-20 10 -32 27 z" fill="#FFFFFF"/>
+        <path d="M26 48 q-26 9 -32 2 q19 -2 30 -11 z" fill="#EFE2D2"/>
+        <circle cx="93" cy="27" r="16" fill="#FFFBF2"/>
+        <circle cx="99" cy="24" r="4" fill="#241B33"/>
+        <circle cx="100.5" cy="22.5" r="1.4" fill="#FFFFFF"/>
+        <path d="M109 27 l15 5 l-15 6 z" fill="#F0A33C"/>
+      </g>
   </svg>
 
   <div class="wrap">
@@ -409,7 +475,7 @@
       <h1>The Star</h1>
       <p class="subtitle">The story of the first Christmas</p>
       <p class="filmmeta">2017 &middot; 86 minutes &middot; Rated PG &middot; Sony Pictures Animation</p>
-      <p class="at">in our backyard, on a big screen, at the <b>Christmas Car Movie Show</b></p>
+      <p class="at">at <b>Follow the Star</b> &mdash; our backyard drive-in in East Texas</p>
       <div class="when">
         <span class="pill">Fri, December 11</span>
         <span class="pill">Fri, December 25</span>
@@ -423,6 +489,13 @@
     </div>
   </div>
 </header>
+
+<div class="dusk-strip">
+  <svg viewBox="0 0 1600 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 96 Q240 48 520 92 Q800 136 1080 88 Q1340 44 1600 96 L1600 200 L0 200 Z" fill="#7A3A5E" opacity=".7"/>
+    <path d="M0 140 Q280 100 560 138 Q840 176 1120 134 Q1380 96 1600 142 L1600 200 L0 200 Z" fill="#4A2550"/>
+  </svg>
+</div>
 
 <div class="journey">
 
@@ -712,7 +785,7 @@
 
 <footer>
   <div class="wrap foot">
-    <p class="mark">Christmas Car Movie Show &middot; 2026</p>
+    <p class="mark">Follow the Star &middot; Christmas Drive-In 2026</p>
     <p>The Star &middot; December 11 and December 25 &middot; 7:00 PM &middot; Free</p>
   </div>
 </footer>

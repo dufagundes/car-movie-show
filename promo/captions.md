@@ -10,7 +10,7 @@ Instagram bio (and the full link in the Facebook caption, where links work).
 
 ## Main caption
 
-🎄 The Christmas Car Movie Show is back — and this year it's **The Star**.
+🎄 Follow the Star is back — our backyard Christmas drive-in. This year we are showing **The Star**.
 
 Pull into our backyard, stay in your car, and watch the Christmas story told by
 the animals who were standing right there when it happened. Animated, funny, and
@@ -31,7 +31,7 @@ Reserve your car at the link in bio.
 
 ## Short version (for Stories or a comment)
 
-Christmas Car Movie Show 🎄 **The Star**, in our backyard.
+Follow the Star 🎄 our backyard Christmas drive-in, showing **The Star**.
 Dec 11 & Dec 25 · 7:00 PM · Free · 3 cars a night.
 Reserve at the link in bio.
 
