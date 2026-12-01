@@ -1,7 +1,7 @@
 # Follow the Star — Christmas Drive-In
 
 Booking site for a backyard drive-in screening of **The Star** (2017, 86 min, PG),
-held in a private backyard in East Texas.
+held in a private backyard in Lindale, Texas.
 
 - **Showtimes:** Friday December 11 and Friday December 25, 2026, film at 7:00 PM
 - **Capacity:** 3 cars per night, 6 in total

@@ -15,6 +15,10 @@ Four posts, each rendered in three sizes. Twelve files in `out/`.
 | `03-yourcar` | Watch from your own car — the drive-in itself |
 | `04-reserve` | Reserve your car, with the dates and the call to action |
 
+**Facebook events and ads need the town.** Every ad carries *Lindale, Texas*
+under the dates, and the captions say it too. Set the event location to Lindale
+rather than the street address; guests get that with their confirmation.
+
 **Facebook link posts need no image.** Pasting the site URL pulls the title,
 description and the characters artwork straight from the page's Open Graph
 tags. Use a graphic only when posting as an image rather than a link.
@@ -65,6 +69,7 @@ who were standing right there.
 🗓 Friday, December 11
 🗓 Friday, December 25
 🕖 Film at 7:00 PM
+📍 Lindale, Texas — we send the address with your confirmation
 🚗 One booking per car — bring everyone riding with you
 🎟 Free. You only need to reserve.
 
@@ -78,7 +83,7 @@ A small, brave donkey breaks loose from the village mill and ends up walking the
 road to Bethlehem — and straight into the night Jesus was born. Animated, funny,
 and the nativity right at the heart of it.
 
-Showing December 11 and 25 at 7:00 PM. Free. Link in bio.
+Showing December 11 and 25 at 7:00 PM in Lindale, Texas. Free. Link in bio.
 
 ### 03 — watch from your car
 
@@ -87,22 +92,23 @@ Showing December 11 and 25 at 7:00 PM. Free. Link in bio.
 Windows up, heater on, sound coming through your own radio. You watch *The Star*
 from your own seats, in your own car, under a sky full of stars.
 
-December 11 and 25 at 7:00 PM. Free. Link in bio.
+December 11 and 25 at 7:00 PM, Lindale, Texas. Free. Link in bio.
 
 ### 04 — reserve
 
 Reserve your car 💫
 
 We are showing *The Star* on December 11 and December 25 at 7:00 PM, free, in
-our backyard. One booking covers your whole car — bring everyone riding with
-you.
+our backyard in Lindale, Texas. One booking covers your whole car — bring
+everyone riding with you. We send the address once you have reserved.
 
 Link in bio.
 
 ### Hashtags
 
 #FollowTheStar #ChristmasDriveIn #TheStarMovie #DriveInMovie
-#ChristmasMovieNight #BackyardMovieNight #EastTexas #ChristmasTradition
+#ChristmasMovieNight #BackyardMovieNight #Lindale #LindaleTexas #EastTexas
+#TylerTexas #ChristmasTradition
 #FamilyChristmas #FaithAndFamily #ChristmasWithKids
 
 ### When to post
