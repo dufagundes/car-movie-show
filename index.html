@@ -135,10 +135,10 @@
   .hero { position: relative; overflow: hidden; background: var(--navy-900); }
   .hero::after {
     content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-    background: linear-gradient(180deg, transparent 30%, rgba(5,10,24,.55) 62%, rgba(5,10,24,.88) 100%);
+    background: linear-gradient(180deg, rgba(5,10,24,.9) 0%, rgba(5,10,24,.62) 34%, rgba(5,10,24,.3) 58%, rgba(5,10,24,.82) 100%);
   }
   @media (min-width: 62rem) {
-    .hero::after { background: linear-gradient(95deg, transparent 34%, rgba(5,10,24,.5) 56%, rgba(5,10,24,.82) 78%); }
+    .hero::after { background: linear-gradient(180deg, rgba(5,10,24,.88) 0%, rgba(5,10,24,.55) 32%, rgba(5,10,24,.22) 56%, rgba(5,10,24,.78) 100%); }
   }
   .hero-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   /* the rendered art is small, so it is placed rather than stretched: anchored
@@ -146,33 +146,33 @@
   .hero-photo { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
   .hero-photo img {
     position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
-    width: min(126%, 46rem); height: auto; display: block; opacity: .97;
-    -webkit-mask-image: radial-gradient(104% 104% at 50% 86%, #000 30%, rgba(0,0,0,.75) 56%, transparent 84%);
-    mask-image: radial-gradient(104% 104% at 50% 86%, #000 30%, rgba(0,0,0,.75) 56%, transparent 84%);
+    width: 164%; max-width: none; height: auto; display: block;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.6) 18%, #000 42%);
+    mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.6) 18%, #000 42%);
   }
   @media (min-width: 62rem) {
-    .hero-photo img {
-      left: 0; transform: none; width: min(62%, 48rem);
-      -webkit-mask-image:
-        radial-gradient(112% 118% at 30% 76%, #000 34%, rgba(0,0,0,.78) 58%, transparent 86%),
-        linear-gradient(90deg, #000 0%, #000 42%, transparent 88%);
-      mask-image:
-        radial-gradient(112% 118% at 30% 76%, #000 34%, rgba(0,0,0,.78) 58%, transparent 86%),
-        linear-gradient(90deg, #000 0%, #000 42%, transparent 88%);
-      -webkit-mask-composite: source-in;
-      mask-composite: intersect;
-    }
+    .hero-photo img { width: 116%; }
+  }
+  @media (min-width: 90rem) {
+    .hero-photo img { width: 100%; }
   }
   .hero-in {
     position: relative; z-index: 3;
-    display: grid; grid-template-columns: 1fr; align-items: end;
-    min-height: 40rem; padding-block: clamp(3rem, 7vw, 5rem) clamp(9rem, 20vw, 13rem);
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+    min-height: 42rem; padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(13rem, 30vw, 22rem);
   }
   @media (min-width: 62rem) {
-    .hero-in { grid-template-columns: 1.05fr .95fr; align-items: center; min-height: 46rem; padding-block: 5rem; }
+    .hero-in { min-height: 48rem; padding-block: 4.5rem clamp(16rem, 26vw, 26rem); }
   }
-  .hero-copy { grid-column: 1; text-align: center; }
-  @media (min-width: 62rem) { .hero-copy { grid-column: 2; text-align: left; } }
+  .hero-copy { text-align: center; max-width: 42rem; }
+
+  /* The one line that has to land before anything else. */
+  .kicker {
+    display: inline-flex; flex-direction: column; align-items: center;
+    font-size: clamp(.82rem, 2.6vw, 1.05rem); font-weight: 600;
+    letter-spacing: .3em; text-transform: uppercase; color: var(--gold);
+  }
+  .kicker::after { content: ""; display: block; width: 3.4em; height: 2px; background: var(--gold); opacity: .5; margin-top: .7em; }
 
   .hero h1 {
     font-family: var(--display); font-weight: 700;
@@ -188,7 +188,7 @@
     color: var(--gold-lt); margin-top: 1.6rem;
   }
   .hero-cta { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; margin-top: 2.2rem; }
-  @media (min-width: 62rem) { .hero-cta { align-items: flex-start; } }
+  /* the hero is one centred column at every width now */
 
   .scroll-hint {
     position: absolute; left: 50%; bottom: 1.75rem; transform: translateX(-50%);
@@ -416,14 +416,17 @@
     /* Oversized and offset rather than translated: a transform would leave
        the hero's flat background showing along the edges it moved off. */
     .hero-art { width: 152%; max-width: none; height: 130%; inset: -15% auto auto -35%; }
-    .hero-in { min-height: 44rem; padding-block: 2.25rem 17rem; }
-    .hero-photo img { width: 134%; }
+    /* The cars are the point, so the band has to land above the fold. */
+    .hero-in { min-height: 37rem; padding-block: 1.75rem 13.5rem; }
+    .hero-photo img { width: 178%; }
+    .hero .tagline { font-size: 1.16rem; line-height: 1.3; }
     .hero h1 { font-size: clamp(2.5rem, 12.5vw, 3.4rem); }
+    .kicker { font-size: .84rem; letter-spacing: .24em; }
     .hero .tagline { font-size: 1.32rem; margin-top: .5rem; }
     .hero .quote { font-size: 1.16rem; margin-top: 1.4rem; }
     .hero .dates { margin-top: 1.3rem; }
     .hero-cta { margin-top: 1.7rem; gap: .9rem; }
-    .hero::after { background: linear-gradient(180deg, rgba(5,10,24,.45) 0%, rgba(5,10,24,.2) 26%, rgba(5,10,24,.5) 58%, rgba(5,10,24,.9) 100%); }
+    .hero::after { background: linear-gradient(180deg, rgba(5,10,24,.9) 0%, rgba(5,10,24,.62) 30%, rgba(5,10,24,.32) 56%, rgba(5,10,24,.84) 100%); }
     .scroll-hint { bottom: 1rem; }
   }
 
@@ -568,14 +571,14 @@
   </svg>
 
   <div class="hero-photo">
-    <img src="assets/characters.jpg" alt="A donkey, a dove and a sheep beneath the Star of Bethlehem, with the town behind them" width="448" height="395">
+    <img src="assets/drive-in.jpg" alt="Cars parked on grass in a backyard at night, facing a lit screen under string lights" width="448" height="260">
   </div>
 
   <div class="wrap hero-in">
     <div class="hero-copy">
+      <p class="kicker">Christmas Car Theater</p>
       <h1>FOLLOW THE STAR</h1>
-      <p class="tagline">Christmas Drive-In 2026</p>
-      <p class="quote">&ldquo;One night under the stars.<br>The story that changed the world.&rdquo;</p>
+      <p class="tagline">We are showing <em>The Star</em> &mdash; watch it from your own car</p>
       <p class="dates">December 11 &amp; 25 &nbsp;&bull;&nbsp; 7:00 PM &nbsp;&bull;&nbsp; Free</p>
       <div class="hero-cta">
         <a class="btn btn-gold" href="#reserve">Reserve your spot</a>
@@ -790,7 +793,7 @@
   <div class="wrap">
     <div class="yard-grid">
       <div class="yard-art">
-        <img src="assets/drive-in.jpg" alt="Cars parked on grass facing a lit screen under string lights and the star" width="448" height="260" loading="lazy">
+        <img src="assets/characters.jpg" alt="A donkey, a dove and a sheep beneath the Star of Bethlehem" width="448" height="395" loading="lazy">
       </div>
       <div>
         <p class="eyebrow">The experience</p>
