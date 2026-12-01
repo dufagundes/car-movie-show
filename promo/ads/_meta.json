@@ -1,0 +1,40 @@
+{
+ "formats": [
+  {
+   "id": "square",
+   "w": 1080,
+   "h": 1080,
+   "use": "Instagram & Facebook feed"
+  },
+  {
+   "id": "portrait",
+   "w": 1080,
+   "h": 1350,
+   "use": "Instagram feed, 4:5 \u2014 the tallest the feed allows"
+  },
+  {
+   "id": "story",
+   "w": 1080,
+   "h": 1920,
+   "use": "Stories, Reels covers, WhatsApp status"
+  }
+ ],
+ "posts": [
+  {
+   "id": "01-announce",
+   "name": "The announcement"
+  },
+  {
+   "id": "02-film",
+   "name": "The film"
+  },
+  {
+   "id": "03-howitworks",
+   "name": "How the night works"
+  },
+  {
+   "id": "04-lastcall",
+   "name": "Last call"
+  }
+ ]
+}

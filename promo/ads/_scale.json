@@ -1,0 +1,47 @@
+{
+ "square": {
+  "pad": 72,
+  "mark": 26,
+  "h1": 96,
+  "sub": 44,
+  "quote": 34,
+  "dates": 34,
+  "pill": 24,
+  "cta": 28,
+  "foot": 22,
+  "gapS": 18,
+  "gapM": 34,
+  "gapL": 54,
+  "star": 56
+ },
+ "portrait": {
+  "pad": 72,
+  "mark": 26,
+  "h1": 96,
+  "sub": 44,
+  "quote": 34,
+  "dates": 34,
+  "pill": 24,
+  "cta": 28,
+  "foot": 22,
+  "gapS": 18,
+  "gapM": 34,
+  "gapL": 54,
+  "star": 56
+ },
+ "story": {
+  "pad": 72,
+  "mark": 26,
+  "h1": 104,
+  "sub": 44,
+  "quote": 34,
+  "dates": 34,
+  "pill": 24,
+  "cta": 28,
+  "foot": 22,
+  "gapS": 18,
+  "gapM": 34,
+  "gapL": 54,
+  "star": 56
+ }
+}

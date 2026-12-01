@@ -1,0 +1,63 @@
+
+:root{
+  --navy-900:#050A18; --navy-800:#0A1428; --navy-700:#0E1C35; --navy-600:#142742;
+  --gold:#D9B36C; --gold-lt:#F2DCA9; --gold-dk:#A8823F; --cream:#F6EDDC; --muted:#AFC2DE;
+  --display:"Cinzel",Georgia,serif; --serif:"Cormorant Garamond",Georgia,serif;
+  --body:"Jost",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#2b2b2b;font-family:var(--body);-webkit-font-smoothing:antialiased}
+.sheet{display:flex;flex-direction:column;gap:48px;padding:48px}
+
+.ad{position:relative;overflow:hidden;background:var(--navy-900);color:var(--cream);
+    display:flex;flex-direction:column;flex:none}
+.ad .art{position:absolute;inset:0;overflow:hidden}
+.ad .art img{position:absolute;left:50%;transform:translateX(-50%);display:block}
+.ad .veil{position:absolute;inset:0}
+.ad .in{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;
+        text-align:center;height:100%;padding:var(--pad)}
+
+.star{display:block;flex:none}
+.mark{font-family:var(--display);font-weight:700;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+.h{font-family:var(--display);font-weight:700;letter-spacing:.05em;line-height:1.02;
+   background:linear-gradient(180deg,#FCF0D2 0%,var(--gold-lt) 42%,var(--gold) 72%,var(--gold-dk) 100%);
+   -webkit-background-clip:text;background-clip:text;color:transparent;
+   filter:drop-shadow(0 4px 22px rgba(217,179,108,.4))}
+.sub{font-family:var(--serif);color:var(--cream)}
+.quote{font-family:var(--serif);font-style:italic;color:var(--muted);line-height:1.4}
+.dates{font-weight:500;color:var(--gold-lt);letter-spacing:.1em}
+.rule{height:1px;background:linear-gradient(90deg,transparent,rgba(217,179,108,.55),transparent);width:72%}
+.pill{display:inline-flex;align-items:center;gap:.5em;border:1px solid var(--gold);
+      color:var(--gold-lt);letter-spacing:.16em;text-transform:uppercase;font-weight:500;
+      padding:.7em 1.5em;border-radius:2px}
+.cta{background:linear-gradient(180deg,var(--gold-lt),var(--gold));color:#16100A;
+     font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:.85em 2em;border-radius:2px;
+     box-shadow:0 10px 34px rgba(217,179,108,.3)}
+.foot{font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.spacer{flex:1}
+
+.frame{position:relative;padding:14px;background:linear-gradient(145deg,#2A1F10,#15100A);
+       box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.frame::before{content:"";position:absolute;inset:4px;border:1px solid rgba(217,179,108,.5)}
+.frame i{position:absolute;display:block;
+  background-image:radial-gradient(circle,var(--gold-lt) 0 2.4px,transparent 2.9px);
+  filter:drop-shadow(0 0 5px rgba(242,220,169,.9))}
+.frame .t,.frame .bm{left:8px;right:8px;height:7px;background-size:22px 7px}
+.frame .t{top:4px}.frame .bm{bottom:4px}
+.frame .l,.frame .r{top:8px;bottom:8px;width:7px;background-size:7px 22px}
+.frame .l{left:4px}.frame .r{right:4px}
+.frame img{display:block;position:static;transform:none}
+
+.steps{display:flex;flex-direction:column;width:100%}
+.step{display:flex;align-items:center;gap:1em;text-align:left;
+      border-top:1px solid rgba(217,179,108,.25);padding:.9em 0}
+.step:last-child{border-bottom:1px solid rgba(217,179,108,.25)}
+.step b{font-family:var(--display);color:var(--gold);flex:none}
+.step span{color:var(--cream)}
+.cars{display:flex;gap:.5em;justify-content:center}
+
+/* A portrait poster cannot sit above a block of text in a square frame.
+   In square only, the film ad turns on its side. */
+.ad .in.row{flex-direction:row;align-items:center;gap:var(--pad);text-align:left}
+.ad .in.row .col{display:flex;flex-direction:column;align-items:flex-start;flex:1;min-width:0}
+.ad .in.row .rule{width:100%}
