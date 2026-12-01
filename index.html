@@ -117,6 +117,28 @@
     .hero::after { background: linear-gradient(95deg, transparent 34%, rgba(5,10,24,.5) 56%, rgba(5,10,24,.82) 78%); }
   }
   .hero-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  /* the rendered art is small, so it is placed rather than stretched: anchored
+     bottom-left at its own scale and dissolved into the sky on every open edge */
+  .hero-photo { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+  .hero-photo img {
+    position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+    width: min(126%, 46rem); height: auto; display: block; opacity: .97;
+    -webkit-mask-image: radial-gradient(104% 104% at 50% 86%, #000 30%, rgba(0,0,0,.75) 56%, transparent 84%);
+    mask-image: radial-gradient(104% 104% at 50% 86%, #000 30%, rgba(0,0,0,.75) 56%, transparent 84%);
+  }
+  @media (min-width: 62rem) {
+    .hero-photo img {
+      left: 0; transform: none; width: min(62%, 48rem);
+      -webkit-mask-image:
+        radial-gradient(112% 118% at 30% 76%, #000 34%, rgba(0,0,0,.78) 58%, transparent 86%),
+        linear-gradient(90deg, #000 0%, #000 42%, transparent 88%);
+      mask-image:
+        radial-gradient(112% 118% at 30% 76%, #000 34%, rgba(0,0,0,.78) 58%, transparent 86%),
+        linear-gradient(90deg, #000 0%, #000 42%, transparent 88%);
+      -webkit-mask-composite: source-in;
+      mask-composite: intersect;
+    }
+  }
   .hero-in {
     position: relative; z-index: 3;
     display: grid; grid-template-columns: 1fr; align-items: end;
@@ -184,7 +206,7 @@
   .bulbs .l, .bulbs .r { top: 9px; bottom: 9px; width: 8px; background-size: 8px 24px; }
   .bulbs .l { left: 5px; } .bulbs .r { right: 5px; }
   .marquee .poster-inner { position: relative; border-radius: 2px; overflow: hidden; }
-  .marquee svg { width: 100%; height: auto; display: block; }
+  .marquee img { width: 100%; height: auto; display: block; }
 
   .film-eyebrow { letter-spacing: .3em; }
   .film-title { font-family: var(--display); font-weight: 700; font-size: clamp(2.2rem, 6.5vw, 3.6rem); letter-spacing: .05em; color: var(--cream); margin-top: .7rem; }
@@ -231,9 +253,9 @@
   }
   .ticket .notch.l { left: -12px; }
   .ticket .notch.r { right: -12px; }
-  .ticket .d { font-family: var(--display); font-weight: 700; font-size: clamp(1.5rem, 4.4vw, 2.1rem); letter-spacing: .06em; color: var(--gold-lt); }
-  .ticket .dow { font-size: .7rem; letter-spacing: .26em; text-transform: uppercase; color: var(--muted); margin-top: .55rem; }
-  .ticket .t { font-family: var(--display); font-weight: 600; font-size: 1.8rem; color: var(--cream); margin-top: 1.1rem; }
+  .ticket .daynum { font-family: var(--display); font-weight: 700; font-size: clamp(3.4rem, 10vw, 4.6rem); line-height: .9; color: var(--gold-lt); font-variant-numeric: tabular-nums; }
+  .ticket .month { font-family: var(--display); font-weight: 600; font-size: 1.05rem; letter-spacing: .3em; color: var(--gold); margin-top: .35rem; }
+  .ticket .dow { font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin-top: .8rem; }
   .ticket .label { font-family: var(--serif); font-size: 1.1rem; color: var(--gold); margin-top: .5rem; }
   .ticket .seats { display: flex; justify-content: center; gap: .45rem; margin-top: 1.35rem; }
   .ticket .seats svg { width: 1.9rem; height: auto; display: block; }
@@ -291,7 +313,7 @@
   .night-opt.full .left { color: var(--red); }
 
   .vehicles { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; }
-  @media (min-width: 34rem) { .vehicles { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 34rem) { .vehicles { grid-template-columns: repeat(5, 1fr); } }
   .veh {
     display: flex; flex-direction: column; align-items: center; gap: .45rem; cursor: pointer;
     border: 1px solid rgba(217,179,108,.3); border-radius: 2px; padding: .85rem .4rem;
@@ -344,7 +366,7 @@
   .yard-grid { display: grid; gap: 2.5rem; grid-template-columns: 1fr; align-items: center; }
   @media (min-width: 58rem) { .yard-grid { grid-template-columns: 1.1fr .9fr; gap: 3.5rem; } }
   .yard-art { border-radius: 4px; overflow: hidden; border: 1px solid rgba(217,179,108,.3); box-shadow: 0 30px 70px rgba(0,0,0,.5); min-width: 0; }
-  .yard-art svg { width: 100%; height: auto; display: block; }
+  .yard-art img { width: 100%; height: auto; display: block; }
   .yard h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 4.6vw, 2.6rem); color: var(--cream); line-height: 1.2; }
   .yard p { color: var(--muted); margin-top: 1.1rem; max-width: 46ch; }
   .perks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2.5rem; }
@@ -477,77 +499,16 @@
     <path d="M0 640 Q300 584 620 634 Q940 684 1240 628 Q1440 592 1600 636 L1600 900 L0 900 Z" fill="#081429"/>
     <path d="M0 760 Q340 712 700 756 Q1060 800 1340 752 Q1480 728 1600 756 L1600 900 L0 900 Z" fill="#050E1E"/>
 
-    <!-- Dave -->
-    <g transform="translate(130 236) scale(1.45)">
-      <path d="M40 30 q-32 -32 -4 -38 q15 11 19 32 z" fill="#D9CDB8"/>
-      <ellipse cx="60" cy="42" rx="35" ry="23" fill="#F6EDDC"/>
-      <path d="M70 32 q24 -36 47 -19 q-20 10 -32 27 z" fill="#FFFBF2"/>
-      <path d="M26 48 q-26 9 -32 2 q19 -2 30 -11 z" fill="#CFC2AC"/>
-      <circle cx="93" cy="27" r="16" fill="#FFFBF2"/>
-      <circle cx="99" cy="24" r="4" fill="#1B1A26"/>
-      <circle cx="100.5" cy="22.5" r="1.4" fill="#FFFFFF"/>
-      <path d="M109 27 l15 5 l-15 6 z" fill="#E8A33C"/>
-    </g>
+    
 
-    <!-- Bo -->
-    <g transform="translate(96 348) scale(1.62)">
-      <rect x="40" y="150" width="22" height="78" rx="11" fill="#5E4531"/>
-      <rect x="78" y="156" width="22" height="72" rx="11" fill="#5E4531"/>
-      <ellipse cx="105" cy="120" rx="78" ry="58" fill="#7E5E46"/>
-      <rect x="140" y="152" width="23" height="76" rx="11" fill="#7E5E46"/>
-      <rect x="172" y="148" width="23" height="80" rx="11" fill="#8E6B50"/>
-      <rect x="40" y="214" width="22" height="17" rx="7" fill="#241710"/>
-      <rect x="78" y="214" width="22" height="17" rx="7" fill="#241710"/>
-      <rect x="140" y="214" width="23" height="17" rx="7" fill="#241710"/>
-      <rect x="172" y="214" width="23" height="17" rx="7" fill="#241710"/>
-      <ellipse cx="112" cy="142" rx="58" ry="32" fill="#A8866A"/>
-      <path d="M30 95 q-26 16 -20 48 q12 -6 16 -22 q4 -16 12 -18 z" fill="#5E4531"/>
-      <path d="M158 96 q18 -46 54 -62 l36 38 q-32 20 -46 58 z" fill="#8E6B50"/>
-      <g transform="rotate(-12 240 52)">
-        <g transform="rotate(-18 210 6)">
-          <ellipse cx="210" cy="-16" rx="16" ry="48" fill="#8E6B50"/>
-          <ellipse cx="210" cy="-12" rx="8" ry="35" fill="#B4787C"/>
-        </g>
-        <g transform="rotate(16 254 2)">
-          <ellipse cx="254" cy="-20" rx="15" ry="45" fill="#7E5E46"/>
-          <ellipse cx="254" cy="-16" rx="7" ry="33" fill="#A66C70"/>
-        </g>
-        <ellipse cx="240" cy="52" rx="53" ry="41" fill="#8E6B50"/>
-        <ellipse cx="280" cy="70" rx="35" ry="27" fill="#C9AB8C"/>
-        <ellipse cx="292" cy="63" rx="5" ry="7" fill="#4A3524"/>
-        <ellipse cx="275" cy="74" rx="5" ry="7" fill="#4A3524"/>
-        <path d="M270 86 q12 8 24 0" stroke="#4A3524" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <ellipse cx="234" cy="38" rx="16" ry="17" fill="#FFFFFF"/>
-        <ellipse cx="262" cy="35" rx="14" ry="16" fill="#FFFFFF"/>
-        <circle cx="238" cy="41" r="8" fill="#241710"/>
-        <circle cx="265" cy="37" r="7" fill="#241710"/>
-        <circle cx="241" cy="37" r="3" fill="#FFFFFF"/>
-        <circle cx="268" cy="34" r="2.5" fill="#FFFFFF"/>
-        <path d="M204 16 q16 -24 36 -18 q-11 14 -7 27 q-16 -7 -29 -9 z" fill="#3E2A1C"/>
-      </g>
-    </g>
+    
 
-    <!-- Ruth -->
-    <g transform="translate(524 556) scale(1.5)">
-      <rect x="34" y="104" width="15" height="48" rx="7" fill="#5A5366"/>
-      <rect x="66" y="108" width="15" height="44" rx="7" fill="#5A5366"/>
-      <rect x="104" y="106" width="15" height="46" rx="7" fill="#6A6376"/>
-      <circle cx="52" cy="62" r="23" fill="#EADCC4"/>
-      <circle cx="86" cy="48" r="25" fill="#F6EDDC"/>
-      <circle cx="118" cy="64" r="20" fill="#EADCC4"/>
-      <ellipse cx="84" cy="80" rx="58" ry="32" fill="#F0E4CE"/>
-      <ellipse cx="140" cy="78" rx="25" ry="28" fill="#4A4258"/>
-      <ellipse cx="126" cy="56" rx="17" ry="11" transform="rotate(-26 126 56)" fill="#3C3548"/>
-      <ellipse cx="162" cy="62" rx="16" ry="10" transform="rotate(24 162 62)" fill="#3C3548"/>
-      <ellipse cx="133" cy="75" rx="8" ry="9" fill="#FFFFFF"/>
-      <ellipse cx="151" cy="75" rx="8" ry="9" fill="#FFFFFF"/>
-      <circle cx="134" cy="77" r="4.5" fill="#1B1A26"/>
-      <circle cx="152" cy="77" r="4.5" fill="#1B1A26"/>
-      <circle cx="136" cy="74" r="1.8" fill="#FFFFFF"/>
-      <ellipse cx="143" cy="92" rx="8" ry="5" fill="#C98D92"/>
-      <path d="M130 48 q12 -16 25 -4 q-12 2 -17 11 z" fill="#F6EDDC"/>
-    </g>
+    
   </svg>
+
+  <div class="hero-photo">
+    <img src="assets/characters.jpg" alt="A donkey, a dove and a sheep beneath the Star of Bethlehem, with the town behind them" width="448" height="395">
+  </div>
 
   <div class="wrap hero-in">
     <div class="hero-copy">
@@ -574,84 +535,7 @@
       <div class="marquee">
         <div class="bulbs" aria-hidden="true"><i class="t"></i><i class="bm"></i><i class="l"></i><i class="r"></i></div>
         <div class="poster-inner">
-          <svg viewBox="0 0 400 560" role="img" aria-label="Poster illustration: the Star of Bethlehem over a donkey, a sheep and a dove on the road to Bethlehem">
-            <defs>
-              <linearGradient id="pk" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#040812"/><stop offset=".42" stop-color="#0E2140"/>
-                <stop offset=".76" stop-color="#1E3A55"/><stop offset="1" stop-color="#3A4E5E"/>
-              </linearGradient>
-              <radialGradient id="pg" cx=".5" cy=".5" r=".5">
-                <stop offset="0" stop-color="#FFF8E2"/><stop offset=".2" stop-color="#F2DCA9" stop-opacity=".7"/>
-                <stop offset="1" stop-color="#D9B36C" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <rect width="400" height="560" fill="url(#pk)"/>
-            <g fill="#F6EDDC">
-              <circle cx="44" cy="58" r="2.2"/><circle cx="108" cy="32" r="1.6"/><circle cx="332" cy="46" r="2"/>
-              <circle cx="368" cy="112" r="2.3"/><circle cx="28" cy="148" r="1.8"/><circle cx="252" cy="26" r="1.6"/>
-              <circle cx="150" cy="84" r="1.4"/><circle cx="300" cy="172" r="1.5"/>
-            </g>
-            <circle cx="200" cy="150" r="140" fill="url(#pg)"/>
-            <g stroke="#FFF8E2" stroke-width="2" opacity=".32">
-              <line x1="200" y1="150" x2="200" y2="12"/><line x1="200" y1="150" x2="200" y2="330"/>
-              <line x1="200" y1="150" x2="56" y2="150"/><line x1="200" y1="150" x2="344" y2="150"/>
-            </g>
-            <path d="M200 64 L212 136 L284 150 L212 164 L200 236 L188 164 L116 150 L188 136 Z" fill="#FFF8E2"/>
-            <path d="M200 104 L206 144 L246 150 L206 156 L200 196 L194 156 L154 150 L194 144 Z" fill="#FFFFFF"/>
-            <path d="M0 372 Q96 308 192 352 Q268 390 330 358 Q370 336 400 360 L400 560 L0 560 Z" fill="#132A47"/>
-            <g transform="translate(252 330) scale(.6)" fill="#0C1C33">
-              <rect x="0" y="40" width="34" height="48"/><path d="M0 40 h34 l-17 -13 z"/>
-              <rect x="40" y="20" width="26" height="68"/><path d="M40 20 q13 -19 26 0 z"/>
-              <rect x="72" y="46" width="30" height="42"/><circle cx="87" cy="46" r="13"/>
-            </g>
-            <g transform="translate(252 330) scale(.6)" fill="#E8C178">
-              <rect x="9" y="60" width="7" height="11"/><rect x="48" y="44" width="7" height="10"/><rect x="81" y="62" width="7" height="10"/>
-            </g>
-            <path d="M0 412 Q112 356 216 404 Q320 452 400 398 L400 560 L0 560 Z" fill="#0B1E38"/>
-            <g transform="translate(34 0)">
-              <path d="M44 470 Q32 404 52 356 l17 4 Q54 406 64 470 z" fill="#071529"/>
-              <g stroke="#071529" stroke-width="9" fill="none" stroke-linecap="round">
-                <path d="M60 356 Q22 332 -6 350"/><path d="M60 356 Q102 330 134 348"/>
-                <path d="M60 356 Q32 318 34 290"/><path d="M60 356 Q90 318 90 288"/>
-              </g>
-            </g>
-            <g transform="translate(118 404) scale(.95)">
-              <rect x="40" y="150" width="22" height="78" rx="11" fill="#4A371F"/>
-              <rect x="78" y="156" width="22" height="72" rx="11" fill="#4A371F"/>
-              <ellipse cx="105" cy="120" rx="78" ry="58" fill="#6B5038"/>
-              <rect x="140" y="152" width="23" height="76" rx="11" fill="#6B5038"/>
-              <rect x="172" y="148" width="23" height="80" rx="11" fill="#7C5D42"/>
-              <ellipse cx="112" cy="142" rx="58" ry="32" fill="#96785C"/>
-              <path d="M158 96 q18 -46 54 -62 l36 38 q-32 20 -46 58 z" fill="#7C5D42"/>
-              <g transform="rotate(-12 240 52)">
-                <g transform="rotate(-18 210 6)"><ellipse cx="210" cy="-16" rx="16" ry="48" fill="#7C5D42"/><ellipse cx="210" cy="-12" rx="8" ry="35" fill="#A06C70"/></g>
-                <g transform="rotate(16 254 2)"><ellipse cx="254" cy="-20" rx="15" ry="45" fill="#6B5038"/><ellipse cx="254" cy="-16" rx="7" ry="33" fill="#946468"/></g>
-                <ellipse cx="240" cy="52" rx="53" ry="41" fill="#7C5D42"/>
-                <ellipse cx="280" cy="70" rx="35" ry="27" fill="#B89B7E"/>
-                <ellipse cx="292" cy="63" rx="5" ry="7" fill="#3E2C1E"/><ellipse cx="275" cy="74" rx="5" ry="7" fill="#3E2C1E"/>
-                <ellipse cx="234" cy="38" rx="16" ry="17" fill="#FFFFFF"/><ellipse cx="262" cy="35" rx="14" ry="16" fill="#FFFFFF"/>
-                <circle cx="238" cy="41" r="8" fill="#1E1309"/><circle cx="265" cy="37" r="7" fill="#1E1309"/>
-                <circle cx="241" cy="37" r="3" fill="#FFFFFF"/>
-                <path d="M204 16 q16 -24 36 -18 q-11 14 -7 27 q-16 -7 -29 -9 z" fill="#32220F"/>
-              </g>
-            </g>
-            <g transform="translate(246 470) scale(.72)">
-              <rect x="34" y="104" width="15" height="48" rx="7" fill="#4C4659"/>
-              <rect x="104" y="106" width="15" height="46" rx="7" fill="#5A5366"/>
-              <circle cx="52" cy="62" r="23" fill="#E2D4BC"/><circle cx="86" cy="48" r="25" fill="#F0E4CE"/><circle cx="118" cy="64" r="20" fill="#E2D4BC"/>
-              <ellipse cx="84" cy="80" rx="58" ry="32" fill="#E8DBC4"/>
-              <ellipse cx="140" cy="78" rx="25" ry="28" fill="#413A50"/>
-              <ellipse cx="133" cy="75" rx="8" ry="9" fill="#FFFFFF"/><ellipse cx="151" cy="75" rx="8" ry="9" fill="#FFFFFF"/>
-              <circle cx="134" cy="77" r="4.5" fill="#15141F"/><circle cx="152" cy="77" r="4.5" fill="#15141F"/>
-            </g>
-            <g transform="translate(286 236) scale(1.1)">
-              <ellipse cx="60" cy="42" rx="35" ry="23" fill="#F0E4CE"/>
-              <path d="M70 32 q24 -36 47 -19 q-20 10 -32 27 z" fill="#FFFBF2"/>
-              <path d="M40 30 q-32 -32 -4 -38 q15 11 19 32 z" fill="#D9CDB8"/>
-              <circle cx="93" cy="27" r="16" fill="#FFFBF2"/><circle cx="99" cy="24" r="4" fill="#1B1A26"/>
-              <path d="M109 27 l15 5 l-15 6 z" fill="#E8A33C"/>
-            </g>
-          </svg>
+          <img src="assets/poster.jpg" alt="Poster for The Star" width="154" height="212" loading="lazy">
         </div>
       </div>
 
@@ -687,9 +571,9 @@
     <div class="nights">
       <article class="ticket" data-ticket="dec11">
         <span class="notch l"></span><span class="notch r"></span>
-        <p class="d">DECEMBER 11</p>
-        <p class="dow">Friday</p>
-        <p class="t">7:00 PM</p>
+        <p class="daynum">11</p>
+        <p class="month">DECEMBER</p>
+        <p class="dow">Friday &middot; 7:00 PM</p>
         <p class="label">Christmas Movie Night</p>
         <div class="seats" data-cars="dec11"></div>
         <p class="left" data-left="dec11">3 of 3 cars free</p>
@@ -697,9 +581,9 @@
       </article>
       <article class="ticket" data-ticket="dec25">
         <span class="notch l"></span><span class="notch r"></span>
-        <p class="d">DECEMBER 25</p>
-        <p class="dow">Friday</p>
-        <p class="t">7:00 PM</p>
+        <p class="daynum">25</p>
+        <p class="month">DECEMBER</p>
+        <p class="dow">Friday &middot; 7:00 PM</p>
         <p class="label">Christmas Day Movie Night</p>
         <div class="seats" data-cars="dec25"></div>
         <p class="left" data-left="dec25">3 of 3 cars free</p>
@@ -799,6 +683,11 @@
                 <svg viewBox="0 0 64 36" aria-hidden="true"><path d="M4 28 q1-16 9-18 l3-6 q2-3 7-3 h28 q5 0 6 4 l5 7 q6 3 6 16 z" fill="currentColor" opacity=".55"/><circle cx="16" cy="29" r="5" fill="currentColor"/><circle cx="48" cy="29" r="5" fill="currentColor"/></svg>
                 Minivan
               </label>
+              <label class="veh">
+                <input type="radio" name="vehicle" value="Other">
+                <svg viewBox="0 0 64 36" aria-hidden="true"><path d="M4 28 q1-13 8-15 l6-10 q2-3 7-3 h26 q5 0 7 3 l6 10 q7 2 8 15 z" fill="currentColor" opacity=".3"/><circle cx="16" cy="29" r="5" fill="currentColor"/><circle cx="48" cy="29" r="5" fill="currentColor"/><path d="M28 14h8M32 10v8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                Other
+              </label>
             </div>
           </fieldset>
 
@@ -869,61 +758,7 @@
   <div class="wrap">
     <div class="yard-grid">
       <div class="yard-art">
-        <svg viewBox="0 0 800 500" role="img" aria-label="Cars parked on grass in a backyard at night, facing a lit screen, with string lights overhead">
-          <defs>
-            <linearGradient id="ysky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#040812"/><stop offset=".55" stop-color="#0C1B33"/><stop offset="1" stop-color="#16304F"/>
-            </linearGradient>
-            <radialGradient id="scr" cx=".5" cy=".5" r=".6">
-              <stop offset="0" stop-color="#FFF4D8" stop-opacity=".55"/><stop offset="1" stop-color="#FFF4D8" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <rect width="800" height="500" fill="url(#ysky)"/>
-          <g fill="#F6EDDC">
-            <circle cx="70" cy="48" r="1.8"/><circle cx="180" cy="28" r="1.3"/><circle cx="300" cy="62" r="1.6"/>
-            <circle cx="520" cy="36" r="1.5"/><circle cx="650" cy="70" r="1.9"/><circle cx="740" cy="40" r="1.4"/>
-            <circle cx="420" cy="24" r="1.2"/><circle cx="600" cy="110" r="1.3"/>
-          </g>
-          <path d="M408 30 L414 56 L440 62 L414 68 L408 94 L402 68 L376 62 L402 56 Z" fill="#FFF8E2" opacity=".9"/>
-          <ellipse cx="400" cy="210" rx="320" ry="150" fill="url(#scr)"/>
-          <rect x="250" y="120" width="300" height="172" rx="4" fill="#0A1428" stroke="#D9B36C" stroke-width="2"/>
-          <rect x="258" y="128" width="284" height="156" fill="#1C3A5C"/>
-          <circle cx="400" cy="178" r="40" fill="#D9B36C" opacity=".35"/>
-          <path d="M400 148 L405 172 L429 178 L405 184 L400 208 L395 184 L371 178 L395 172 Z" fill="#FFF8E2"/>
-          <path d="M258 250 Q320 226 382 248 Q444 270 506 242 L542 252 L542 284 L258 284 Z" fill="#142B48"/>
-          <ellipse cx="330" cy="268" rx="20" ry="14" fill="#6B5038"/>
-          <ellipse cx="372" cy="274" rx="14" ry="11" fill="#E8DBC4"/>
-          <rect x="294" y="292" width="10" height="46" fill="#3C3023"/><rect x="496" y="292" width="10" height="46" fill="#3C3023"/>
-          <path d="M0 338 Q200 318 400 334 Q600 350 800 330 L800 500 L0 500 Z" fill="#17331F"/>
-          <path d="M0 384 Q220 364 440 382 Q640 398 800 378 L800 500 L0 500 Z" fill="#102816"/>
-          <path d="M0 150 Q200 196 400 162 Q600 128 800 174" stroke="#2A3F5C" stroke-width="2.5" fill="none"/>
-          <g>
-            <circle cx="100" cy="172" r="5.5" fill="#FFD98A"/><circle cx="200" cy="184" r="5.5" fill="#FF9B8A"/>
-            <circle cx="300" cy="178" r="5.5" fill="#9BE8B4"/><circle cx="400" cy="162" r="5.5" fill="#FFD98A"/>
-            <circle cx="500" cy="148" r="5.5" fill="#8FC7F5"/><circle cx="600" cy="138" r="5.5" fill="#FF9B8A"/>
-            <circle cx="700" cy="152" r="5.5" fill="#FFD98A"/>
-          </g>
-          <g>
-            <g transform="translate(120 376) scale(1.25)">
-              <path d="M8 44 q2-20 14-24 l10-16 q4-6 12-6 h36 q8 0 12 6 l10 16 q12 4 14 24 z" fill="#5A2630"/>
-              <path d="M30 22 q3-10 10-10 h30 q7 0 10 10 z" fill="#2A4766"/>
-              <circle cx="24" cy="46" r="8" fill="#0A1018"/><circle cx="92" cy="46" r="8" fill="#0A1018"/>
-              <rect x="14" y="33" width="11" height="6" rx="3" fill="#E8C178"/><rect x="91" y="33" width="11" height="6" rx="3" fill="#E8C178"/>
-            </g>
-            <g transform="translate(340 392) scale(1.4)">
-              <path d="M8 44 q2-22 14-26 l8-18 q3-6 11-6 h40 q8 0 11 6 l8 18 q12 4 14 26 z" fill="#1E3A55"/>
-              <path d="M30 20 q3-11 10-11 h32 q7 0 10 11 z" fill="#2A4766"/>
-              <circle cx="24" cy="46" r="8" fill="#0A1018"/><circle cx="92" cy="46" r="8" fill="#0A1018"/>
-              <rect x="14" y="33" width="11" height="6" rx="3" fill="#E8C178"/><rect x="91" y="33" width="11" height="6" rx="3" fill="#E8C178"/>
-            </g>
-            <g transform="translate(580 378) scale(1.2)">
-              <path d="M8 44 q2-20 14-24 l10-16 q4-6 12-6 h36 q8 0 12 6 l10 16 q12 4 14 24 z" fill="#2E4A38"/>
-              <path d="M30 22 q3-10 10-10 h30 q7 0 10 10 z" fill="#2A4766"/>
-              <circle cx="24" cy="46" r="8" fill="#0A1018"/><circle cx="92" cy="46" r="8" fill="#0A1018"/>
-              <rect x="14" y="33" width="11" height="6" rx="3" fill="#E8C178"/><rect x="91" y="33" width="11" height="6" rx="3" fill="#E8C178"/>
-            </g>
-          </g>
-        </svg>
+        <img src="assets/drive-in.jpg" alt="Cars parked on grass facing a lit screen under string lights and the star" width="448" height="260" loading="lazy">
       </div>
       <div>
         <p class="eyebrow">The experience</p>
