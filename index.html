@@ -576,7 +576,7 @@
         <p class="dow">Friday &middot; 7:00 PM</p>
         <p class="label">Christmas Movie Night</p>
         <div class="seats" data-cars="dec11"></div>
-        <p class="left" data-left="dec11">3 of 3 cars free</p>
+        <p class="left" data-left="dec11">Three cars</p>
         <button type="button" class="btn btn-gold btn-sm" data-choose="dec11">Choose this night</button>
       </article>
       <article class="ticket" data-ticket="dec25">
@@ -586,7 +586,7 @@
         <p class="dow">Friday &middot; 7:00 PM</p>
         <p class="label">Christmas Day Movie Night</p>
         <div class="seats" data-cars="dec25"></div>
-        <p class="left" data-left="dec25">3 of 3 cars free</p>
+        <p class="left" data-left="dec25">Three cars</p>
         <button type="button" class="btn btn-gold btn-sm" data-choose="dec25">Choose this night</button>
       </article>
     </div>
@@ -615,12 +615,12 @@
               <label class="night-opt" data-night-opt="dec11">
                 <input type="radio" name="night" id="nightDec11" value="dec11" checked>
                 <span>December 11</span>
-                <span class="left" data-left-form="dec11">3 left</span>
+                <span class="left" data-left-form="dec11"></span>
               </label>
               <label class="night-opt" data-night-opt="dec25">
                 <input type="radio" name="night" id="nightDec25" value="dec25">
                 <span>December 25</span>
-                <span class="left" data-left-form="dec25">3 left</span>
+                <span class="left" data-left-form="dec25"></span>
               </label>
             </div>
           </fieldset>
@@ -861,33 +861,33 @@
     }
     function clearMsg() { msg.hidden = true; msg.textContent = ''; }
 
-    function paint(counts) {
+    /* No counter: a night is either open or closed by hand. */
+    function paint(closed) {
       Object.keys(NIGHTS).forEach(function (key) {
-        var taken = Math.min(CAPACITY, Math.max(0, (counts && counts[key]) || 0));
-        var left = CAPACITY - taken;
+        var shut = closed.indexOf(key) !== -1;
 
         var seats = document.querySelector('[data-cars="' + key + '"]');
         if (seats) {
           var html = '';
-          for (var i = 0; i < CAPACITY; i++) html += carSvg(i >= left);
+          for (var i = 0; i < CAPACITY; i++) html += carSvg(shut);
           seats.innerHTML = html;
         }
 
         var label = document.querySelector('[data-left="' + key + '"]');
-        if (label) label.textContent = left === 0 ? 'Fully booked' : (left + ' of ' + CAPACITY + ' cars free');
+        if (label) label.textContent = shut ? 'Fully booked' : 'Three cars';
 
         var mini = document.querySelector('[data-left-form="' + key + '"]');
-        if (mini) mini.textContent = left === 0 ? 'Full' : left + ' left';
+        if (mini) mini.textContent = shut ? 'Full' : '';
 
         var card = document.querySelector('[data-ticket="' + key + '"]');
         var choose = document.querySelector('[data-choose="' + key + '"]');
-        if (card) card.classList.toggle('is-full', left === 0);
-        if (choose) { choose.disabled = left === 0; choose.textContent = left === 0 ? 'Fully booked' : 'Choose this night'; }
+        if (card) card.classList.toggle('is-full', shut);
+        if (choose) { choose.disabled = shut; choose.textContent = shut ? 'Fully booked' : 'Choose this night'; }
 
         var opt = document.querySelector('[data-night-opt="' + key + '"]');
         var input = opt ? opt.querySelector('input') : null;
         if (opt && input) {
-          if (left === 0) { opt.classList.add('full'); input.disabled = true; if (input.checked) input.checked = false; }
+          if (shut) { opt.classList.add('full'); input.disabled = true; if (input.checked) input.checked = false; }
           else { opt.classList.remove('full'); input.disabled = false; }
         }
       });
@@ -943,8 +943,8 @@
     function loadCounts() {
       fetch('api/slots', { headers: { accept: 'application/json' } })
         .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('no api')); })
-        .then(function (data) { if (data && data.counts) paint(data.counts); })
-        .catch(function () { /* no backend reachable: the board stays at 3 of 3 */ });
+        .then(function (data) { if (data && data.closed) paint(data.closed); })
+        .catch(function () { /* no backend reachable: both nights stay open */ });
     }
 
     form.addEventListener('submit', function (ev) {
@@ -1022,7 +1022,7 @@
       });
     }
 
-    paint({ dec11: 0, dec25: 0 });
+    paint([]);
     loadCounts();
   })();
 </script>
