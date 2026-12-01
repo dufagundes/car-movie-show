@@ -1,7 +1,7 @@
 import { NIGHTS, VEHICLES, isClosed } from '../lib/store.js';
 import { sendBookingMail } from '../lib/mail.js';
 
-const MAX = { name: 120, email: 160, phone: 40, notes: 600 };
+const MAX = { name: 120, email: 160, phone: 40 };
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -23,7 +23,6 @@ export default async function handler(req, res) {
   const name = clean(body.name, MAX.name);
   const email = clean(body.email, MAX.email);
   const phone = clean(body.phone, MAX.phone);
-  const notes = clean(body.notes, MAX.notes);
   const adults = Math.min(12, Math.max(1, parseInt(body.adults, 10) || 1));
   const children = Math.min(12, Math.max(0, parseInt(body.children, 10) || 0));
   const vehicle = VEHICLES.includes(String(body.vehicle)) ? String(body.vehicle) : 'Other';
@@ -37,7 +36,7 @@ export default async function handler(req, res) {
   }
 
   const booking = {
-    night, name, email, phone, adults, children, vehicle, notes,
+    night, name, email, phone, adults, children, vehicle,
     people: adults + children,
     createdAt: new Date().toISOString(),
   };
