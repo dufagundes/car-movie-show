@@ -10,10 +10,10 @@ Four posts, each rendered in three sizes. Twelve files in `out/`.
 
 | Post | What it says |
 | --- | --- |
-| `01-announce` | The event: name, dates, free, three cars a night |
-| `02-film` | The film: poster, rating, runtime, the hook |
-| `03-howitworks` | One booking per car, and the three steps |
-| `04-lastcall` | Six spots, two nights — for when they start going |
+| `01-announce` | Christmas Car Theater, the event name, the film, the dates, free |
+| `02-film` | The film: poster, title, where and when |
+| `03-yourcar` | Watch from your own car — the drive-in itself |
+| `04-reserve` | Reserve your car, with the dates and the call to action |
 
 **Facebook link posts need no image.** Pasting the site URL pulls the title,
 description and the characters artwork straight from the page's Open Graph
@@ -80,23 +80,24 @@ and the nativity right at the heart of it.
 
 Showing December 11 and 25 at 7:00 PM. Free. Link in bio.
 
-### 03 — how it works
+### 03 — watch from your car
 
-One booking covers your whole car 🚗
+🚗 **Christmas Car Theater**
 
-Not a ticket each — a parking spot. A couple, a family, a carful of friends, all
-on one reservation. Arrive before 7, we wave you into your spot, and the sound
-comes through your own car radio with the heater on.
+Windows up, heater on, sound coming through your own radio. You watch *The Star*
+from your own seats, in your own car, under a sky full of stars.
 
-Three cars a night, two nights, six spots in all. Link in bio.
+December 11 and 25 at 7:00 PM. Free. Link in bio.
 
-### 04 — last call
+### 04 — reserve
 
-Six spots. Two nights. When they are gone, they are gone until next December.
+Reserve your car 💫
 
-*The Star*, December 11 and 25, 7:00 PM, free, in our backyard. Link in bio 💫
+We are showing *The Star* on December 11 and December 25 at 7:00 PM, free, in
+our backyard. One booking covers your whole car — bring everyone riding with
+you.
 
-*(Swap in the real number once they start going: "Two spots left for the 11th.")*
+Link in bio.
 
 ### Hashtags
 
@@ -109,6 +110,6 @@ Six spots. Two nights. When they are gone, they are gone until next December.
 1. **Now** — the announcement, to open the six spots
 2. **A few days later** — the film post
 3. **The week before the 11th** — how it works, plus Stories
-4. **When spots start going** — last call, with the real number
+4. **The week of each night** — reserve, as a reminder
 5. **December 26** — a photo of the cars in the yard, thanking everyone. That is
    what fills next year's nights.
