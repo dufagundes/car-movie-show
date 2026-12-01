@@ -30,6 +30,30 @@ are not switched on.
 
 Check it worked: `/api/slots` should answer with `3` left on each night.
 
+## Email
+
+Confirmations go out through the host's own Gmail over SMTP, so there is no
+third-party sending service and no domain to verify. Each booking sends two
+messages: a confirmation to the guest, and a notice to the host.
+
+Set up, in *Settings -> Environment Variables*:
+
+| Variable | What it is |
+| --- | --- |
+| `GMAIL_USER` | The Gmail address the mail is sent from |
+| `GMAIL_APP_PASSWORD` | A 16-character **app password**, not the account password |
+| `HOST_EMAIL` | Optional. Where the notice goes, if not `GMAIL_USER` |
+| `EVENT_ADDRESS` | Optional. Included in the guest's confirmation when set |
+| `EVENT_CONTACT` | Optional. A phone or WhatsApp number for the confirmation |
+
+The app password comes from the Google account, under *Security -> 2-Step
+Verification -> App passwords*. Two-step verification has to be on first, or
+that page does not appear, and a normal Gmail password is rejected over SMTP.
+
+With `GMAIL_USER` or `GMAIL_APP_PASSWORD` missing, bookings still work and are
+still stored; nothing is sent and the server logs that it skipped the mail.
+A failure to send never fails a booking that is already held.
+
 ## Reading the bookings
 
 Open `/admin.html` on the live site and enter `ADMIN_KEY`. Guest details are

@@ -1,4 +1,5 @@
 import { NIGHTS, VEHICLES, book, allBookings } from '../lib/store.js';
+import { sendBookingMail } from '../lib/mail.js';
 
 const MAX = { name: 120, email: 160, phone: 40, notes: 600 };
 
@@ -37,6 +38,12 @@ export default async function handler(req, res) {
 
   try {
     const record = await book(night, { name, email, phone, adults, children, people, vehicle, notes });
+
+    // The spot is already held. Mail is a courtesy on top of that, so a slow or
+    // misconfigured mail server must never turn a good booking into an error.
+    const mail = await sendBookingMail(record).catch((err) => ({ sent: false, error: err.message }));
+    if (!mail.sent) console.warn('booking stored but mail not sent', record.id, mail);
+
     return res.status(201).json({
       ok: true,
       booking: {
@@ -47,6 +54,7 @@ export default async function handler(req, res) {
         name: record.name,
         people: record.people,
         vehicle: record.vehicle,
+        emailed: mail.sent,
       },
     });
   } catch (err) {
