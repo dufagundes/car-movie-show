@@ -217,6 +217,33 @@
     .mg-pick small { font-size: .62rem; }
     .mg-top .day { font-size: 1.35rem; }
   }
+
+  /* ---------- touch pad + menu ---------- */
+  .pad { display: flex; gap: .5rem; align-items: stretch; margin-top: .75rem; }
+  .pad-group { display: flex; gap: .5rem; flex: 1 1 auto; }
+  .pad-btn {
+    flex: 1 1 0; width: auto; text-align: center; user-select: none; -webkit-user-select: none;
+    touch-action: manipulation; font-family: var(--font-display); font-weight: 700;
+    font-size: 1.15rem; text-transform: uppercase; letter-spacing: .04em; padding: .6rem .4rem;
+  }
+  .pad-btn:active, .pad-btn.on { background: rgba(242,181,76,.3); border-color: var(--gold); color: var(--gold); }
+  .pad-jump { font-size: 1.45rem; background: rgba(242,181,76,.14); border-color: rgba(242,181,76,.55); color: var(--gold); }
+  .pad-sprint { flex: 0 0 5.5rem; font-size: .95rem; }
+  .pad-btn small { display: block; font-family: var(--font-body); font-weight: 600; font-size: .62rem;
+    letter-spacing: .14em; color: var(--muted); margin-top: .1rem; }
+
+  .menu-overlay { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center;
+    background: rgba(10,6,20,.84); padding: 1rem; }
+  .menu-card { width: min(26rem, 100%); background: linear-gradient(180deg, #2A2148 0%, #1E1838 100%);
+    border: 1px solid rgba(242,181,76,.35); border-radius: 1rem; padding: 1.25rem; }
+  .menu-card h2 { font-size: 2rem; color: var(--gold); margin-bottom: .2rem; }
+  .keylist { list-style: none; padding: 0; margin: .9rem 0 1.1rem; display: grid; gap: .4rem; font-size: .92rem; }
+  .keylist li { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline;
+    border-bottom: 1px dashed var(--line); padding-bottom: .3rem; color: var(--sand-2); }
+  .keylist b { font-family: var(--font-display); font-size: 1.05rem; color: var(--sand);
+    letter-spacing: .06em; white-space: nowrap; }
+  .menu-actions { display: grid; gap: .5rem; }
+  .menu-actions button small { display: block; font-size: .7rem; letter-spacing: .14em; opacity: .75; }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -239,6 +266,19 @@
         <li><span class="ic">📖</span><span>Events come straight from the book of Exodus. Your choice decides what happens.</span></li>
         <li><span class="ic">⛰️</span><span>Reach the mountain before day 40 with your people alive, and you win.</span></li>
       </ul>
+    </div>
+
+    <div class="panel">
+      <h3>Controls</h3>
+      <ul class="keylist" style="margin:.5rem 0 0">
+        <li><span>Jump — hold it to go higher</span><b>W</b></li>
+        <li><span>Slide under low boughs and arches</span><b>S</b></li>
+        <li><span>Ease off · push on ahead</span><b>A &nbsp; D</b></li>
+        <li><span>Sprint (costs stamina)</span><b>Shift</b></li>
+        <li><span>Menu, and close the menu</span><b>E</b></li>
+        <li><span>Get out — halt the walk, or leave</span><b>R &nbsp; Q</b></li>
+      </ul>
+      <p class="mg-hint" style="margin-top:.7rem">On a phone, the buttons under the desert do all of it.</p>
     </div>
 
     <p class="best" id="best-line"></p>
@@ -311,21 +351,30 @@
       <div class="mg-flash" id="mg-flash"></div>
       <div class="mg-ready" id="mg-ready">
         <h2>Walk until dusk</h2>
-        <p>Jump the rocks and snakes. Scoop up every <b>💧</b> and <b>🌾</b> you pass.<br>
-           The further you get before dark, the more miles you cover.</p>
-        <p class="keys"><kbd>Space</kbd> / <kbd>↑</kbd> / tap to jump · hold to jump higher</p>
+        <p>Jump the rocks and snakes, slide under the low boughs, and scoop up every
+           <b>💧</b> and <b>🌾</b> you pass.<br>The further you get before dark, the more miles you cover.</p>
+        <p class="keys"><kbd>W</kbd> jump · <kbd>A</kbd><kbd>D</kbd> slow / push on · <kbd>S</kbd> slide · <kbd>Shift</kbd> sprint</p>
         <div style="margin-top:1rem;max-width:18rem;margin-inline:auto">
           <button class="btn-primary" id="mg-go">Set out</button>
         </div>
       </div>
     </div>
 
-    <div class="mg-controls">
-      <button class="mg-jump" id="mg-jump" type="button">Jump</button>
-      <button class="mg-skip" id="mg-auto" type="button">Let the column<br>walk itself →</button>
+    <div class="pad">
+      <div class="pad-group">
+        <button class="pad-btn" type="button" data-key="left">◀<small>A</small></button>
+        <button class="pad-btn" type="button" data-key="right">▶<small>D</small></button>
+      </div>
+      <button class="pad-btn pad-sprint" type="button" data-key="sprint">Sprint<small>Shift</small></button>
+      <div class="pad-group">
+        <button class="pad-btn" type="button" data-key="slide">Slide<small>S</small></button>
+        <button class="pad-btn pad-jump" type="button" data-key="jump">Jump<small>W</small></button>
+      </div>
     </div>
-    <p class="mg-hint" id="mg-hint" style="margin-top:.7rem">Tap the desert or the jump button — hold it to clear the tall ones.
-      Every stumble costs you speed, and costs the column people.</p>
+    <div class="mg-foot">
+      <span class="mg-hint">Jump the rocks · slide under the low ones · <b>E</b> menu · <b>R</b>/<b>Q</b> to call a halt</span>
+      <button class="mg-skip" id="mg-auto" type="button">Let the column walk itself →</button>
+    </div>
   </section>
 
   <!-- ============ END ============ -->
@@ -347,6 +396,26 @@
     </div>
   </section>
 
+
+  <!-- ============ MENU ============ -->
+  <div class="menu-overlay" id="game-menu" hidden>
+    <div class="menu-card">
+      <p class="eyebrow" id="menu-eyebrow">Paused</p>
+      <h2>Menu</h2>
+      <ul class="keylist">
+        <li><span>Jump (hold for higher)</span><b>W</b></li>
+        <li><span>Slide under low hazards</span><b>S</b></li>
+        <li><span>Ease off / push on</span><b>A &nbsp; D</b></li>
+        <li><span>Sprint</span><b>Shift</b></li>
+        <li><span>Open and close this menu</span><b>E</b></li>
+        <li><span>Get out — halt or leave</span><b>R &nbsp; Q</b></li>
+      </ul>
+      <div class="menu-actions">
+        <button class="btn-primary" id="menu-resume" type="button">Resume<small>E</small></button>
+        <button id="menu-back" type="button">Call a halt<small>R or Q</small></button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -654,25 +723,35 @@
 
 
   // ================================================================ march stage
-  // A day's walk you actually play: side-scrolling, jump the hazards, gather
-  // what you pass. Distance covered before dusk becomes miles on the trail.
+  // A day's walk you actually play. W jumps, S slides, A/D set the pace,
+  // Shift sprints. Ground hazards must be jumped; low boughs and rock arches
+  // must be slid under. Distance before dusk becomes miles on the trail.
   var MG = null;
   var MG_FRAMES = 1320;          // ~22 seconds of daylight at 60fps
   var MG_PER_MILE = 430;         // world units per mile
+  var SLIDE_CLEAR = 26;          // headroom under an overhead hazard
+  var KEYMAP = {
+    KeyW: "jump", ArrowUp: "jump", Space: "jump",
+    KeyS: "slide", ArrowDown: "slide",
+    KeyA: "left", ArrowLeft: "left",
+    KeyD: "right", ArrowRight: "right",
+    ShiftLeft: "sprint", ShiftRight: "sprint"
+  };
 
   function startMarch() {
-    var cv = el("mg-canvas");
-    var W = cv.width, H = cv.height;
+    var cv = el("mg-canvas"), W = cv.width, H = cv.height;
     MG = {
       cv: cv, ctx: cv.getContext("2d"), W: W, H: H,
-      ground: H - 52, running: false, raf: 0, frames: MG_FRAMES,
-      dist: 0, speed: 5.4, cruise: 5.4, stun: 0, hits: 0,
-      px: 92, py: H - 52, vy: 0, onGround: true, held: false, jumps: 0,
+      ground: H - 52, running: false, paused: false, raf: 0, frames: MG_FRAMES,
+      dist: 0, speed: 5.4, cruise: 5.4, stun: 0, hits: 0, stamina: 100,
+      px: 110, pxBase: 110, pxMin: 54, pxMax: Math.round(W * 0.46),
+      py: H - 52, vy: 0, onGround: true, held: false, slide: 0,
+      keys: { jump: false, slide: false, left: false, right: false, sprint: false },
       obs: [], pick: [], haul: { water: 0, food: 0, faith: 0 },
       nextObs: 70, nextPick: 45, stars: []
     };
     for (var i = 0; i < 46; i++) {
-      MG.stars.push({ x: Math.random() * W, y: Math.random() * (H * 0.55), r: Math.random() * 1.3 + .3 });
+      MG.stars.push({ x: Math.random() * W, y: Math.random() * (H * .55), r: Math.random() * 1.3 + .3 });
     }
     el("mg-day").textContent = S.day;
     el("mg-haul").textContent = "—";
@@ -682,68 +761,116 @@
     drawMarch();
   }
 
-  function mgJump() {
-    if (!MG || !MG.running) return;
-    if (MG.onGround) { MG.vy = -8.8; MG.onGround = false; MG.held = true; }
-  }
-  function mgRelease() { if (MG) MG.held = false; }
-
   function mgBegin() {
-    if (!MG) return;
+    if (!MG || MG.running) return;
     el("mg-ready").hidden = true;
     MG.running = true;
     MG.raf = requestAnimationFrame(mgStep);
+  }
+
+  function mgJump() {
+    if (!MG || !MG.running || MG.paused) return;
+    if (MG.onGround) { MG.vy = -8.8; MG.onGround = false; MG.held = true; MG.slide = 0; }
+  }
+  function mgRelease() { if (MG) MG.held = false; }
+
+  function mgSlide() {
+    if (!MG || !MG.running || MG.paused) return;
+    if (MG.onGround) { if (MG.slide <= 0) MG.slide = 36; }
+    else MG.vy += 2.4;                       // in the air, S drops you fast
+  }
+
+  function mgSetKey(act, down) {
+    if (!MG || !MG.running || MG.paused) return;
+    if (MG.keys[act] === down) return;
+    MG.keys[act] = down;
+    if (act === "jump") { if (down) mgJump(); else mgRelease(); }
+    if (act === "slide" && down) mgSlide();
+    document.querySelectorAll('.pad-btn[data-key="' + act + '"]').forEach(function (n) {
+      n.classList.toggle("on", down);
+    });
+  }
+  function mgClearKeys() {
+    if (!MG) return;
+    Object.keys(MG.keys).forEach(function (k) { MG.keys[k] = false; });
+    MG.held = false;
+    document.querySelectorAll(".pad-btn").forEach(function (n) { n.classList.remove("on"); });
   }
 
   function mgSpawn() {
     var W = MG.W;
     MG.nextObs -= 1;
     if (MG.nextObs <= 0) {
-      var kinds = [{ k: "rock", w: 30, h: 22 }, { k: "cactus", w: 22, h: 40 }, { k: "snake", w: 34, h: 12 }];
-      var o = kinds[rnd(0, kinds.length - 1)];
-      MG.obs.push({ x: W + 40, kind: o.k, w: o.w, h: o.h, hit: false });
-      MG.nextObs = rnd(64, 110) - Math.min(24, Math.floor(MG.dist / 1100));
+      var ground = [{ k: "rock", w: 30, h: 22 }, { k: "cactus", w: 22, h: 40 }, { k: "snake", w: 34, h: 12 }];
+      var over = [{ k: "bough", w: 46, over: true }, { k: "arch", w: 52, over: true }];
+      // low hazards start showing up once the walk is under way
+      var useOver = MG.dist > 900 && Math.random() < 0.38;
+      var o = useOver ? over[rnd(0, over.length - 1)] : ground[rnd(0, ground.length - 1)];
+      MG.obs.push({ x: W + 46, kind: o.k, w: o.w, h: o.h || 0, over: !!o.over, hit: false });
+      MG.nextObs = rnd(66, 112) - Math.min(24, Math.floor(MG.dist / 1100));
     }
     MG.nextPick -= 1;
     if (MG.nextPick <= 0) {
       var r = Math.random();
       var kind = r < 0.5 ? "water" : (r < 0.88 ? "food" : "faith");
-      var high = Math.random() < 0.55;
-      MG.pick.push({ x: W + 20, y: MG.ground - (high ? rnd(52, 76) : 17), kind: kind });
+      var high = Math.random() < 0.5;
+      MG.pick.push({ x: W + 20, y: MG.ground - (high ? rnd(52, 76) : 15), kind: kind });
       MG.nextPick = rnd(34, 78);
     }
   }
 
   function mgStep() {
-    if (!MG || !MG.running) return;
+    if (!MG || !MG.running || MG.paused) return;
+    var k = MG.keys;
 
-    // --- physics
+    // --- pace: A eases off, D pushes on, Shift sprints while stamina lasts
+    MG.cruise = Math.min(7.5, MG.cruise + 0.0016);
+    var sprinting = k.sprint && MG.stamina > 1 && MG.slide <= 0 && MG.stun <= 0;
+    var tgt = MG.cruise;
+    if (k.right) tgt += 1.7;
+    if (k.left) tgt -= 2.8;
+    if (sprinting) { tgt += 2.8; MG.stamina = Math.max(0, MG.stamina - 0.75); }
+    else MG.stamina = Math.min(100, MG.stamina + 0.32);
+    if (MG.slide > 0) tgt += 1.0;
+    if (MG.stun > 0) { MG.stun--; tgt = 2.2; }
+    MG.speed += (tgt - MG.speed) * 0.09;
+    MG.speed = Math.max(1, MG.speed);
+
+    // you drift up the column when you press on, and back when you ease off
+    MG.px = clamp(MG.px + (MG.speed - MG.cruise) * 0.5, MG.pxMin, MG.pxMax);
+    if (Math.abs(MG.speed - MG.cruise) < 0.3) MG.px += (MG.pxBase - MG.px) * 0.02;
+
+    // --- jump / slide
     if (!MG.onGround) {
-      MG.vy += (MG.held && MG.vy < 0) ? 0.46 : 0.62;   // hold the key for a higher jump
+      MG.vy += (MG.held && MG.vy < 0) ? 0.46 : 0.62;
       MG.py += MG.vy;
       if (MG.py >= MG.ground) { MG.py = MG.ground; MG.vy = 0; MG.onGround = true; }
     }
-
-    // cruising pace creeps up all day; a stumble drops you, but you pick it
-    // back up over about a second rather than limping for the rest of the leg.
-    MG.cruise = Math.min(7.5, MG.cruise + 0.0016);
-    if (MG.stun > 0) { MG.stun--; MG.speed = 2.2; }
-    else { MG.speed = Math.min(MG.cruise, MG.speed + 0.07); }
+    if (MG.slide > 0) {
+      MG.slide--;
+      if (MG.slide <= 0 && k.slide && MG.onGround) MG.slide = 20;   // hold S to keep sliding
+    }
 
     MG.dist += MG.speed;
     MG.frames--;
     mgSpawn();
+
+    var sliding = MG.slide > 0 && MG.onGround;
+    var headTop = sliding ? MG.ground - 15 : MG.py - 30;
 
     // --- hazards
     var i, o;
     for (i = MG.obs.length - 1; i >= 0; i--) {
       o = MG.obs[i];
       o.x -= MG.speed;
-      if (o.x < -60) { MG.obs.splice(i, 1); continue; }
-      if (!o.hit &&
-          MG.px + 10 > o.x - o.w / 2 && MG.px - 10 < o.x + o.w / 2 &&
-          MG.py > MG.ground - o.h + 5) {
-        o.hit = true; MG.hits++; MG.stun = 36;
+      if (o.x < -70) { MG.obs.splice(i, 1); continue; }
+      if (o.hit) continue;
+      var overlap = MG.px + 10 > o.x - o.w / 2 && MG.px - 10 < o.x + o.w / 2;
+      if (!overlap) continue;
+      var struck = o.over ? (MG.ground - headTop) > SLIDE_CLEAR
+                          : MG.py > MG.ground - o.h + 5;
+      if (struck) {
+        o.hit = true; MG.hits++; MG.stun = 36; MG.slide = 0;
         apply({ people: -rnd(4, 14), morale: -1 });
         el("mg-flash").classList.add("on");
         setTimeout(function () { el("mg-flash").classList.remove("on"); }, 160);
@@ -751,11 +878,12 @@
     }
 
     // --- pickups
+    var reach = sliding ? 8 : 16;
     for (i = MG.pick.length - 1; i >= 0; i--) {
       o = MG.pick[i];
       o.x -= MG.speed;
       if (o.x < -40) { MG.pick.splice(i, 1); continue; }
-      if (Math.abs(o.x - MG.px) < 22 && Math.abs(o.y - (MG.py - 16)) < 30) {
+      if (Math.abs(o.x - MG.px) < 22 && Math.abs(o.y - (MG.py - reach)) < 30) {
         if (o.kind === "water") MG.haul.water += 2;
         else if (o.kind === "food") MG.haul.food += 2;
         else MG.haul.faith += 1;
@@ -770,33 +898,55 @@
        (h.faith ? "⭐" + h.faith : "")) || "—";
 
     drawMarch();
-    if (MG.frames <= 0) return mgFinish(false);
+    if (MG.frames <= 0) return mgFinish(false, false);
     MG.raf = requestAnimationFrame(mgStep);
   }
 
   // ---- sprites (drawn, not emoji, so they look the same on every device)
-  function sprWalker(c, x, y, t, dim) {
-    var sw = Math.sin(t / 5);
+  function sprWalker(c, x, y, t, dim, sliding, sprinting) {
+    var sw = Math.sin(t / (sprinting ? 3.4 : 5));
     c.save(); c.translate(x, y);
     if (dim) c.globalAlpha = .4;
     c.fillStyle = "rgba(0,0,0,.32)";
-    c.beginPath(); c.ellipse(0, 2, 13, 3.5, 0, 0, 6.3); c.fill();
+    c.beginPath(); c.ellipse(0, 2, sliding ? 16 : 13, 3.5, 0, 0, 6.3); c.fill();
+
+    if (sliding) {
+      c.strokeStyle = "#8A5A2B"; c.lineWidth = 2.4; c.lineCap = "round";
+      c.beginPath(); c.moveTo(-13, -3); c.lineTo(14, -12); c.stroke();        // staff out front
+      c.fillStyle = "#EFE3C8";
+      c.beginPath(); c.moveTo(-15, -1); c.lineTo(9, -14); c.lineTo(13, -6); c.lineTo(-12, -1);
+      c.closePath(); c.fill();                                                // robe, low and long
+      c.fillStyle = "#C9323D";
+      c.beginPath(); c.moveTo(-6, -4); c.lineTo(4, -11); c.lineTo(6, -7); c.lineTo(-5, -2);
+      c.closePath(); c.fill();
+      c.fillStyle = "#D9A878";
+      c.beginPath(); c.arc(11, -14, 5, 0, 6.3); c.fill();
+      c.fillStyle = "#C9323D";
+      c.beginPath(); c.arc(11, -15, 5.5, Math.PI, 0); c.fill();
+      c.fillStyle = "rgba(243,227,198,.35)";                                   // dust
+      for (var d = 0; d < 3; d++) {
+        c.beginPath(); c.arc(-18 - d * 7, -2 - Math.sin(t / 4 + d) * 2, 2.6 - d * .6, 0, 6.3); c.fill();
+      }
+      c.restore(); return;
+    }
+
     c.strokeStyle = "#8A5A2B"; c.lineWidth = 2.4; c.lineCap = "round";
-    c.beginPath(); c.moveTo(11, -36); c.lineTo(7, 1); c.stroke();      // staff
+    c.beginPath(); c.moveTo(11, -36); c.lineTo(7, 1); c.stroke();
     c.strokeStyle = "#CDBB95"; c.lineWidth = 3.4;
     c.beginPath();
-    c.moveTo(-2, -4); c.lineTo(-2 + sw * 6, 1);
-    c.moveTo(2, -4); c.lineTo(2 - sw * 6, 1);
-    c.stroke();                                                         // legs
+    c.moveTo(-2, -4); c.lineTo(-2 + sw * (sprinting ? 8 : 6), 1);
+    c.moveTo(2, -4); c.lineTo(2 - sw * (sprinting ? 8 : 6), 1);
+    c.stroke();
     c.fillStyle = "#EFE3C8";
-    c.beginPath(); c.moveTo(0, -28); c.lineTo(10, -1); c.lineTo(-10, -1); c.closePath(); c.fill();
+    var lean = sprinting ? 3 : 0;
+    c.beginPath(); c.moveTo(lean, -28); c.lineTo(10, -1); c.lineTo(-10, -1); c.closePath(); c.fill();
     c.fillStyle = "#C9323D";
-    c.beginPath(); c.moveTo(0, -27); c.lineTo(4, -14); c.lineTo(-4, -14); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(lean, -27); c.lineTo(4 + lean, -14); c.lineTo(-4 + lean, -14); c.closePath(); c.fill();
     c.fillStyle = "#D9A878";
-    c.beginPath(); c.arc(0, -32, 5.2, 0, 6.3); c.fill();                // head
+    c.beginPath(); c.arc(lean, -32, 5.2, 0, 6.3); c.fill();
     c.fillStyle = "#C9323D";
-    c.beginPath(); c.arc(0, -33, 5.8, Math.PI, 0); c.fill();
-    c.fillRect(-5.8, -33.4, 11.6, 2.6);                                 // head cloth
+    c.beginPath(); c.arc(lean, -33, 5.8, Math.PI, 0); c.fill();
+    c.fillRect(lean - 5.8, -33.4, 11.6, 2.6);
     c.restore();
   }
 
@@ -838,6 +988,39 @@
     c.stroke();
     c.fillStyle = "#D4603C";
     c.beginPath(); c.arc(x - w / 2, g - 5 + Math.sin(t * 3 / 6) * 3.4, 3.4, 0, 6.3); c.fill();
+  }
+
+  // overhead hazards: you have to be sliding to clear them
+  function sprBough(c, x, g, w) {
+    var top = g - SLIDE_CLEAR;
+    c.strokeStyle = "#5C4326"; c.lineWidth = 7; c.lineCap = "round";
+    c.beginPath(); c.moveTo(x - w / 2 - 6, top - 44); c.lineTo(x + w / 2, top - 6); c.stroke();
+    c.strokeStyle = "#3F7E55"; c.lineWidth = 3;
+    for (var i = 0; i < 5; i++) {
+      var px2 = x - w / 2 + i * (w / 4.4), py2 = top - 34 + i * 7;
+      c.beginPath(); c.moveTo(px2, py2); c.lineTo(px2 - 9, py2 + 9); c.stroke();
+      c.beginPath(); c.moveTo(px2, py2); c.lineTo(px2 + 7, py2 + 10); c.stroke();
+    }
+    c.fillStyle = "#D4603C";
+    c.beginPath(); c.arc(x + w / 2 - 4, top - 8, 3, 0, 6.3); c.fill();
+  }
+
+  function sprArch(c, x, g, w) {
+    var top = g - SLIDE_CLEAR;
+    c.fillStyle = "#6A6076";
+    c.beginPath();
+    c.moveTo(x - w / 2 - 8, g); c.lineTo(x - w / 2 - 8, top - 10);
+    c.quadraticCurveTo(x, top - 52, x + w / 2 + 8, top - 10);
+    c.lineTo(x + w / 2 + 8, g);
+    c.lineTo(x + w / 2 - 2, g); c.lineTo(x + w / 2 - 2, top);
+    c.quadraticCurveTo(x, top - 30, x - w / 2 + 2, top);
+    c.lineTo(x - w / 2 + 2, g); c.closePath(); c.fill();
+    c.fillStyle = "rgba(243,227,198,.14)";
+    c.beginPath(); c.moveTo(x - w / 2 - 8, top - 10);
+    c.quadraticCurveTo(x, top - 52, x + w / 2 + 8, top - 10);
+    c.lineTo(x + w / 2 + 2, top - 12);
+    c.quadraticCurveTo(x, top - 42, x - w / 2 - 2, top - 12);
+    c.closePath(); c.fill();
   }
 
   function sprDrop(c, x, y, t) {
@@ -893,6 +1076,8 @@
 
   function drawMarch() {
     var c = MG.ctx, W = MG.W, H = MG.H, g, t = MG.dist;
+    var sliding = MG.slide > 0 && MG.onGround;
+    var sprinting = MG.keys.sprint && MG.stamina > 1 && !sliding && MG.stun <= 0;
 
     g = c.createLinearGradient(0, 0, 0, H);
     g.addColorStop(0, "#160F2C"); g.addColorStop(.55, "#241A3F"); g.addColorStop(1, "#3A2742");
@@ -904,7 +1089,6 @@
     c.fillStyle = "rgba(243,227,198,.55)";
     MG.stars.forEach(function (st) { c.beginPath(); c.arc(st.x, st.y, st.r, 0, 6.3); c.fill(); });
 
-    // Sinai, always ahead
     c.fillStyle = "#2B2046";
     c.beginPath(); c.moveTo(W * .72, MG.ground - 4); c.lineTo(W * .86, H * .24);
     c.lineTo(W * 1.02, MG.ground - 4); c.closePath(); c.fill();
@@ -929,47 +1113,54 @@
     MG.obs.forEach(function (o) {
       if (o.kind === "rock") sprRock(c, o.x, MG.ground, o.w, o.h);
       else if (o.kind === "cactus") sprCactus(c, o.x, MG.ground, o.w, o.h);
-      else sprSnake(c, o.x, MG.ground, o.w, t);
+      else if (o.kind === "snake") sprSnake(c, o.x, MG.ground, o.w, t);
+      else if (o.kind === "bough") sprBough(c, o.x, MG.ground, o.w);
+      else sprArch(c, o.x, MG.ground, o.w);
     });
 
     sprFollower(c, MG.px - 50, MG.ground, t, .45, 0);
     sprFollower(c, MG.px - 78, MG.ground, t, .3, 1);
     sprFollower(c, MG.px - 104, MG.ground, t, .18, 2);
-    sprWalker(c, MG.px, MG.py, t, MG.stun > 0 && MG.frames % 8 < 4);
+    sprWalker(c, MG.px, MG.py, t, MG.stun > 0 && MG.frames % 8 < 4, sliding, sprinting);
 
-    // daylight bar
+    // daylight
     var pct = Math.max(0, MG.frames / MG_FRAMES);
     c.fillStyle = "rgba(0,0,0,.42)"; c.fillRect(14, 14, W - 28, 10);
     g = c.createLinearGradient(14, 0, W - 14, 0);
     g.addColorStop(0, "#F2B54C"); g.addColorStop(1, "#D4603C");
     c.fillStyle = g; c.fillRect(14, 14, (W - 28) * pct, 10);
+
+    // stamina
+    c.fillStyle = "rgba(0,0,0,.42)"; c.fillRect(14, 28, 150, 6);
+    c.fillStyle = MG.stamina > 25 ? "#4F9B6A" : "#D4603C";
+    c.fillRect(14, 28, 150 * (MG.stamina / 100), 6);
+
     c.fillStyle = "rgba(243,227,198,.9)";
     c.font = "600 15px ui-sans-serif, system-ui, sans-serif";
     c.textAlign = "left"; c.textBaseline = "alphabetic";
-    c.fillText("Daylight", 14, 44);
+    c.fillText("Daylight", 14, 52);
     c.textAlign = "right";
-    c.fillText(Math.floor(MG.dist / MG_PER_MILE) + " mi walked", W - 14, 44);
+    c.fillText(Math.floor(MG.dist / MG_PER_MILE) + " mi walked", W - 14, 52);
   }
 
-  function mgFinish(auto) {
+  function mgFinish(auto, early) {
     if (!MG) return;
     MG.running = false;
+    MG.paused = false;
     cancelAnimationFrame(MG.raf);
+    mgClearKeys();
 
     var miles, h = MG.haul, hits = MG.hits;
-    if (auto) {
-      miles = marchMiles();
-      h = { water: 0, food: 0, faith: 0 };
-      hits = 0;
-    } else {
-      miles = Math.max(3, Math.floor(MG.dist / MG_PER_MILE));
+    if (auto) { miles = marchMiles(); h = { water: 0, food: 0, faith: 0 }; hits = 0; }
+    else {
+      miles = Math.max(early ? 1 : 3, Math.floor(MG.dist / MG_PER_MILE));
       if (S.buffs.judges) miles += 2;
     }
 
     apply({ miles: miles, water: -7 + h.water, food: -5 + h.food, morale: -3 });
     if (h.faith) S.faith = Math.min(5, S.faith + h.faith);
 
-    var line = "Marched " + miles + " miles";
+    var line = early ? "Called a halt after " + miles + " miles" : "Marched " + miles + " miles";
     var got = [];
     if (h.water) got.push(h.water + " water");
     if (h.food) got.push(h.food + " food");
@@ -983,37 +1174,102 @@
     endOfDay();
   }
 
-  // march controls
+  // ---------------------------------------------------------------- menu & exit
+  var menuOpen = false;
+
+  function openMenu() {
+    if (menuOpen || S == null || S.over) return;
+    menuOpen = true;
+    if (MG && MG.running) { MG.paused = true; cancelAnimationFrame(MG.raf); mgClearKeys(); }
+    el("menu-eyebrow").textContent = MG ? "The column waits" : "Paused";
+    el("menu-back").innerHTML = MG
+      ? "Call a halt and make camp<small>R or Q</small>"
+      : "Leave the journey<small>R or Q — press again to confirm</small>";
+    el("game-menu").hidden = false;
+  }
+
+  function closeMenu() {
+    if (!menuOpen) return;
+    menuOpen = false;
+    el("game-menu").hidden = true;
+    if (MG && MG.running && MG.paused) { MG.paused = false; MG.raf = requestAnimationFrame(mgStep); }
+  }
+
+  function toggleMenu() { if (menuOpen) closeMenu(); else openMenu(); }
+
+  function quitToTitle() {
+    if (MG) { MG.running = false; cancelAnimationFrame(MG.raf); MG = null; }
+    if (S) S.over = true;
+    var bst = Number(localStorage.getItem(BEST_KEY) || 0);
+    el("best-line").textContent = bst ? "Best score so far: " + bst.toLocaleString() : "";
+    show("screen-start");
+  }
+
+  // R / Q — get out. In the walk it halts the day; on the trail it leaves the journey.
+  function getOut() {
+    if (S == null || S.over) return;
+    if (MG) { closeMenu(); mgFinish(false, true); return; }
+    if (el("screen-game").hidden) return;
+    if (menuOpen) { closeMenu(); quitToTitle(); }
+    else openMenu();
+  }
+
+  el("menu-resume").addEventListener("click", closeMenu);
+  el("menu-back").addEventListener("click", getOut);
+  el("game-menu").addEventListener("click", function (ev) {
+    if (ev.target === el("game-menu")) closeMenu();
+  });
+
+  // ---------------------------------------------------------------- input
   el("mg-go").addEventListener("click", mgBegin);
   el("mg-auto").addEventListener("click", function () {
     if (!MG) return;
-    if (!MG.running) { el("mg-ready").hidden = true; }
-    mgFinish(true);
+    closeMenu();
+    el("mg-ready").hidden = true;
+    mgFinish(true, false);
   });
+
   el("mg-stage").addEventListener("pointerdown", function (ev) {
-    if (!MG) return;
+    if (!MG || menuOpen) return;
     if (!MG.running) { if (ev.target.id !== "mg-go") mgBegin(); return; }
-    ev.preventDefault(); mgJump();
+    ev.preventDefault(); mgSetKey("jump", true);
   });
-  el("mg-stage").addEventListener("pointerup", mgRelease);
-  el("mg-jump").addEventListener("pointerdown", function (ev) {
-    ev.preventDefault();
-    if (!MG) return;
-    if (!MG.running) mgBegin(); else mgJump();
-  });
-  el("mg-jump").addEventListener("pointerup", mgRelease);
-  el("mg-jump").addEventListener("pointerleave", mgRelease);
-  el("mg-stage").addEventListener("pointercancel", mgRelease);
-  window.addEventListener("keydown", function (ev) {
-    if (!MG) return;
-    if (ev.code === "Space" || ev.code === "ArrowUp" || ev.code === "KeyW") {
+  el("mg-stage").addEventListener("pointerup", function () { mgSetKey("jump", false); });
+  el("mg-stage").addEventListener("pointercancel", function () { mgSetKey("jump", false); });
+
+  document.querySelectorAll(".pad-btn").forEach(function (btn) {
+    var act = btn.getAttribute("data-key");
+    btn.addEventListener("pointerdown", function (ev) {
       ev.preventDefault();
-      if (!MG.running) mgBegin(); else mgJump();
+      if (MG && !MG.running && !menuOpen) { mgBegin(); if (act !== "jump") return; }
+      mgSetKey(act, true);
+    });
+    ["pointerup", "pointerleave", "pointercancel"].forEach(function (e) {
+      btn.addEventListener(e, function () { mgSetKey(act, false); });
+    });
+  });
+
+  window.addEventListener("keydown", function (ev) {
+    if (ev.repeat) {
+      if (KEYMAP[ev.code]) ev.preventDefault();
+      return;
     }
+    if (ev.code === "KeyE") { ev.preventDefault(); toggleMenu(); return; }
+    if (ev.code === "KeyR" || ev.code === "KeyQ") { ev.preventDefault(); getOut(); return; }
+    if (menuOpen) { if (ev.code === "Escape") closeMenu(); return; }
+    var act = KEYMAP[ev.code];
+    if (!act || !MG) return;
+    ev.preventDefault();
+    if (!MG.running) { mgBegin(); if (act !== "jump") return; }
+    mgSetKey(act, true);
   });
+
   window.addEventListener("keyup", function (ev) {
-    if (ev.code === "Space" || ev.code === "ArrowUp" || ev.code === "KeyW") mgRelease();
+    var act = KEYMAP[ev.code];
+    if (act) mgSetKey(act, false);
   });
+
+  window.addEventListener("blur", mgClearKeys);
 
   // ---------------------------------------------------------------- finish
   function finish(won, why) {
