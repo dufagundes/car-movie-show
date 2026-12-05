@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Great Deep — Dive Survival</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --deep:#07131F; --card:#12283B; --foam:#E8F4F6; --muted:#8FB3C4;
+    --cyan:#5FD0E0; --gold:#F2B54C; --kelp:#4F9B6A; --red:#E0574B;
+    --line:rgba(232,244,246,.14);
+    --fd:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+    --fb:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html,body{margin:0;padding:0}
+  body{background:linear-gradient(180deg,#071A28 0%,var(--deep) 60%,#04090F 100%);
+    color:var(--foam);font-family:var(--fb);line-height:1.5;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:var(--fd);font-weight:900;line-height:.95;margin:0;text-transform:uppercase}
+  p{margin:0}
+  .wrap{max-width:52rem;margin-inline:auto;padding:1.25rem 1rem 3rem}
+  .eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan)}
+  button{font-family:inherit;font-size:1rem;cursor:pointer;border-radius:.6rem;border:1px solid var(--line);
+    background:var(--card);color:var(--foam);padding:.7rem .9rem;width:100%;text-align:left;
+    transition:background .15s ease,border-color .15s ease}
+  button:hover:not(:disabled){background:#17344B;border-color:rgba(95,208,224,.5)}
+  button:disabled{opacity:.42;cursor:not-allowed}
+  button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+  .btn-primary{background:linear-gradient(180deg,#6FE0F0,#2E9AAE);color:#032028;border-color:#2E9AAE;
+    font-family:var(--fd);font-weight:900;font-size:1.4rem;text-transform:uppercase;text-align:center}
+  .panel{background:linear-gradient(180deg,rgba(18,40,59,.92),rgba(12,28,42,.92));border:1px solid var(--line);
+    border-radius:1rem;padding:1.1rem;margin-top:1.1rem}
+  .panel h3{font-size:1.25rem;color:var(--cyan);margin-bottom:.5rem}
+  .keylist{list-style:none;padding:0;margin:0;display:grid;gap:.36rem;font-size:.9rem}
+  .keylist li{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;
+    border-bottom:1px dashed var(--line);padding-bottom:.26rem;color:var(--muted)}
+  .keylist b{font-family:var(--fd);font-size:1.02rem;color:var(--foam);letter-spacing:.06em;white-space:nowrap}
+  .title{font-size:clamp(2.6rem,12vw,4.8rem);margin-top:.3rem}
+  .title span{display:block;color:var(--cyan)}
+  .sub{color:var(--muted);margin-top:.7rem}
+
+  /* ---- stage ---- */
+  .stage{position:relative;border:1px solid var(--line);border-radius:.9rem;overflow:hidden;background:#04121C;
+    touch-action:none;aspect-ratio:16/9}
+  .stage canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;cursor:crosshair}
+  .hud{position:absolute;inset:0;pointer-events:none;font-family:var(--fd)}
+  .hud small{font-family:var(--fb);font-size:.62rem;font-weight:600;letter-spacing:.15em;
+    text-transform:uppercase;color:var(--muted);display:block}
+  .hud b{font-size:1.5rem;letter-spacing:.03em}
+  .bl{position:absolute;left:.7rem;bottom:.6rem}
+  .br{position:absolute;right:.7rem;bottom:.6rem;text-align:right}
+  .tl{position:absolute;left:.7rem;top:.6rem}
+  .tc{position:absolute;left:50%;top:.6rem;transform:translateX(-50%);text-align:center}
+  .meter{width:min(36vw,11rem);height:.6rem;background:rgba(0,0,0,.5);border:1px solid var(--line);
+    border-radius:.3rem;overflow:hidden;margin-top:.2rem}
+  .meter i{display:block;height:100%;background:linear-gradient(90deg,#2E9AAE,var(--cyan));transition:width .2s linear}
+  .meter.low i{background:linear-gradient(90deg,#9B3A32,var(--red))}
+  .obj{font-family:var(--fb);font-size:.76rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--cyan);background:rgba(0,0,0,.42);padding:.2rem .6rem;border-radius:.4rem}
+  .inv{font-family:var(--fb);font-size:.8rem;color:var(--foam);background:rgba(0,0,0,.4);
+    padding:.3rem .55rem;border-radius:.5rem;line-height:1.7}
+  .xh{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:16px;height:16px;opacity:.75}
+  .xh i{position:absolute;background:var(--foam)}
+  .xh i:nth-child(1){left:7px;top:0;width:2px;height:5px}
+  .xh i:nth-child(2){left:7px;bottom:0;width:2px;height:5px}
+  .xh i:nth-child(3){top:7px;left:0;height:2px;width:5px}
+  .xh i:nth-child(4){top:7px;right:0;height:2px;width:5px}
+  .prompt{position:absolute;left:50%;top:56%;transform:translateX(-50%);font-family:var(--fb);font-size:.85rem;
+    font-weight:600;background:rgba(0,0,0,.55);padding:.25rem .7rem;border-radius:.5rem;white-space:nowrap}
+  .toast{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);font-family:var(--fd);font-size:1.8rem;
+    color:var(--cyan);text-transform:uppercase;text-shadow:0 2px 10px #000;opacity:0;transition:opacity .3s ease;text-align:center}
+  .toast.on{opacity:1}
+  .vig{position:absolute;inset:0;box-shadow:inset 0 0 90px rgba(224,87,75,.85);opacity:0;transition:opacity .3s ease}
+  .vig.on{opacity:1}
+  .note{position:absolute;left:50%;bottom:.6rem;transform:translateX(-50%);font-family:var(--fb);font-size:.74rem;
+    color:var(--muted);background:rgba(0,0,0,.5);padding:.22rem .6rem;border-radius:.45rem}
+
+  /* ---- pad ---- */
+  .pad{display:flex;gap:.5rem;margin-top:.7rem}
+  .pad-col{display:grid;gap:.4rem;flex:1 1 auto;grid-template-columns:repeat(3,1fr)}
+  .pad-btn{width:auto;text-align:center;user-select:none;-webkit-user-select:none;touch-action:manipulation;
+    font-family:var(--fd);font-weight:700;font-size:1rem;text-transform:uppercase;padding:.5rem .2rem}
+  .pad-btn.on,.pad-btn:active{background:rgba(95,208,224,.28);border-color:var(--cyan);color:var(--cyan)}
+  .pad-btn small{display:block;font-family:var(--fb);font-weight:600;font-size:.56rem;letter-spacing:.1em;color:var(--muted)}
+  .pad-take{flex:0 0 6rem;background:rgba(242,181,76,.16);border-color:rgba(242,181,76,.5);color:var(--gold)}
+
+  /* ---- overlays ---- */
+  .overlay{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(3,10,16,.88);padding:1rem;overflow:auto}
+  .card{width:min(30rem,100%);background:linear-gradient(180deg,#143044,#0C1E2C);
+    border:1px solid rgba(95,208,224,.35);border-radius:1rem;padding:1.2rem}
+  .card h2{font-size:2rem;color:var(--cyan)}
+  .craft{display:grid;gap:.5rem;margin-top:.8rem}
+  .craft button{display:grid;grid-template-columns:1fr auto;gap:.6rem;align-items:center}
+  .craft b{font-family:var(--fd);font-size:1.15rem;display:block;letter-spacing:.02em}
+  .craft .cost{font-size:.78rem;color:var(--muted)}
+  .craft .tick{font-family:var(--fd);color:var(--kelp);font-size:1.1rem}
+  .actions{display:grid;gap:.5rem;margin-top:1rem}
+  .actions button small{display:block;font-size:.68rem;letter-spacing:.14em;opacity:.75}
+  .tally{list-style:none;padding:0;margin:.9rem 0 0;display:grid;gap:.3rem;font-size:.9rem}
+  .tally li{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding-bottom:.24rem}
+  .tally b{font-family:var(--fd);font-size:1.05rem}
+  .loading{text-align:center;padding:3rem 1rem;color:var(--muted)}
+  footer{margin-top:1.4rem;text-align:center;font-size:.76rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ TITLE ============ -->
+  <section id="s-title">
+    <p class="eyebrow">3D dive survival · pixel rendered</p>
+    <h1 class="title">The <span>Great Deep</span></h1>
+    <p class="sub">The storm took the ship in the night. You came up in open water with a half-sunk raft,
+      one lungful of air at a time, and a wreck somewhere below you with six pieces of your boat scattered
+      down the slope. Some of them are deep. You will not reach those on the air you have now.</p>
+
+    <div class="panel">
+      <h3>How you survive</h3>
+      <ul class="keylist">
+        <li><span>Air runs out underwater — surface to breathe</span><b>Oxygen</b></li>
+        <li><span>Copper on the seabed, kelp in the forest</span><b>Gather</b></li>
+        <li><span>Tanks for air, fins for speed, a lamp for the dark</span><b>Craft</b></li>
+        <li><span>Six salvage pieces, three of them in the trench</span><b>Goal</b></li>
+        <li><span>Something large lives down there. It is not friendly.</span><b>The deep</b></li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h3>Controls</h3>
+      <ul class="keylist">
+        <li><span>Swim — you go where you look</span><b>W A S D</b></li>
+        <li><span>Look around</span><b>Mouse / drag</b></li>
+        <li><span>Kick up toward the surface</span><b>Space</b></li>
+        <li><span>Dive down</span><b>Ctrl / C</b></li>
+        <li><span>Burst of speed (burns air)</span><b>Shift</b></li>
+        <li><span>Take what you are looking at</span><b>E</b></li>
+        <li><span>Menu and crafting</span><b>P / Esc</b></li>
+        <li><span>Start · surface instantly if you black out</span><b>R</b></li>
+      </ul>
+    </div>
+
+    <p id="best-line" style="text-align:center;color:var(--muted);font-size:.88rem;margin-top:1rem"></p>
+    <div style="margin-top:.8rem"><button class="btn-primary" id="btn-start">Press R to dive</button></div>
+    <footer>Built with three.js, rendered at a quarter resolution so it stays pixelated.</footer>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section id="s-game" hidden>
+    <div class="stage" id="stage">
+      <div class="loading" id="loading">Sinking the world into place…</div>
+      <div class="hud" hidden id="hud">
+        <div class="xh"><i></i><i></i><i></i><i></i></div>
+        <div class="tc"><span class="obj" id="obj">Find the wreck</span></div>
+        <div class="tl"><span class="inv" id="inv"></span></div>
+        <div class="bl"><small>Oxygen</small><b id="o2">60</b><div class="meter" id="o2m"><i id="o2bar" style="width:100%"></i></div></div>
+        <div class="br"><small>Depth</small><b id="depth">0 m</b><small id="salv">0 of 6 salvage</small></div>
+        <div class="prompt" id="prompt" hidden></div>
+        <div class="toast" id="toast"></div>
+        <div class="vig" id="vig"></div>
+        <div class="note" id="note">Click the view to capture the mouse · P for menu and crafting</div>
+      </div>
+    </div>
+    <div class="pad">
+      <div class="pad-col">
+        <button class="pad-btn" type="button" data-key="up">Up<small>space</small></button>
+        <button class="pad-btn" type="button" data-key="fwd">W<small>swim</small></button>
+        <button class="pad-btn" type="button" data-key="boost">Fast<small>shift</small></button>
+        <button class="pad-btn" type="button" data-key="left">A<small>left</small></button>
+        <button class="pad-btn" type="button" data-key="back">S<small>back</small></button>
+        <button class="pad-btn" type="button" data-key="right">D<small>right</small></button>
+      </div>
+      <div class="pad-col" style="grid-template-columns:1fr">
+        <button class="pad-btn" type="button" data-key="down">Dive<small>ctrl</small></button>
+      </div>
+      <button class="pad-btn pad-take" type="button" data-key="take">Take<small>E</small></button>
+    </div>
+  </section>
+</div>
+
+<!-- ============ MENU ============ -->
+<div class="overlay" id="menu" hidden>
+  <div class="card">
+    <p class="eyebrow">Treading water</p>
+    <h2>Kit &amp; Crafting</h2>
+    <p class="sub" id="m-have" style="font-size:.9rem"></p>
+    <div class="craft" id="craftlist"></div>
+    <ul class="keylist" style="margin-top:1rem">
+      <li><span>Swim · up · down</span><b>WASD · Space · Ctrl</b></li>
+      <li><span>Take · menu</span><b>E · P</b></li>
+    </ul>
+    <div class="actions">
+      <button class="btn-primary" id="m-resume" type="button">Back to the water<small>P or Esc</small></button>
+      <button id="m-quit" type="button">Leave the dive<small>back to the title</small></button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ END ============ -->
+<div class="overlay" id="endcard" hidden>
+  <div class="card">
+    <p class="eyebrow" id="e-eyebrow">The dive ends</p>
+    <h2 id="e-title">Raft Repaired</h2>
+    <p class="sub" id="e-text" style="margin-top:.5rem"></p>
+    <ul class="tally" id="e-tally"></ul>
+    <div class="actions">
+      <button class="btn-primary" id="e-again" type="button">Dive again<small>R</small></button>
+      <button id="e-title-btn" type="button">Back to the title</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  var el = function (id) { return document.getElementById(id); };
+  var clamp = function (n, a, b) { return n < a ? a : n > b ? b : n; };
+  var rnd = function (a, b) { return a + Math.random() * (b - a); };
+
+  if (!window.THREE) {
+    el("s-title").insertAdjacentHTML("beforeend",
+      '<p class="panel" style="color:#E0574B">The 3D engine could not load. Check the connection and reload.</p>');
+    return;
+  }
+
+  // ---------------------------------------------------------------- noise & world shape
+  function hash2(x, y) {
+    var h = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
+    return h - Math.floor(h);
+  }
+  function vnoise(x, y) {
+    var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    var u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+    var a = hash2(xi, yi), b = hash2(xi + 1, yi), c = hash2(xi, yi + 1), d = hash2(xi + 1, yi + 1);
+    return a * (1 - u) * (1 - v) + b * u * (1 - v) + c * (1 - u) * v + d * u * v;
+  }
+  function fbm(x, y) {
+    return vnoise(x, y) * .55 + vnoise(x * 2.1, y * 2.1) * .28 + vnoise(x * 4.3, y * 4.3) * .17;
+  }
+
+  var TRENCH = { x: 72, z: -70, r: 42 };
+  function seabed(x, z) {
+    var d = Math.hypot(x, z);
+    var h = -7 - d * .10;
+    if (d > 62) h -= (d - 62) * .30;
+    h += (fbm(x * .035, z * .035) - .5) * 7;
+    var t = Math.hypot(x - TRENCH.x, z - TRENCH.z);
+    if (t < TRENCH.r) {
+      var k = 1 - t / TRENCH.r;
+      h -= k * k * 34;
+    }
+    return Math.max(-62, h);
+  }
+
+  // ---------------------------------------------------------------- three.js setup
+  var stage = el("stage");
+  var renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
+  renderer.setPixelRatio(1);
+  renderer.domElement.id = "view";
+  stage.appendChild(renderer.domElement);
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(72, 16 / 9, .1, 400);
+  var SHALLOW = new THREE.Color(0x2E88A8), MID = new THREE.Color(0x12415C), ABYSS = new THREE.Color(0x03080F);
+  scene.fog = new THREE.FogExp2(0x12415C, .028);
+
+  var sun = new THREE.DirectionalLight(0xDFF6FF, 1.0);
+  sun.position.set(30, 90, 20); scene.add(sun);
+  scene.add(new THREE.HemisphereLight(0x7FD6F0, 0x08192A, .5));
+  var lamp = new THREE.PointLight(0xFFE9B8, 0, 34, 1.6);
+  camera.add(lamp); scene.add(camera);
+
+  // --- seabed
+  var SIZE = 260, SEG = 150;
+  var gTer = new THREE.PlaneGeometry(SIZE, SIZE, SEG, SEG);
+  gTer.rotateX(-Math.PI / 2);
+  var pos = gTer.attributes.position, cols = [];
+  var cSand = new THREE.Color(0xAE9668), cSilt = new THREE.Color(0x44614E), cRock = new THREE.Color(0x1E2C36);
+  for (var i = 0; i < pos.count; i++) {
+    var x = pos.getX(i), z = pos.getZ(i), y = seabed(x, z);
+    pos.setY(i, y);
+    var c = new THREE.Color();
+    if (y > -14) c.copy(cSand).lerp(cSilt, clamp((-y) / 14, 0, 1));
+    else c.copy(cSilt).lerp(cRock, clamp((-y - 14) / 30, 0, 1));
+    var sp = .78 + fbm(x * .35, z * .35) * .46;
+    cols.push(c.r * sp, c.g * sp, c.b * sp);
+  }
+  gTer.setAttribute("color", new THREE.Float32BufferAttribute(cols, 3));
+  gTer.computeVertexNormals();
+  scene.add(new THREE.Mesh(gTer, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true })));
+
+  // --- surface, seen from below
+  var surf = new THREE.Mesh(
+    new THREE.PlaneGeometry(SIZE * 1.6, SIZE * 1.6, 1, 1).rotateX(-Math.PI / 2),
+    new THREE.MeshBasicMaterial({ color: 0x9FE4F2, transparent: true, opacity: .34, side: THREE.DoubleSide })
+  );
+  surf.position.y = 0; scene.add(surf);
+
+  // --- the raft you start from
+  var raft = new THREE.Group();
+  var deck = new THREE.Mesh(new THREE.BoxGeometry(5, .5, 5),
+    new THREE.MeshLambertMaterial({ color: 0x8A6A42 }));
+  deck.position.y = .25; raft.add(deck);
+  var mast = new THREE.Mesh(new THREE.CylinderGeometry(.14, .18, 6, 6),
+    new THREE.MeshLambertMaterial({ color: 0x6E5433 }));
+  mast.position.y = 3.2; raft.add(mast);
+  var flag = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.3),
+    new THREE.MeshLambertMaterial({ color: 0xE8F4F6, side: THREE.DoubleSide }));
+  flag.position.set(1.2, 5, 0); raft.add(flag);
+  raft.position.set(0, 0, 0); scene.add(raft);
+
+  // --- kelp forest
+  var kelpMat = new THREE.MeshLambertMaterial({ color: 0x3E7A4E, side: THREE.DoubleSide });
+  var kelpGeo = new THREE.PlaneGeometry(1.1, 9, 1, 4);
+  kelpGeo.translate(0, 4.5, 0);
+  var KELP_N = 260;
+  var kelp = new THREE.InstancedMesh(kelpGeo, kelpMat, KELP_N);
+  var kelpBase = [];
+  var dummy = new THREE.Object3D();
+  for (var k = 0; k < KELP_N; k++) {
+    var ka = rnd(0, Math.PI * 2), kr = rnd(26, 58);
+    var kx = Math.cos(ka) * kr, kz = Math.sin(ka) * kr;
+    var ky = seabed(kx, kz);
+    kelpBase.push({ x: kx, y: ky, z: kz, rot: rnd(0, 3.1), ph: rnd(0, 6.3), s: rnd(.7, 1.5) });
+    dummy.position.set(kx, ky, kz); dummy.rotation.y = kelpBase[k].rot;
+    dummy.scale.set(1, kelpBase[k].s, 1); dummy.updateMatrix();
+    kelp.setMatrixAt(k, dummy.matrix);
+  }
+  scene.add(kelp);
+
+  // --- the wreck
+  var wreck = new THREE.Group();
+  var hullMat = new THREE.MeshLambertMaterial({ color: 0x4A4036, flatShading: true });
+  var hull = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 4.6, 18, 7, 1, true), hullMat);
+  hull.rotation.z = Math.PI / 2.3; hull.rotation.y = .6; wreck.add(hull);
+  var stern = new THREE.Mesh(new THREE.BoxGeometry(6, 4, 7), hullMat);
+  stern.position.set(-11, -1.6, 2); stern.rotation.z = -.35; wreck.add(stern);
+  for (var m = 0; m < 5; m++) {
+    var deb = new THREE.Mesh(new THREE.BoxGeometry(rnd(.8, 2.2), rnd(.5, 1.4), rnd(.8, 2)), hullMat);
+    deb.position.set(rnd(-16, 12), rnd(-3, 0), rnd(-10, 10));
+    deb.rotation.set(rnd(0, 3), rnd(0, 3), rnd(0, 3));
+    wreck.add(deb);
+  }
+  var WX = -34, WZ = 40;
+  wreck.position.set(WX, seabed(WX, WZ) + 3, WZ);
+  scene.add(wreck);
+
+  // --- fish
+  var fishGeo = new THREE.ConeGeometry(.3, 1.1, 4);
+  fishGeo.rotateX(Math.PI / 2);
+  var SCHOOLS = [], fishMeshes = [];
+  [[0x8FD9E8, 30, 18, -16, -12], [0xE8C06A, 26, -30, 28, -16], [0x9FE0A8, 24, 40, -34, -26]]
+    .forEach(function (cfg) {
+      var mat = new THREE.MeshLambertMaterial({ color: cfg[0] });
+      var im = new THREE.InstancedMesh(fishGeo, mat, cfg[1]);
+      scene.add(im);
+      var members = [];
+      for (var f = 0; f < cfg[1]; f++) {
+        members.push({ off: new THREE.Vector3(rnd(-4, 4), rnd(-2, 2), rnd(-4, 4)), ph: rnd(0, 6.3) });
+      }
+      SCHOOLS.push({ mesh: im, members: members, c: new THREE.Vector3(cfg[2], cfg[4], cfg[3]), ph: rnd(0, 6.3) });
+      fishMeshes.push(im);
+    });
+
+  // --- the thing in the trench
+  var leviathan = new THREE.Group();
+  var lmat = new THREE.MeshLambertMaterial({ color: 0x2B3F4E, flatShading: true });
+  var body = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 3.2, 13, 6), lmat);
+  body.rotation.x = Math.PI / 2; leviathan.add(body);
+  var head = new THREE.Mesh(new THREE.ConeGeometry(3.2, 6, 6), lmat);
+  head.rotation.x = -Math.PI / 2; head.position.z = 8.5; leviathan.add(head);
+  var tail = new THREE.Mesh(new THREE.ConeGeometry(2.4, 7, 5), lmat);
+  tail.rotation.x = Math.PI / 2; tail.position.z = -9; leviathan.add(tail);
+  [-1, 1].forEach(function (sgn) {
+    var eye = new THREE.Mesh(new THREE.SphereGeometry(.42, 6, 5),
+      new THREE.MeshBasicMaterial({ color: 0xF2B54C }));
+    eye.position.set(sgn * 1.5, .8, 7.4); leviathan.add(eye);
+    var fin = new THREE.Mesh(new THREE.ConeGeometry(2.2, 5, 4), lmat);
+    fin.rotation.z = sgn * Math.PI / 2; fin.position.set(sgn * 2.6, 0, 0); leviathan.add(fin);
+  });
+  scene.add(leviathan);
+
+  // ---------------------------------------------------------------- pickups
+  var PICKMAT = {
+    copper: new THREE.MeshLambertMaterial({ color: 0xC77B3C, emissive: 0x3A1D08 }),
+    kelp:   new THREE.MeshLambertMaterial({ color: 0x6FD08A, emissive: 0x0E2C16 }),
+    salvage:new THREE.MeshLambertMaterial({ color: 0xE8E2D0, emissive: 0x4A4430 })
+  };
+  var PICKGEO = {
+    copper: new THREE.DodecahedronGeometry(.62, 0),
+    kelp: new THREE.IcosahedronGeometry(.5, 0),
+    salvage: new THREE.BoxGeometry(1.1, .7, 1.1)
+  };
+  var items = [];
+  function addItem(kind, x, z, yOff) {
+    var mesh = new THREE.Mesh(PICKGEO[kind], PICKMAT[kind]);
+    var y = seabed(x, z) + (yOff || .8);
+    mesh.position.set(x, y, z);
+    scene.add(mesh);
+    items.push({ kind: kind, mesh: mesh, taken: false, ph: rnd(0, 6.3), y0: y });
+  }
+  function scatter(kind, n, rmin, rmax) {
+    for (var i2 = 0; i2 < n; i2++) {
+      var a2 = rnd(0, 6.283), r2 = rnd(rmin, rmax);
+      addItem(kind, Math.cos(a2) * r2, Math.sin(a2) * r2);
+    }
+  }
+  scatter("copper", 20, 10, 60);
+  scatter("kelp", 14, 28, 56);
+  // three salvage near the wreck, three down in the trench
+  [[WX + 4, WZ + 3], [WX - 9, WZ - 5], [WX + 12, WZ - 7]].forEach(function (p2) { addItem("salvage", p2[0], p2[1], 1.1); });
+  [[TRENCH.x - 6, TRENCH.z + 5], [TRENCH.x + 9, TRENCH.z - 4], [TRENCH.x + 1, TRENCH.z - 12]]
+    .forEach(function (p3) { addItem("salvage", p3[0], p3[1], 1.1); });
+  // a little copper down deep too, to reward the trip
+  scatter("copper", 6, 0, 1);
+  items.slice(-6).forEach(function (it, idx) {
+    var ang = idx / 6 * 6.283, r3 = 14;
+    var nx = TRENCH.x + Math.cos(ang) * r3, nz = TRENCH.z + Math.sin(ang) * r3;
+    it.mesh.position.set(nx, seabed(nx, nz) + .8, nz);
+    it.y0 = it.mesh.position.y;
+  });
+
+  // ---------------------------------------------------------------- game state
+  var P = null, menuOpen = false, best = 0, running = false, raf = 0, lastT = 0;
+  try { best = Number(localStorage.getItem("deepBest") || 0); } catch (e) {}
+
+  var keys = { fwd: false, back: false, left: false, right: false, up: false, down: false, boost: false };
+
+  var RECIPES = [
+    { id: "tank",  name: "Oxygen tank",  cost: { copper: 4 }, note: "+45 seconds of air", once: false },
+    { id: "fins",  name: "Swim fins",    cost: { kelp: 4 },   note: "Swim a third faster", once: true },
+    { id: "lamp",  name: "Oil lamp",     cost: { copper: 5, kelp: 2 }, note: "Light in the trench", once: true }
+  ];
+
+  function newDive() {
+    P = {
+      pos: new THREE.Vector3(0, 1.2, 6), vel: new THREE.Vector3(),
+      yaw: Math.PI, pitch: -.15,
+      o2: 60, o2max: 60, hp: 100,
+      bag: { copper: 0, kelp: 0, salvage: 0 },
+      has: { fins: false, lamp: false }, tanks: 0,
+      start: performance.now(), blackouts: 0, over: false, won: false, bitT: 0
+    };
+    items.forEach(function (it) { it.taken = false; it.mesh.visible = true; });
+    leviathan.position.set(TRENCH.x, seabed(TRENCH.x, TRENCH.z) + 14, TRENCH.z);
+    lamp.intensity = 0;
+    syncHud();
+  }
+
+  function toast(t, ms) {
+    var n = el("toast"); n.textContent = t; n.classList.add("on");
+    clearTimeout(n._t); n._t = setTimeout(function () { n.classList.remove("on"); }, ms || 1300);
+  }
+  function syncHud() {
+    el("o2").textContent = Math.ceil(P.o2);
+    var pc = clamp(P.o2 / P.o2max * 100, 0, 100);
+    el("o2bar").style.width = pc + "%";
+    el("o2m").classList.toggle("low", pc < 28);
+    el("depth").textContent = Math.max(0, Math.round(-P.pos.y)) + " m";
+    el("salv").textContent = P.bag.salvage + " of 6 salvage";
+    el("inv").innerHTML = "Copper " + P.bag.copper + "<br>Kelp " + P.bag.kelp +
+      (P.has.fins ? "<br>Fins" : "") + (P.has.lamp ? "<br>Lamp" : "") + (P.tanks ? "<br>Tanks ×" + P.tanks : "");
+  }
+
+  // ---------------------------------------------------------------- crafting
+  function canCraft(r) {
+    if (r.once && P.has[r.id]) return false;
+    for (var k2 in r.cost) if (P.bag[k2] < r.cost[k2]) return false;
+    return true;
+  }
+  function craft(r) {
+    if (!canCraft(r)) return;
+    for (var k3 in r.cost) P.bag[k3] -= r.cost[k3];
+    if (r.id === "tank") { P.tanks++; P.o2max += 45; P.o2 = P.o2max; toast("Tank fitted — " + P.o2max + "s of air"); }
+    if (r.id === "fins") { P.has.fins = true; toast("Fins on"); }
+    if (r.id === "lamp") { P.has.lamp = true; toast("Lamp lit"); }
+    syncHud(); drawCraft();
+  }
+  function drawCraft() {
+    el("m-have").textContent = "You have " + P.bag.copper + " copper and " + P.bag.kelp +
+      " kelp, and " + P.bag.salvage + " of the 6 salvage pieces.";
+    var box = el("craftlist");
+    box.innerHTML = "";
+    RECIPES.forEach(function (r) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.disabled = !canCraft(r);
+      var costTxt = Object.keys(r.cost).map(function (c) { return r.cost[c] + " " + c; }).join(" + ");
+      var done = r.once && P.has[r.id];
+      b.innerHTML = "<span><b>" + r.name + "</b><span class='cost'>" + costTxt + " · " + r.note + "</span></span>" +
+        "<span class='tick'>" + (done ? "fitted" : (canCraft(r) ? "make" : "—")) + "</span>";
+      b.addEventListener("click", function () { craft(r); });
+      box.appendChild(b);
+    });
+  }
+
+  // ---------------------------------------------------------------- interaction
+  var lookTarget = null;
+  function nearestItem() {
+    var bestIt = null, bestD = 3.2;
+    for (var i3 = 0; i3 < items.length; i3++) {
+      var it = items[i3];
+      if (it.taken) continue;
+      var d3 = it.mesh.position.distanceTo(P.pos);
+      if (d3 < bestD) { bestD = d3; bestIt = it; }
+    }
+    return bestIt;
+  }
+  function take() {
+    if (!P || P.over || menuOpen) return;
+    var it = lookTarget;
+    if (!it) return;
+    it.taken = true; it.mesh.visible = false;
+    P.bag[it.kind]++;
+    if (it.kind === "salvage") {
+      toast("Salvage " + P.bag.salvage + " of 6", 1400);
+      el("obj").textContent = P.bag.salvage >= 6 ? "Surface at the raft" : "Salvage: " + P.bag.salvage + " of 6";
+    } else toast("Took " + it.kind, 700);
+    syncHud();
+  }
+
+  // ---------------------------------------------------------------- loop
+  function tick(now) {
+    if (!running) return;
+    var dt = Math.min(.05, (now - (lastT || now)) / 1000);
+    lastT = now;
+    var t = now / 1000;
+
+    // --- swim
+    var cy = Math.cos(P.yaw), sy = Math.sin(P.yaw), cp = Math.cos(P.pitch), sp2 = Math.sin(P.pitch);
+    var fwd = new THREE.Vector3(sy * cp, sp2, -cy * cp).normalize();
+    var side = new THREE.Vector3(cy, 0, sy).normalize();
+    var acc = new THREE.Vector3();
+    if (keys.fwd) acc.add(fwd);
+    if (keys.back) acc.addScaledVector(fwd, -.7);
+    if (keys.left) acc.addScaledVector(side, -.8);
+    if (keys.right) acc.addScaledVector(side, .8);
+    if (keys.up) acc.y += 1;
+    if (keys.down) acc.y -= 1;
+
+    var power = 15 * (P.has.fins ? 1.33 : 1) * (keys.boost ? 1.75 : 1);
+    if (acc.lengthSq() > 0) P.vel.addScaledVector(acc.normalize(), power * dt);
+    // water drag, and a touch of buoyancy near the top
+    P.vel.multiplyScalar(Math.pow(.015, dt));
+    if (P.pos.y < 0) P.vel.y += 1.1 * dt;
+    P.pos.addScaledVector(P.vel, dt);
+
+    // --- keep inside the world and above the seabed
+    var lim = SIZE / 2 - 6;
+    P.pos.x = clamp(P.pos.x, -lim, lim); P.pos.z = clamp(P.pos.z, -lim, lim);
+    var floor = seabed(P.pos.x, P.pos.z) + 1.1;
+    if (P.pos.y < floor) { P.pos.y = floor; if (P.vel.y < 0) P.vel.y = 0; }
+    if (P.pos.y > 2.4) { P.pos.y = 2.4; if (P.vel.y > 0) P.vel.y = 0; }
+
+    // --- air
+    var atSurface = P.pos.y > -.5;
+    if (atSurface) {
+      P.o2 = Math.min(P.o2max, P.o2 + 26 * dt);
+    } else {
+      P.o2 -= (keys.boost ? 1.9 : 1) * dt * (1 + Math.max(0, -P.pos.y) / 180);
+      if (P.o2 <= 0) {
+        P.o2 = 0;
+        P.hp -= 22 * dt;
+        el("vig").classList.add("on");
+        if (P.hp <= 0) return blackout();
+      }
+    }
+    if (P.o2 > 6 && P.hp > 0) el("vig").classList.remove("on");
+    if (atSurface && P.hp < 100) P.hp = Math.min(100, P.hp + 9 * dt);
+
+    // --- fog and light by depth
+    var depth = clamp(-P.pos.y / 46, 0, 1);
+    var fogC = SHALLOW.clone().lerp(MID, clamp(depth * 2, 0, 1)).lerp(ABYSS, clamp((depth - .45) * 1.9, 0, 1));
+    scene.fog.color.copy(fogC);
+    scene.fog.density = .017 + depth * .055;
+    renderer.setClearColor(fogC, 1);
+    sun.intensity = 1.05 * (1 - depth * .92);
+    lamp.intensity = P.has.lamp ? 2.1 : 0;
+
+    // --- kelp sway
+    for (var kk = 0; kk < KELP_N; kk++) {
+      var kb = kelpBase[kk];
+      dummy.position.set(kb.x, kb.y, kb.z);
+      dummy.rotation.set(Math.sin(t * .7 + kb.ph) * .16, kb.rot, Math.cos(t * .5 + kb.ph) * .13);
+      dummy.scale.set(1, kb.s, 1);
+      dummy.updateMatrix();
+      kelp.setMatrixAt(kk, dummy.matrix);
+    }
+    kelp.instanceMatrix.needsUpdate = true;
+
+    // --- fish schools drift and dart
+    SCHOOLS.forEach(function (sc) {
+      var cx = sc.c.x + Math.sin(t * .22 + sc.ph) * 13;
+      var cz = sc.c.z + Math.cos(t * .17 + sc.ph) * 13;
+      var cyy = Math.max(seabed(cx, cz) + 4, sc.c.y + Math.sin(t * .3 + sc.ph) * 2.5);
+      sc.members.forEach(function (fm, fi) {
+        var fx = cx + fm.off.x + Math.sin(t * 1.6 + fm.ph) * .7;
+        var fy = cyy + fm.off.y + Math.cos(t * 1.3 + fm.ph) * .5;
+        var fz = cz + fm.off.z + Math.cos(t * 1.5 + fm.ph) * .7;
+        dummy.position.set(fx, fy, fz);
+        dummy.lookAt(cx + Math.sin(t * .22 + sc.ph + .1) * 13, cyy, cz + Math.cos(t * .17 + sc.ph + .1) * 13);
+        dummy.scale.set(1, 1, 1);
+        dummy.updateMatrix();
+        sc.mesh.setMatrixAt(fi, dummy.matrix);
+      });
+      sc.mesh.instanceMatrix.needsUpdate = true;
+    });
+
+    // --- bob the pickups
+    items.forEach(function (it) {
+      if (it.taken) return;
+      it.mesh.position.y = it.y0 + Math.sin(t * 1.3 + it.ph) * .18;
+      it.mesh.rotation.y += dt * .8;
+    });
+
+    // --- the leviathan patrols the trench, and notices you
+    var lp = leviathan.position;
+    var toP = new THREE.Vector3().subVectors(P.pos, lp);
+    var dP = toP.length();
+    var hunting = dP < 34 && P.pos.y < -22;
+    if (hunting) {
+      lp.addScaledVector(toP.normalize(), 5.4 * dt);
+      if (dP < 4.4 && P.bitT <= 0) {
+        P.bitT = 1.6;
+        P.o2 = Math.max(0, P.o2 - 12);
+        P.hp -= 16;
+        P.vel.addScaledVector(toP, -16);
+        el("vig").classList.add("on");
+        toast("It struck you — get up and out", 1400);
+        syncHud();
+        if (P.hp <= 0) return blackout();
+      }
+    } else {
+      lp.x = TRENCH.x + Math.sin(t * .18) * 17;
+      lp.z = TRENCH.z + Math.cos(t * .14) * 17;
+      lp.y = seabed(lp.x, lp.z) + 12 + Math.sin(t * .4) * 3;
+    }
+    leviathan.lookAt(hunting ? P.pos : new THREE.Vector3(TRENCH.x, lp.y, TRENCH.z));
+    if (P.bitT > 0) P.bitT -= dt;
+
+    // --- prompt and pickup target
+    lookTarget = nearestItem();
+    var pr = el("prompt");
+    if (lookTarget) {
+      pr.hidden = false;
+      pr.textContent = "E — take the " + lookTarget.kind;
+    } else pr.hidden = true;
+
+    // --- win: all salvage, back at the raft on the surface
+    if (P.bag.salvage >= 6 && P.pos.y > -1.2 && Math.hypot(P.pos.x, P.pos.z) < 7) return finish(true);
+
+    // --- camera
+    camera.position.copy(P.pos);
+    camera.rotation.set(0, 0, 0);
+    camera.rotateY(P.yaw); camera.rotateX(P.pitch);
+    camera.rotateZ(Math.sin(t * 1.1) * .012 + P.vel.x * .0015);
+    surf.position.x = P.pos.x; surf.position.z = P.pos.z;
+
+    syncHud();
+    renderer.render(scene, camera);
+    raf = requestAnimationFrame(tick);
+  }
+
+  function blackout() {
+    P.blackouts++;
+    P.hp = 100; P.o2 = P.o2max;
+    P.pos.set(0, 1.2, 6); P.vel.set(0, 0, 0);
+    el("vig").classList.remove("on");
+    toast("You blacked out — you woke on the raft", 1800);
+    syncHud();
+    raf = requestAnimationFrame(tick);
+  }
+
+  // ---------------------------------------------------------------- resize
+  function resize() {
+    var w = stage.clientWidth, h = stage.clientHeight || Math.round(w * 9 / 16);
+    if (!w) return;
+    var scale = 4;                                   // quarter res, then upscaled: pixels
+    renderer.setSize(Math.max(160, Math.round(w / scale)), Math.max(90, Math.round(h / scale)), false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  window.addEventListener("resize", resize);
+
+  // ---------------------------------------------------------------- screens
+  function show(which) {
+    el("s-title").hidden = which !== "title";
+    el("s-game").hidden = which !== "game";
+    if (which === "title") el("best-line").textContent = best ? "Best dive score: " + best.toLocaleString() : "";
+  }
+  function startDive() {
+    el("endcard").hidden = true; el("menu").hidden = true; menuOpen = false;
+    show("game");
+    el("loading").hidden = true; el("hud").hidden = false;
+    resize();
+    newDive();
+    running = true; lastT = performance.now();
+    el("obj").textContent = "Find the wreck — six pieces of your boat";
+    toast("Dive", 900);
+    raf = requestAnimationFrame(tick);
+  }
+  function quitToTitle() {
+    running = false; cancelAnimationFrame(raf);
+    releaseLock();
+    el("menu").hidden = true; el("endcard").hidden = true; menuOpen = false;
+    show("title");
+  }
+  function finish(won) {
+    if (!P || P.over) return;
+    P.over = true; P.won = won; running = false;
+    cancelAnimationFrame(raf); releaseLock();
+    var secs = Math.round((performance.now() - P.start) / 1000);
+    var score = won ? Math.max(0, 2400 - secs * 6) + P.bag.copper * 20 + P.bag.kelp * 20 - P.blackouts * 150 : 0;
+    score = Math.max(0, score);
+    if (score > best) { best = score; try { localStorage.setItem("deepBest", String(score)); } catch (e) {} }
+    el("e-eyebrow").textContent = "The dive ends";
+    el("e-title").textContent = won ? "Raft Repaired" : "Dive Over";
+    el("e-text").textContent = won
+      ? "Every piece is lashed back onto the deck. You push off the wreck site with the flag up and the trench behind you."
+      : "You left the water with the job half done.";
+    el("e-tally").innerHTML = [
+      ["Salvage recovered", P.bag.salvage + " of 6"],
+      ["Copper · kelp", P.bag.copper + " · " + P.bag.kelp],
+      ["Tanks fitted", String(P.tanks)],
+      ["Blackouts", String(P.blackouts)],
+      ["Time", secs + "s"],
+      ["Score", score.toLocaleString() + (score >= best && score > 0 ? "  ★ best" : "")]
+    ].map(function (r) { return "<li><span>" + r[0] + "</span><b>" + r[1] + "</b></li>"; }).join("");
+    el("endcard").hidden = false;
+  }
+
+  // ---------------------------------------------------------------- menu
+  function openMenu() {
+    if (menuOpen || !P || P.over) return;
+    menuOpen = true; running = false; cancelAnimationFrame(raf);
+    Object.keys(keys).forEach(function (k4) { keys[k4] = false; });
+    document.querySelectorAll(".pad-btn").forEach(function (n) { n.classList.remove("on"); });
+    releaseLock(); drawCraft();
+    el("menu").hidden = false;
+  }
+  function closeMenu() {
+    if (!menuOpen) return;
+    menuOpen = false; el("menu").hidden = true;
+    if (P && !P.over) { running = true; lastT = performance.now(); raf = requestAnimationFrame(tick); }
+  }
+  function toggleMenu() { if (menuOpen) closeMenu(); else openMenu(); }
+
+  // ---------------------------------------------------------------- look
+  var locked = false, drag = null;
+  var view = renderer.domElement;
+  function wantLock() { if (view.requestPointerLock) { try { view.requestPointerLock(); } catch (e) {} } }
+  function releaseLock() {
+    if (document.pointerLockElement && document.exitPointerLock) { try { document.exitPointerLock(); } catch (e) {} }
+  }
+  document.addEventListener("pointerlockchange", function () {
+    locked = document.pointerLockElement === view;
+    el("note").hidden = locked;
+  });
+  document.addEventListener("mousemove", function (ev) {
+    if (!P || !locked || menuOpen || P.over) return;
+    P.yaw -= ev.movementX * .0024;
+    P.pitch = clamp(P.pitch - ev.movementY * .0024, -1.45, 1.45);
+  });
+  stage.addEventListener("pointerdown", function (ev) {
+    if (!P || P.over || menuOpen) return;
+    if (!locked && ev.pointerType === "mouse") wantLock();
+    drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, moved: 0 };
+    if (ev.pointerType !== "mouse") ev.preventDefault();
+  });
+  window.addEventListener("pointermove", function (ev) {
+    if (!drag || drag.id !== ev.pointerId || !P || menuOpen) return;
+    var dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+    drag.x = ev.clientX; drag.y = ev.clientY; drag.moved += Math.abs(dx) + Math.abs(dy);
+    P.yaw -= dx * .006;
+    P.pitch = clamp(P.pitch - dy * .006, -1.45, 1.45);
+  });
+  window.addEventListener("pointerup", function (ev) {
+    if (drag && drag.id === ev.pointerId) {
+      if (drag.moved < 8 && ev.pointerType !== "mouse") take();
+      drag = null;
+    }
+  });
+
+  // ---------------------------------------------------------------- keys
+  var KEY = {
+    KeyW: "fwd", ArrowUp: "fwd", KeyS: "back", ArrowDown: "back",
+    KeyA: "left", ArrowLeft: "left", KeyD: "right", ArrowRight: "right",
+    Space: "up", ControlLeft: "down", ControlRight: "down", KeyC: "down",
+    ShiftLeft: "boost", ShiftRight: "boost"
+  };
+  window.addEventListener("keydown", function (ev) {
+    var c = ev.code;
+    if (c === "KeyP" || c === "Escape") { ev.preventDefault(); if (P && !P.over) toggleMenu(); return; }
+    if (c === "KeyR") {
+      ev.preventDefault();
+      if (!el("endcard").hidden || !el("s-title").hidden) startDive();
+      return;
+    }
+    if (menuOpen || !P || P.over) return;
+    if (c === "KeyE") { ev.preventDefault(); take(); return; }
+    var k5 = KEY[c];
+    if (!k5) return;
+    ev.preventDefault();
+    keys[k5] = true;
+  });
+  window.addEventListener("keyup", function (ev) {
+    var k6 = KEY[ev.code];
+    if (k6) keys[k6] = false;
+  });
+  window.addEventListener("blur", function () { Object.keys(keys).forEach(function (k7) { keys[k7] = false; }); });
+
+  // ---------------------------------------------------------------- pad
+  document.querySelectorAll(".pad-btn").forEach(function (btn) {
+    var act = btn.getAttribute("data-key");
+    btn.addEventListener("pointerdown", function (ev) {
+      ev.preventDefault(); btn.classList.add("on");
+      if (act === "take") { take(); return; }
+      keys[act] = true;
+    });
+    ["pointerup", "pointerleave", "pointercancel"].forEach(function (e2) {
+      btn.addEventListener(e2, function () { btn.classList.remove("on"); if (keys[act] !== undefined) keys[act] = false; });
+    });
+  });
+
+  el("btn-start").addEventListener("click", startDive);
+  el("m-resume").addEventListener("click", closeMenu);
+  el("m-quit").addEventListener("click", quitToTitle);
+  el("e-again").addEventListener("click", startDive);
+  el("e-title-btn").addEventListener("click", quitToTitle);
+  if (location.hash === "#dev") window.__deep = { get: function () { return P; }, items: items, keys: keys };
+
+  show("title");
+})();
+</script>
+</body>
+</html>
